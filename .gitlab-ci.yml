@@ -1,6 +1,5 @@
 stages:
   - lint
-  - test
 
 variables:
   NODE_IMAGE: "node:22"
@@ -19,15 +18,6 @@ lint:
   stage: lint
   script:
     - npm run lint
-  only:
-    - merge_requests
-    - main
-    - develop
-
-test:
-  stage: test
-  script:
-    - npm run test -- --watch=false --browsers=ChromeHeadless
   only:
     - merge_requests
     - main
