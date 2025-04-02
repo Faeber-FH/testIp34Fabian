@@ -12,18 +12,32 @@ install_dep:
   image: node:14
   script:
     - npm install
+  cache:
+    key: npm-cache
+    paths:
+      - node_modules/
 
 install_ang:
   stage: install_angular
   image: node:14
   script:
-  - npm install -D typescript @angular/cli @angular/compiler
+    - npm install -g @angular/cli
+  cache:
+    key: npm-cache
+    paths:
+      - node_modules/
 
 build_ang:
   stage: build
   image: node:14
   script:
     - npm run build
+  dependencies:
+    - install_ang
+  cache:
+    key: npm-cache
+    paths:
+      - node_modules/
 
 # Build Docker image
 build-docker-job:
