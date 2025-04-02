@@ -53,3 +53,17 @@ The branch starts with the prefix and is followed by a slash and the description
 - `style`: Changes that do not affect the meaning of the code (white-space, formatting, missing semi-colons, etc.)
 - `test`: Adding, correcting or extending existing tests
 - `chore`: Maintenance or non-functional changes
+
+## Merge Request Naming
+The Merge Request consits of two parts: The title and the description.
+
+### Title 
+**Format:** `#<issue-number> <short informative summary of the merge request>`
+
+**Example:** `#99 User Management`
+### Description
+The description is only needed if the linked issue is not sufficient enough for describing the Merge Request
+
+**Format:** `<more detailed explanatory text describing the PR for the reviewer>`
+
+**Example:** `We want to add a User Management where we can add, edit and delete users.`
