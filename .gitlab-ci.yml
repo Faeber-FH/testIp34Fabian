@@ -1,0 +1,24 @@
+stages:
+  - lint
+
+variables:
+  NODE_IMAGE: "node:22"
+  CACHE_DIR: "node_modules"
+
+default:
+  image: $NODE_IMAGE
+  cache:
+    paths:
+      - $CACHE_DIR/
+
+before_script:
+  - npm ci
+
+lint:
+  stage: lint
+  script:
+    - npm run lint
+  only:
+    - merge_requests
+    - main
+    - develop
