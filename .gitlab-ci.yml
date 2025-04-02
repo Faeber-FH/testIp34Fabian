@@ -1,0 +1,73 @@
+image: alpine:latest
+
+
+stages:            # List of stages for jobs, and their order of execution
+  - install_dependencies
+  - install_angular
+  - build
+  - deploy
+
+install_dep:
+  stage: install_dependencies
+  image: node:14
+  script:
+    - npm install
+
+install_ang:
+  stage: install_angular
+  image: node:14
+  script:
+  - npm install -D typescript @angular/cli @angular/compiler
+
+build_ang:
+  stage: build
+  image: node:14
+  script:
+    - npm run build
+
+# Build Docker image
+build-docker-job:
+  stage: build
+  image: docker:latest
+  variables:
+    DOCKER_IMAGE_TAG: "$CI_REGISTRY_IMAGE/frontend:latest"
+  services: # To obtain a Docker daemon, request a Docker-in-Docker service
+  - docker:dind
+  script:
+    - docker info
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - docker build --pull -t $DOCKER_IMAGE_TAG .
+    - docker push $DOCKER_IMAGE_TAG
+
+deploy-docker-job:
+  stage: deploy
+  # creates a 'develop' environment in gitlab
+  environment:
+    name: develop
+    url: http://86.119.47.206
+  image: docker:latest
+  variables:
+    DOCKER_TLS_CERTDIR: ''
+    # tell docker to run commands on your deployment host
+    DOCKER_HOST: "ssh://$DEPLOY_USER@$DEPLOY_HOST"
+  before_script:
+    - apk update
+    # install ssh client and add the deployment key
+    - apk add openssh-client
+    - eval $(ssh-agent -s)
+    - echo "$DEPLOY_KEY" | tr -d '\r' | ssh-add -
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - echo "HOST *" > ~/.ssh/config
+    - echo "StrictHostKeyChecking no" >> ~/.ssh/config
+    # create Docker auth config
+    - mkdir -p ~/.docker
+    - echo $DOCKER_AUTH_CONFIG > ~/.docker/config.json
+  script:
+    - echo "running deploy job to $DOCKER_HOST"
+    - docker login $CI_REGISTRY
+    - docker compose pull
+    - docker compose up -d
+    - docker image prune -a -f
+  needs:
+    - job: build-docker-job
