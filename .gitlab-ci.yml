@@ -52,7 +52,6 @@ deploy-docker-job:
     - eval $(ssh-agent -s)
     - echo "$DEPLOY_KEY" > id_ed25519
     - chmod 600 id_ed25519
-    - cat id_ed25519  # For debugging ONLY; remove once confirmed
     - ssh-add id_ed25519
     - mkdir -p ~/.ssh
     - chmod 700 ~/.ssh
