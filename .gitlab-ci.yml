@@ -31,6 +31,7 @@ build-docker-job:
   script:
     - docker info
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - cp -r dist/itstrategycontrolling-frontend/browser ./dist
     - docker build --pull -t $DOCKER_IMAGE_TAG -f Dockerfile .
     - docker push $DOCKER_IMAGE_TAG
   needs:
