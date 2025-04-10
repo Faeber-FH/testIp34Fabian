@@ -4,4 +4,4 @@ services:
     image: cr.gitlab.fhnw.ch/ip34-25bb/ip34-25bb_itstrategycontrolling/itstrategycontrolling-frontend/frontend:latest
     restart: always
     ports:
-      - "4200:4200"
+      - "4200:80"
