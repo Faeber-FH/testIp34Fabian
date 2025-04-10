@@ -8,7 +8,7 @@ FROM node:14.18.1-alpine3.11 AS builder
 # Set working directory
 WORKDIR /app
 
-COPY dist/ /app/dist/
+COPY dist/itstrategycontrolling-frontend/ /app/dist/
 
 # install node modules and build assets
 #RUN npm run build
@@ -20,7 +20,7 @@ WORKDIR /usr/share/nginx/html
 # Remove default nginx static assets
 RUN rm -rf ./*
 # Copy static assets from builder stage
-COPY dist/ .
+COPY --from=builder /app/dist/itstrategycontrolling-frontend/browser/ /usr/share/nginx/html/
 
 EXPOSE 4200
 # Containers run nginx with global directives and daemon off
