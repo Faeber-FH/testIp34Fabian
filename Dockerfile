@@ -8,7 +8,7 @@ FROM node:14.18.1-alpine3.11 AS builder
 # Set working directory
 WORKDIR /app
 
-COPY dist/ /app/dist/
+COPY dist/browser/ /app/dist/
 
 # install node modules and build assets
 #RUN npm run build
