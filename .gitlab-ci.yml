@@ -29,6 +29,7 @@ lint-angular-job:
   stage: lint
   image: node:18
   script:
+    - npm ci
     - npm run lint
   only:
     - merge_requests
