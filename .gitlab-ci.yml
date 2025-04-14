@@ -2,6 +2,7 @@ image: alpine:latest
 
 stages:
   - build
+  - lint
   - docker
   - deploy
 
@@ -19,6 +20,19 @@ build-angular-job:
   artifacts:
     paths:
       - dist
+  only:
+    - merge_requests
+    - main
+    - develop
+
+lint-angular-job:
+  stage: lint
+  script:
+    - npm run lint
+  only:
+    - merge_requests
+    - main
+    - develop
 
 # Build Docker image
 build-docker-job:
@@ -38,6 +52,9 @@ build-docker-job:
     - docker push $DOCKER_IMAGE_TAG
   needs:
     - job: build-angular-job
+  only:
+    - merge_requests
+    - main
 
 # Deploy Docker container
 deploy-docker-job:
@@ -70,3 +87,6 @@ deploy-docker-job:
     - docker image prune -a -f
   needs:
     - job: build-docker-job
+  only:
+    - merge_requests
+    - main
