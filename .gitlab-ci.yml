@@ -31,6 +31,8 @@ lint-angular-job:
   script:
     - npm ci
     - npm run lint
+  needs:
+    - job: build-angular-job
   only:
     - merge_requests
     - main
@@ -54,6 +56,7 @@ build-docker-job:
     - docker push $DOCKER_IMAGE_TAG
   needs:
     - job: build-angular-job
+    - job: lint-angular-job
   only:
     - merge_requests
     - main
