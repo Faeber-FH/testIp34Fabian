@@ -16,10 +16,10 @@ build-frontend-job:
   image: node:18
   script:
     - npm ci
-    - npm run build --configuration=production -- --output-path=dist
+    - npm run build -- --configuration=production --output-path=dist/browser
   artifacts:
     paths:
-      - dist
+      - dist/browser
   only: [merge_requests, main, dev]
 
 # Linting
