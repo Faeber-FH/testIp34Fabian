@@ -10,7 +10,7 @@ cache:
   paths:
     - node_modules/
 
-# Build Angular App
+# Build Angular app
 build-frontend-job:
   stage: build
   image: node:18
@@ -22,6 +22,7 @@ build-frontend-job:
       - dist
   only: [merge_requests, main, dev]
 
+# Linting
 lint-frontend-job:
   stage: lint
   image: node:18
