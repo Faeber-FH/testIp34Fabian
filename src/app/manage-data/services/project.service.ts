@@ -8,9 +8,7 @@ import {environment} from '../../.././environments/environment';
 export class ProjectService {
   private readonly http = inject(HttpClient);
 
-  private baseUrl = environment.production
-    ? `${window.location.protocol}//${window.location.hostname}:8080/api/projects`
-    : `${environment.apiBase}/projects`;
+  private baseUrl = `${environment.apiBase}/projects`;
 
   getProjects(): Observable<Project[]> {
     return this.http.get<Project[]>(this.baseUrl + '/all');
