@@ -1,31 +1,50 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
 import {ProjectService} from '../../services/project.service';
-import {DatePipe, NgIf} from '@angular/common';
+import {DatePipe} from '@angular/common';
 import {Project} from '../../models/project.model';
 import {MatTableModule} from '@angular/material/table';
 import {MatRadioModule} from '@angular/material/radio';
 import {MatButtonModule} from '@angular/material/button';
+import {AppState} from '../../models/app-state.model';
 
 @Component({
   selector: 'app-project-list',
   standalone: true,
-  imports: [MatTableModule, MatRadioModule, MatButtonModule, DatePipe, NgIf],
+  imports: [MatTableModule, MatRadioModule, MatButtonModule, DatePipe],
   templateUrl: './project-list.component.html',
   styleUrls: ['./project-list.component.scss']
 })
 export class ProjectListComponent implements OnInit {
-  projects: Project[] = [];
-  selectedProject?: Project;
-  displayedColumns = ['select', 'name', 'owner', 'created'];
+  private readonly projectService = inject(ProjectService);
 
-  constructor(private projectService: ProjectService) {}
+  protected readonly AppState = AppState;
+
+  projects: Project[] = [];
+  displayedColumns = ['select', 'name', 'owner', 'created'];
+  appState = AppState.Initializing;
+  selectedProject!: Project;
 
   ngOnInit() {
-    this.projectService.getProjects()
-      .subscribe(data => this.projects = data);
+    this.appState = AppState.Loading;
+    this.projectService.getProjects().subscribe({
+      next: (data: Project[]) => {
+        this.projects = data;
+        if (data.length > 0) {
+          this.selectedProject = data[0];
+        }
+        this.appState = AppState.Ready;
+      }, error: (error) => {
+        this.appState = AppState.Error;
+        throw error;
+      }
+    });
   }
 
   select(project: Project) {
     this.selectedProject = project;
+  }
+
+  isSelectedProject(project: Project): boolean {
+    return this.selectedProject ? this.selectedProject?.name === project?.name : false;
   }
 }
