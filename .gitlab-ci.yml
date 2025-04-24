@@ -16,7 +16,7 @@ build-frontend-job:
   image: node:18
   script:
     - npm ci
-    - npm run prod -- --output-path=dist
+    - npm run build --configuration=production -- --output-path=dist
   artifacts:
     paths:
       - dist
