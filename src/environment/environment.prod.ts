@@ -1,4 +1,4 @@
 export const environment = {
-  production: false,
+  production: true,
   apiBase: 'http://localhost:8080/api'
 };
