@@ -1,4 +1,4 @@
-import {Component, inject, OnInit} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {ProjectService} from '../../services/project.service';
 import {DatePipe, NgIf} from '@angular/common';
 import {Project} from '../../models/project.model';
