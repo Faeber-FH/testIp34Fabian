@@ -80,8 +80,7 @@ deploy-frontend-job:
     - ssh "${DEPLOY_USER}@${DEPLOY_HOST}" "
       echo '${CI_REGISTRY_PASSWORD}' |
       docker login '${CI_REGISTRY}'
-      --username '${CI_REGISTRY_USER}'
-      --password-stdin
+      --username '${CI_REGISTRY_USER}' --password-stdin
       "
     - ssh "${DEPLOY_USER}@${DEPLOY_HOST}" "
       cd /srv/docker-compose &&
