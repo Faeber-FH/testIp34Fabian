@@ -1,0 +1,97 @@
+image: alpine:latest
+
+stages:
+  - build
+  - lint
+  - docker
+  - deploy
+
+cache:
+  paths:
+    - node_modules/
+
+# Build Angular App
+build-angular-job:
+  stage: build
+  image: node:18
+  script:
+    - npm ci
+    - npm run build -- --output-path=dist
+  artifacts:
+    paths:
+      - dist
+  only:
+    - merge_requests
+    - main
+    - develop
+
+lint-angular-job:
+  stage: lint
+  image: node:18
+  script:
+    - npm ci
+    - npm run lint
+  needs:
+    - job: build-angular-job
+  only:
+    - merge_requests
+    - main
+    - develop
+
+# Build Docker image
+build-docker-job:
+  stage: docker
+  image: docker:latest
+  variables:
+    DOCKER_IMAGE_TAG: "$CI_REGISTRY_IMAGE/frontend:latest"
+  services:
+    - docker:dind
+  script:
+    - docker info
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - mkdir build
+    - cp -r dist/browser/* build/
+    - ls -R build
+    - docker build --pull -t $DOCKER_IMAGE_TAG -f Dockerfile .
+    - docker push $DOCKER_IMAGE_TAG
+  needs:
+    - job: build-angular-job
+    - job: lint-angular-job
+  only:
+    - merge_requests
+    - main
+
+# Deploy Docker container
+deploy-docker-job:
+  stage: deploy
+  environment:
+    name: develop
+    url: http://86.119.47.206
+  image: docker:latest
+  variables:
+    DOCKER_TLS_CERTDIR: ''
+    DOCKER_HOST: "ssh://$DEPLOY_USER@$DEPLOY_HOST"
+  before_script:
+    - apk update
+    - apk add openssh-client
+    - eval $(ssh-agent -s)
+    - echo "$DEPLOY_KEY" > id_ed25519
+    - chmod 600 id_ed25519
+    - ssh-add id_ed25519
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - echo "HOST *" > ~/.ssh/config
+    - echo "StrictHostKeyChecking no" >> ~/.ssh/config
+    - mkdir -p ~/.docker
+    - echo $DOCKER_AUTH_CONFIG > ~/.docker/config.json
+  script:
+    - echo "running deploy job to $DOCKER_HOST"
+    - docker login $CI_REGISTRY
+    - docker compose pull
+    - docker compose up -d
+    - docker image prune -a -f
+  needs:
+    - job: build-docker-job
+  only:
+    - merge_requests
+    - main
