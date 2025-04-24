@@ -37,7 +37,7 @@ build-docker-job:
   stage: docker
   image: docker:latest
   variables:
-    DOCKER_IMAGE_TAG: "$CI_REGISTRY_IMAGE/frontend:latest"
+    DOCKER_IMAGE_TAG: $CI_REGISTRY_IMAGE/frontend:latest
   services:
     - docker:dind
   script:
