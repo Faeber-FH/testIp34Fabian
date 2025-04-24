@@ -36,7 +36,7 @@ build-frontend-docker-job:
   stage: docker
   image: docker:24.0.6
   variables:
-    DOCKER_IMAGE_TAG: "${CI_REGISTRY_IMAGE}/backend:latest"
+    DOCKER_IMAGE_TAG: "${CI_REGISTRY_IMAGE}/frontend:latest"
     REMOTE_BUILD_DIR: ".ci-build"
   before_script:
     - apk add --no-cache openssh-client
