@@ -56,7 +56,7 @@ build-frontend-docker-job:
       docker build -t ${DOCKER_IMAGE_TAG} -f Dockerfile . &&
       docker push ${DOCKER_IMAGE_TAG}
       "
-  needs: [build-frontend-job | lint-frontend-job]
+  needs: [build-frontend-job, lint-frontend-job]
   only: [merge_requests, main, dev]
 
 # Deploy Docker container
