@@ -20,10 +20,7 @@ build-angular-job:
   artifacts:
     paths:
       - dist
-  only:
-    - merge_requests
-    - main
-    - develop
+  only: [merge_requests, main, dev]
 
 lint-angular-job:
   stage: lint
@@ -33,10 +30,7 @@ lint-angular-job:
     - npm run lint
   needs:
     - job: build-angular-job
-  only:
-    - merge_requests
-    - main
-    - develop
+  only: [merge_requests, main, dev]
 
 # Build Docker image
 build-docker-job:
@@ -57,9 +51,7 @@ build-docker-job:
   needs:
     - job: build-angular-job
     - job: lint-angular-job
-  only:
-    - merge_requests
-    - main
+  only: [merge_requests, main, dev]
 
 # Deploy Docker container
 deploy-docker-job:
@@ -92,6 +84,4 @@ deploy-docker-job:
     - docker image prune -a -f
   needs:
     - job: build-docker-job
-  only:
-    - merge_requests
-    - main
+  only: [merge_requests, main, dev]
