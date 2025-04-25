@@ -16,7 +16,7 @@ build-frontend-job:
   image: node:18
   script:
     - npm ci
-    - ng build --configuration=production --output-path=dist/browser
+    - npm run build
   artifacts:
     paths:
       - dist/browser
