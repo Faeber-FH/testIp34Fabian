@@ -133,12 +133,16 @@
           </div>
         </mat-grid-tile>
 
-        <!-- Focus Topic ID -->
+        <!-- Focus Topic -->
         <mat-grid-tile>
           <div class="custom-tile-content">
             <mat-form-field appearance="outline" class="full-width">
-              <mat-label>Focus Topic ID</mat-label>
-              <input matInput formControlName="focusTopicId" type="number">
+              <mat-label>Parent Focus Topic</mat-label>
+              <mat-select [(value)]="selectedFocusTopic" formControlName="focusTopic">
+                @for (focusTopic of focusTopics; track focusTopic) {
+                  <mat-option [value]="focusTopic.idFocusTopic">{{ focusTopic.name }}</mat-option>
+                }
+              </mat-select>
             </mat-form-field>
           </div>
         </mat-grid-tile>

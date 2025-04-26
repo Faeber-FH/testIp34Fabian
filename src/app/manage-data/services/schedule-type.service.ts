@@ -10,7 +10,7 @@ import {ScheduleType} from '../models/schedule-type.model';
 export class ScheduleTypeService {
   private readonly http = inject(HttpClient);
 
-  private baseUrl = `${environment.apiBase}/schedule-types`;
+  private baseUrl = `${environment.apiBase}/scheduleTypes`;
 
   getScheduleTypes(): Observable<ScheduleType[]> {
     return this.http.get<ScheduleType[]>(this.baseUrl + '/all');

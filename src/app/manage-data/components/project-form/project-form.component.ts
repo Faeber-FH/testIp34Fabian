@@ -14,6 +14,8 @@ import {state} from '@angular/animations';
 import {MatSelectModule} from '@angular/material/select';
 import {PhaseService} from '../../services/phase.service';
 import {Phase} from '../../models/phase.model';
+import {FocusTopicService} from '../../services/focus-topic.service';
+import {FocusTopic} from '../../models/focus-topic.model';
 
 
 @Component({
@@ -34,6 +36,7 @@ export class ProjectFormComponent implements OnInit {
   private readonly projectService = inject(ProjectService);
   private readonly stateService = inject(StateService);
   private readonly phaseService = inject(PhaseService);
+  private readonly focusTopicService = inject(FocusTopicService);
 
   protected readonly AppState = AppState;
 
@@ -45,15 +48,18 @@ export class ProjectFormComponent implements OnInit {
 
   states: State[] = [];
   phases: Phase[] = [];
+  focusTopics: FocusTopic[] = [];
 
   selectedState!: State;
   selectedPhase!: Phase;
+  selectedFocusTopic!: FocusTopic;
 
   ngOnInit() {
     this.appState = AppState.Loading;
 
     this.getStates();
     this.getPhases();
+    this.getFocusTopics();
 
     this.projectForm = this.fb.group({
       idProject: [0, Validators.required],
@@ -69,7 +75,7 @@ export class ProjectFormComponent implements OnInit {
       progress: [0],
       state: [this.selectedState, Validators.required],
       phase: [this.selectedPhase, Validators.required],
-      focusTopicId: [0],
+      focusTopic: [this.selectedFocusTopic, Validators.required],
       programId: [0],
       classId: [0],
       providerId: [0],
@@ -101,6 +107,19 @@ export class ProjectFormComponent implements OnInit {
           this.selectedPhase = data[0];
         }
         this.appState = AppState.Ready;
+      }, error: error => {
+        this.appState = AppState.Error;
+        throw error;
+      }
+    });
+  }
+  private getFocusTopics() {
+    this.focusTopicService.getFocusTopics().subscribe({
+      next: (data: FocusTopic[]) => {
+        this.focusTopics = data;
+        if (data.length > 0) {
+          this.selectedFocusTopic = data[0];
+        }
       }, error: error => {
         this.appState = AppState.Error;
         throw error;

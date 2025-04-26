@@ -10,7 +10,7 @@ import {ClassEntity} from '../models/class-entity.model';
 export class ClassEntityService {
   private readonly http = inject(HttpClient);
 
-  private baseUrl = `${environment.apiBase}/class-entities`;
+  private baseUrl = `${environment.apiBase}/classEntities`;
 
   getClassEntities(): Observable<ClassEntity[]> {
     return this.http.get<ClassEntity[]>(this.baseUrl + '/all');
