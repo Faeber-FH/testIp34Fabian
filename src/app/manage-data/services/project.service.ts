@@ -13,4 +13,8 @@ export class ProjectService {
   getProjects(): Observable<Project[]> {
     return this.http.get<Project[]>(this.baseUrl + '/all');
   }
+
+  addProject(project: Project): Observable<Project> {
+    return this.http.post<Project>(this.baseUrl + '/add', project);
+  }
 }

@@ -1,0 +1,168 @@
+<div class="list-container">
+
+  <div class="toolbar">
+    <h2>Add Project</h2>
+  </div>
+
+  <form [formGroup]="projectForm" (ngSubmit)="onSubmit()" class="project-form">
+    <mat-grid-list cols="3" rowHeight="4:1">
+
+      <!-- Project Name -->
+      <mat-grid-tile>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Project Name</mat-label>
+          <input matInput formControlName="name" placeholder="Enter project name">
+        </mat-form-field>
+      </mat-grid-tile>
+
+      <!-- Owner -->
+      <mat-grid-tile>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Owner</mat-label>
+          <input matInput formControlName="owner" placeholder="Owner name">
+        </mat-form-field>
+      </mat-grid-tile>
+
+      <!-- Start Date -->
+      <mat-grid-tile>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Start Date</mat-label>
+          <input matInput formControlName="startDate" type="date">
+        </mat-form-field>
+      </mat-grid-tile>
+
+      <!-- End Date -->
+      <mat-grid-tile>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>End Date</mat-label>
+          <input matInput formControlName="endDate" type="date">
+        </mat-form-field>
+      </mat-grid-tile>
+
+      <!-- Strategic -->
+      <mat-grid-tile>
+        <mat-checkbox formControlName="strategic">Strategic Project</mat-checkbox>
+      </mat-grid-tile>
+
+      <!-- Effort Day -->
+      <mat-grid-tile>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Effort Days</mat-label>
+          <input matInput formControlName="effortDay" type="number">
+        </mat-form-field>
+      </mat-grid-tile>
+
+      <!-- Day Cost -->
+      <mat-grid-tile>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Day Cost</mat-label>
+          <input matInput formControlName="dayCost" type="number">
+        </mat-form-field>
+      </mat-grid-tile>
+
+      <!-- Budget -->
+      <mat-grid-tile>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Budget</mat-label>
+          <input matInput formControlName="budget" type="number">
+        </mat-form-field>
+      </mat-grid-tile>
+
+      <!-- Points -->
+      <mat-grid-tile>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Points</mat-label>
+          <input matInput formControlName="points" type="number">
+        </mat-form-field>
+      </mat-grid-tile>
+
+      <!-- Progress -->
+      <mat-grid-tile>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Progress</mat-label>
+          <input matInput formControlName="progress" type="number">
+        </mat-form-field>
+      </mat-grid-tile>
+
+      <!-- State ID -->
+      <mat-grid-tile>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>State ID</mat-label>
+          <input matInput formControlName="stateId" type="number">
+        </mat-form-field>
+      </mat-grid-tile>
+
+      <!-- Phase ID -->
+      <mat-grid-tile>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Phase ID</mat-label>
+          <input matInput formControlName="phaseId" type="number">
+        </mat-form-field>
+      </mat-grid-tile>
+
+      <!-- Focus Topic ID -->
+      <mat-grid-tile>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Focus Topic ID</mat-label>
+          <input matInput formControlName="focusTopicId" type="number">
+        </mat-form-field>
+      </mat-grid-tile>
+
+      <!-- Program ID -->
+      <mat-grid-tile>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Program ID</mat-label>
+          <input matInput formControlName="programId" type="number">
+        </mat-form-field>
+      </mat-grid-tile>
+
+      <!-- Class ID -->
+      <mat-grid-tile>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Class ID</mat-label>
+          <input matInput formControlName="classId" type="number">
+        </mat-form-field>
+      </mat-grid-tile>
+
+      <!-- Provider ID -->
+      <mat-grid-tile>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Provider ID</mat-label>
+          <input matInput formControlName="providerId" type="number">
+        </mat-form-field>
+      </mat-grid-tile>
+
+      <!-- Project Type ID -->
+      <mat-grid-tile>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Project Type ID</mat-label>
+          <input matInput formControlName="projectTypeId" type="number">
+        </mat-form-field>
+      </mat-grid-tile>
+
+      <!-- Color ID -->
+      <mat-grid-tile>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Color ID</mat-label>
+          <input matInput formControlName="colorId" type="number">
+        </mat-form-field>
+      </mat-grid-tile>
+
+      <!-- Schedule Type ID -->
+      <mat-grid-tile>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Schedule Type ID</mat-label>
+          <input matInput formControlName="scheduleTypeId" type="number">
+        </mat-form-field>
+      </mat-grid-tile>
+
+    </mat-grid-list>
+
+    <!-- Submit Button -->
+    <div class="submit-button">
+      <button mat-raised-button color="primary" type="submit" [disabled]="projectForm.invalid">
+        Create Project
+      </button>
+    </div>
+  </form>
+</div>

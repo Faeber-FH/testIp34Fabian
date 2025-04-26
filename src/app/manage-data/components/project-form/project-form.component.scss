@@ -1,0 +1,28 @@
+.list-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  h2 {
+    margin: 0;
+    font-weight: 600;
+  }
+}
+
+.mat-grid-tile-content {
+  display: flex !important;
+  justify-content: flex-start !important; /* align items to the left */
+  padding: 8px; /* optional: to add a bit of spacing */
+  width: fit-content;
+}
+
+mat-grid-tile > * {
+  width: 20% !important;
+}
