@@ -48,7 +48,7 @@ build-frontend-docker-job:
     - printf "Host *\n  StrictHostKeyChecking no\n  IdentitiesOnly yes\n  IdentityFile $(pwd)/id_ed25519\n" > ~/.ssh/config
   script:
     - ssh "${DEPLOY_USER}@${DEPLOY_HOST}" "mkdir -p ${REMOTE_BUILD_DIR}/build"
-    - scp -r dist/browser/* "${DEPLOY_USER}@${DEPLOY_HOST}:${REMOTE_BUILD_DIR}/build/"
+    - scp -r dist/browser/browser/* "${DEPLOY_USER}@${DEPLOY_HOST}:${REMOTE_BUILD_DIR}/build/"
     - scp Dockerfile nginx.conf "${DEPLOY_USER}@${DEPLOY_HOST}:${REMOTE_BUILD_DIR}/"
     - ssh "${DEPLOY_USER}@${DEPLOY_HOST}" "
       cd ${REMOTE_BUILD_DIR} &&
