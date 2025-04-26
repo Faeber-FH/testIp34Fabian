@@ -22,6 +22,8 @@ import {ClassEntityService} from '../../services/class-entity.service';
 import {ClassEntity} from '../../models/class-entity.model';
 import {ProviderService} from '../../services/provider.service';
 import {Provider} from '../../models/provider.model';
+import {ProjectTypeService} from '../../services/project-type.service';
+import {ProjectType} from '../../models/project-type.model';
 
 
 @Component({
@@ -46,6 +48,7 @@ export class ProjectFormComponent implements OnInit {
   private readonly programService = inject(ProgramService);
   private readonly classEntityService = inject(ClassEntityService);
   private readonly providerService = inject(ProviderService);
+  private readonly projectTypeService = inject(ProjectTypeService);
 
   protected readonly AppState = AppState;
 
@@ -61,6 +64,7 @@ export class ProjectFormComponent implements OnInit {
   programs: Program[] = [];
   classEntities: ClassEntity[] = [];
   providers: Provider[] = [];
+  projectTypes: ProjectType[] = [];
 
   selectedState!: State;
   selectedPhase!: Phase;
@@ -68,6 +72,7 @@ export class ProjectFormComponent implements OnInit {
   selectedProgram!: Program;
   selectedClassEntity!: ClassEntity;
   selectedProvider!: Provider;
+  selectedProjectType!: ProjectType;
 
   ngOnInit() {
     this.appState = AppState.Loading;
@@ -78,6 +83,7 @@ export class ProjectFormComponent implements OnInit {
     this.getPrograms();
     this.getClassEntities();
     this.getProviders();
+    this.getProjectTypes();
 
     this.projectForm = this.fb.group({
       idProject: [0, Validators.required],
@@ -97,7 +103,7 @@ export class ProjectFormComponent implements OnInit {
       program: [this.selectedProgram],
       class: [this.selectedClassEntity],
       provider: [this.selectedProvider],
-      projectTypeId: [0],
+      projectType: [this.selectedProjectType],
       colorId: [0],
       scheduleTypeId: [0],
     });
@@ -180,6 +186,20 @@ export class ProjectFormComponent implements OnInit {
         this.providers = data;
         if (data.length > 0) {
           this.selectedProvider = data[0];
+        }
+      }, error: error => {
+        this.appState = AppState.Error;
+        throw error;
+      }
+    });
+  }
+
+  private getProjectTypes() {
+    this.projectTypeService.getProjectTypes().subscribe({
+      next: (data: ProjectType[]) => {
+        this.projectTypes = data;
+        if (data.length > 0) {
+          this.selectedProjectType = data[0];
         }
       }, error: error => {
         this.appState = AppState.Error;

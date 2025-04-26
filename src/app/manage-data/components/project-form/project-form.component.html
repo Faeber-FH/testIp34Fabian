@@ -189,12 +189,16 @@
           </div>
         </mat-grid-tile>
 
-        <!-- Project Type ID -->
+        <!-- Project Type -->
         <mat-grid-tile>
           <div class="custom-tile-content">
             <mat-form-field appearance="outline" class="full-width">
-              <mat-label>Project Type ID</mat-label>
-              <input matInput formControlName="projectTypeId" type="number">
+              <mat-label>Project Type</mat-label>
+              <mat-select [(value)]="selectedProjectType" formControlName="projectType">
+                @for (projectType of projectTypes; track projectType) {
+                  <mat-option [value]="projectType.idProjectType">{{ projectType.name }}</mat-option>
+                }
+              </mat-select>
             </mat-form-field>
           </div>
         </mat-grid-tile>
