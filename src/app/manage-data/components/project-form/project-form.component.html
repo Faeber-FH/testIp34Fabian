@@ -175,12 +175,16 @@
           </div>
         </mat-grid-tile>
 
-        <!-- Provider ID -->
+        <!-- Provider -->
         <mat-grid-tile>
           <div class="custom-tile-content">
             <mat-form-field appearance="outline" class="full-width">
-              <mat-label>Provider ID</mat-label>
-              <input matInput formControlName="providerId" type="number">
+              <mat-label>Provider</mat-label>
+              <mat-select [(value)]="selectedProvider" formControlName="provider">
+                @for (provider of providers; track provider) {
+                  <mat-option [value]="provider.idProvider">{{ provider.name }}</mat-option>
+                }
+              </mat-select>
             </mat-form-field>
           </div>
         </mat-grid-tile>

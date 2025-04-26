@@ -20,6 +20,8 @@ import {ProgramService} from '../../services/program.service';
 import {Program} from '../../models/program.model';
 import {ClassEntityService} from '../../services/class-entity.service';
 import {ClassEntity} from '../../models/class-entity.model';
+import {ProviderService} from '../../services/provider.service';
+import {Provider} from '../../models/provider.model';
 
 
 @Component({
@@ -43,6 +45,7 @@ export class ProjectFormComponent implements OnInit {
   private readonly focusTopicService = inject(FocusTopicService);
   private readonly programService = inject(ProgramService);
   private readonly classEntityService = inject(ClassEntityService);
+  private readonly providerService = inject(ProviderService);
 
   protected readonly AppState = AppState;
 
@@ -57,12 +60,14 @@ export class ProjectFormComponent implements OnInit {
   focusTopics: FocusTopic[] = [];
   programs: Program[] = [];
   classEntities: ClassEntity[] = [];
+  providers: Provider[] = [];
 
   selectedState!: State;
   selectedPhase!: Phase;
   selectedFocusTopic!: FocusTopic;
   selectedProgram!: Program;
   selectedClassEntity!: ClassEntity;
+  selectedProvider!: Provider;
 
   ngOnInit() {
     this.appState = AppState.Loading;
@@ -72,6 +77,7 @@ export class ProjectFormComponent implements OnInit {
     this.getFocusTopics();
     this.getPrograms();
     this.getClassEntities();
+    this.getProviders();
 
     this.projectForm = this.fb.group({
       idProject: [0, Validators.required],
@@ -90,7 +96,7 @@ export class ProjectFormComponent implements OnInit {
       focusTopic: [this.selectedFocusTopic, Validators.required],
       program: [this.selectedProgram],
       class: [this.selectedClassEntity],
-      providerId: [0],
+      provider: [this.selectedProvider],
       projectTypeId: [0],
       colorId: [0],
       scheduleTypeId: [0],
@@ -160,6 +166,20 @@ export class ProjectFormComponent implements OnInit {
         this.classEntities = data;
         if (data.length > 0) {
           this.selectedClassEntity = data[0];
+        }
+      }, error: error => {
+        this.appState = AppState.Error;
+        throw error;
+      }
+    });
+  }
+
+  private getProviders() {
+    this.providerService.getProviders().subscribe({
+      next: (data: Provider[]) => {
+        this.providers = data;
+        if (data.length > 0) {
+          this.selectedProvider = data[0];
         }
       }, error: error => {
         this.appState = AppState.Error;
