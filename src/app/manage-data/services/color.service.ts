@@ -10,7 +10,7 @@ import {Color} from '../models/color.model';
 export class ColorService {
   private readonly http = inject(HttpClient);
 
-  private baseUrl = `${environment.apiBase}/states`;
+  private baseUrl = `${environment.apiBase}/colors`;
 
   getColors(): Observable<Color[]> {
     return this.http.get<Color[]>(this.baseUrl + '/all');

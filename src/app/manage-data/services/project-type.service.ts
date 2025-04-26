@@ -10,7 +10,7 @@ import {ProjectType} from '../models/project-type.model';
 export class ProjectTypeService {
   private readonly http = inject(HttpClient);
 
-  private baseUrl = `${environment.apiBase}/states`;
+  private baseUrl = `${environment.apiBase}/project-types`;
 
   getProjectTypes(): Observable<ProjectType[]> {
     return this.http.get<ProjectType[]>(this.baseUrl + '/all');

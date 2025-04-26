@@ -12,6 +12,8 @@ import {AppState} from '../../models/app-state.model';
 import {StateService} from '../../services/state.service';
 import {state} from '@angular/animations';
 import {MatSelectModule} from '@angular/material/select';
+import {PhaseService} from '../../services/phase.service';
+import {Phase} from '../../models/phase.model';
 
 
 @Component({
@@ -29,31 +31,30 @@ import {MatSelectModule} from '@angular/material/select';
   styleUrls: ['./project-form.component.scss']
 })
 export class ProjectFormComponent implements OnInit {
-  private readonly stateService = inject(StateService);
   private readonly projectService = inject(ProjectService);
+  private readonly stateService = inject(StateService);
+  private readonly phaseService = inject(PhaseService);
+
+  protected readonly AppState = AppState;
+
   private fb: FormBuilder = inject(FormBuilder);
 
   projectForm!: FormGroup;
 
   appState = AppState.Initializing;
+
   states: State[] = [];
+  phases: Phase[] = [];
 
   selectedState!: State;
+  selectedPhase!: Phase;
 
   ngOnInit() {
     this.appState = AppState.Loading;
-    this.stateService.getStates().subscribe({
-      next: (data: State[]) => {
-        this.states = data;
-        if (data.length > 0) {
-          this.selectedState = data[0];
-        }
-        this.appState = AppState.Ready;
-      }, error: (error) => {
-        this.appState = AppState.Error;
-        throw error;
-      }
-    });
+
+    this.getStates();
+    this.getPhases();
+
     this.projectForm = this.fb.group({
       idProject: [0, Validators.required],
       name: ['', Validators.required],
@@ -67,7 +68,7 @@ export class ProjectFormComponent implements OnInit {
       points: [0],
       progress: [0],
       state: [this.selectedState, Validators.required],
-      phaseId: [0, Validators.required],
+      phase: [this.selectedPhase, Validators.required],
       focusTopicId: [0],
       programId: [0],
       classId: [0],
@@ -75,6 +76,35 @@ export class ProjectFormComponent implements OnInit {
       projectTypeId: [0],
       colorId: [0],
       scheduleTypeId: [0],
+    });
+  }
+
+  private getStates() {
+    this.stateService.getStates().subscribe({
+      next: (data: State[]) => {
+        this.states = data;
+        if (data.length > 0) {
+          this.selectedState = data[0];
+        }
+      }, error: error => {
+        this.appState = AppState.Error;
+        throw error;
+      }
+    });
+  }
+
+  private getPhases() {
+    this.phaseService.getPhases().subscribe({
+      next: (data: Phase[]) => {
+        this.phases = data;
+        if (data.length > 0) {
+          this.selectedPhase = data[0];
+        }
+        this.appState = AppState.Ready;
+      }, error: error => {
+        this.appState = AppState.Error;
+        throw error;
+      }
     });
   }
 
@@ -92,7 +122,4 @@ export class ProjectFormComponent implements OnInit {
       });
     }
   }
-
-  protected readonly AppState = AppState;
-  protected readonly state = state;
 }

@@ -10,7 +10,7 @@ import {Phase} from '../models/phase.model';
 export class PhaseService {
   private readonly http = inject(HttpClient);
 
-  private baseUrl = `${environment.apiBase}/Phases`;
+  private baseUrl = `${environment.apiBase}/phases`;
 
   getPhases(): Observable<Phase[]> {
     return this.http.get<Phase[]>(this.baseUrl + '/all');

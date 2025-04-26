@@ -10,7 +10,7 @@ import {Program} from '../models/program.model';
 export class ProgramService {
   private readonly http = inject(HttpClient);
 
-  private baseUrl = `${environment.apiBase}/states`;
+  private baseUrl = `${environment.apiBase}/programs`;
 
   getPrograms(): Observable<Program[]> {
     return this.http.get<Program[]>(this.baseUrl + '/all');

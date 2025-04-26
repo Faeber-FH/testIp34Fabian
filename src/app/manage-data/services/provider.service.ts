@@ -10,7 +10,7 @@ import {Provider} from '../models/provider.model';
 export class ProviderService {
   private readonly http = inject(HttpClient);
 
-  private baseUrl = `${environment.apiBase}/states`;
+  private baseUrl = `${environment.apiBase}/providers`;
 
   getProviders(): Observable<Provider[]> {
     return this.http.get<Provider[]>(this.baseUrl + '/all');

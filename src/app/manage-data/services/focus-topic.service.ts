@@ -10,7 +10,7 @@ import {FocusTopic} from '../models/focus-topic.model';
 export class FocusTopicService {
   private readonly http = inject(HttpClient);
 
-  private baseUrl = `${environment.apiBase}/states`;
+  private baseUrl = `${environment.apiBase}/focus-topics`;
 
   getFocusTopics(): Observable<FocusTopic[]> {
     return this.http.get<FocusTopic[]>(this.baseUrl + '/all');
