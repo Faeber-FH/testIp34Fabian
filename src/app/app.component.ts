@@ -5,6 +5,7 @@ import {MatInputModule} from '@angular/material/input';
 import {MatCheckboxModule} from '@angular/material/checkbox';
 import {MatButtonModule} from '@angular/material/button';
 import {MatGridListModule} from '@angular/material/grid-list';
+import {MatSelectModule} from '@angular/material/select';
 
 @Component({
   selector: 'app-root',
@@ -15,7 +16,8 @@ import {MatGridListModule} from '@angular/material/grid-list';
     MatInputModule,
     MatCheckboxModule,
     MatButtonModule,
-    MatGridListModule
+    MatGridListModule,
+    MatSelectModule,
   ],
   templateUrl: './app.component.html',
 })

@@ -21,7 +21,6 @@ export class ProjectListComponent implements OnInit {
   protected readonly AppState = AppState;
 
   private router = inject(Router);
-
   projects: Project[] = [];
   displayedColumns = ['select', 'name', 'owner', 'created'];
   appState = AppState.Initializing;

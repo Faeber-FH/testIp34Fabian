@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import { ProjectService } from '../../services/project.service';
 import { Project } from '../../models/project.model';
@@ -7,6 +7,11 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatButtonModule} from '@angular/material/button';
 import { MatGridListModule } from '@angular/material/grid-list';
+import {State} from '../../models/state.model';
+import {AppState} from '../../models/app-state.model';
+import {StateService} from '../../services/state.service';
+import {state} from '@angular/animations';
+import {MatSelectModule} from '@angular/material/select';
 
 
 @Component({
@@ -18,17 +23,37 @@ import { MatGridListModule } from '@angular/material/grid-list';
     MatInputModule,
     MatCheckboxModule,
     MatButtonModule,
-    MatGridListModule
+    MatGridListModule,
+    MatSelectModule,
   ],
   styleUrls: ['./project-form.component.scss']
 })
-export class ProjectFormComponent {
-  projectForm: FormGroup;
+export class ProjectFormComponent implements OnInit {
+  private readonly stateService = inject(StateService);
+  private readonly projectService = inject(ProjectService);
+  private fb: FormBuilder = inject(FormBuilder);
 
-  constructor(
-    private fb: FormBuilder,
-    private projectService: ProjectService
-  ) {
+  projectForm!: FormGroup;
+
+  appState = AppState.Initializing;
+  states: State[] = [];
+
+  selectedState!: State;
+
+  ngOnInit() {
+    this.appState = AppState.Loading;
+    this.stateService.getStates().subscribe({
+      next: (data: State[]) => {
+        this.states = data;
+        if (data.length > 0) {
+          this.selectedState = data[0];
+        }
+        this.appState = AppState.Ready;
+      }, error: (error) => {
+        this.appState = AppState.Error;
+        throw error;
+      }
+    });
     this.projectForm = this.fb.group({
       idProject: [0, Validators.required],
       name: ['', Validators.required],
@@ -41,7 +66,7 @@ export class ProjectFormComponent {
       budget: [0, Validators.required],
       points: [0],
       progress: [0],
-      stateId: [0, Validators.required],
+      state: [this.selectedState, Validators.required],
       phaseId: [0, Validators.required],
       focusTopicId: [0],
       programId: [0],
@@ -67,4 +92,7 @@ export class ProjectFormComponent {
       });
     }
   }
+
+  protected readonly AppState = AppState;
+  protected readonly state = state;
 }
