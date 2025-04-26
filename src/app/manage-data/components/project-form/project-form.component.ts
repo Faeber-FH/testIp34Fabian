@@ -24,6 +24,8 @@ import {ProviderService} from '../../services/provider.service';
 import {Provider} from '../../models/provider.model';
 import {ProjectTypeService} from '../../services/project-type.service';
 import {ProjectType} from '../../models/project-type.model';
+import {ColorService} from '../../services/color.service';
+import {Color} from '../../models/color.model';
 
 
 @Component({
@@ -49,6 +51,7 @@ export class ProjectFormComponent implements OnInit {
   private readonly classEntityService = inject(ClassEntityService);
   private readonly providerService = inject(ProviderService);
   private readonly projectTypeService = inject(ProjectTypeService);
+  private readonly colorService = inject(ColorService);
 
   protected readonly AppState = AppState;
 
@@ -65,6 +68,7 @@ export class ProjectFormComponent implements OnInit {
   classEntities: ClassEntity[] = [];
   providers: Provider[] = [];
   projectTypes: ProjectType[] = [];
+  colors: Color[] = [];
 
   selectedState!: State;
   selectedPhase!: Phase;
@@ -73,6 +77,7 @@ export class ProjectFormComponent implements OnInit {
   selectedClassEntity!: ClassEntity;
   selectedProvider!: Provider;
   selectedProjectType!: ProjectType;
+  selectedColor!: Color;
 
   ngOnInit() {
     this.appState = AppState.Loading;
@@ -84,6 +89,7 @@ export class ProjectFormComponent implements OnInit {
     this.getClassEntities();
     this.getProviders();
     this.getProjectTypes();
+    this.getColors();
 
     this.projectForm = this.fb.group({
       idProject: [0, Validators.required],
@@ -104,7 +110,7 @@ export class ProjectFormComponent implements OnInit {
       class: [this.selectedClassEntity],
       provider: [this.selectedProvider],
       projectType: [this.selectedProjectType],
-      colorId: [0],
+      color: [this.selectedColor],
       scheduleTypeId: [0],
     });
   }
@@ -200,6 +206,20 @@ export class ProjectFormComponent implements OnInit {
         this.projectTypes = data;
         if (data.length > 0) {
           this.selectedProjectType = data[0];
+        }
+      }, error: error => {
+        this.appState = AppState.Error;
+        throw error;
+      }
+    });
+  }
+
+  private getColors() {
+    this.colorService.getColors().subscribe({
+      next: (data: Color[]) => {
+        this.colors = data;
+        if (data.length > 0) {
+          this.selectedColor = data[0];
         }
       }, error: error => {
         this.appState = AppState.Error;

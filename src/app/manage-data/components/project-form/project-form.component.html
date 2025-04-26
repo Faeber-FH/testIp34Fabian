@@ -203,12 +203,16 @@
           </div>
         </mat-grid-tile>
 
-        <!-- Color ID -->
+        <!-- Color -->
         <mat-grid-tile>
           <div class="custom-tile-content">
             <mat-form-field appearance="outline" class="full-width">
-              <mat-label>Color ID</mat-label>
-              <input matInput formControlName="colorId" type="number">
+              <mat-label>Color</mat-label>
+              <mat-select [(value)]="selectedColor" formControlName="color">
+                @for (color of colors; track color) {
+                  <mat-option [value]="color.idColor">{{ color.name }}</mat-option>
+                }
+              </mat-select>
             </mat-form-field>
           </div>
         </mat-grid-tile>
