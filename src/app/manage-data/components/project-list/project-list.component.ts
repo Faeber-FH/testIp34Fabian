@@ -6,6 +6,7 @@ import {MatTableModule} from '@angular/material/table';
 import {MatRadioModule} from '@angular/material/radio';
 import {MatButtonModule} from '@angular/material/button';
 import {AppState} from '../../models/app-state.model';
+import {Router} from '@angular/router';
 
 @Component({
   selector: 'app-project-list',
@@ -18,6 +19,8 @@ export class ProjectListComponent implements OnInit {
   private readonly projectService = inject(ProjectService);
 
   protected readonly AppState = AppState;
+
+  private router = inject(Router);
 
   projects: Project[] = [];
   displayedColumns = ['select', 'name', 'owner', 'created'];
@@ -46,5 +49,9 @@ export class ProjectListComponent implements OnInit {
 
   isSelectedProject(project: Project): boolean {
     return this.selectedProject ? this.selectedProject?.name === project?.name : false;
+  }
+
+  addData() {
+    this.router.navigate(['/add-project']);
   }
 }
