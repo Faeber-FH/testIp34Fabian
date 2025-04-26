@@ -49,12 +49,6 @@
               "outputHashing": "all"
             },
             "development": {
-              "fileReplacements": [
-                {
-                  "with": "src/environments/environment.ts",
-                  "replace": "src/environments/environment.prod.ts"
-                }
-              ],
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
