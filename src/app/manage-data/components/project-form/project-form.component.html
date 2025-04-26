@@ -217,12 +217,16 @@
           </div>
         </mat-grid-tile>
 
-        <!-- Schedule Type ID -->
+        <!-- Schedule Type -->
         <mat-grid-tile>
           <div class="custom-tile-content">
             <mat-form-field appearance="outline" class="full-width">
-              <mat-label>Schedule Type ID</mat-label>
-              <input matInput formControlName="scheduleTypeId" type="number">
+              <mat-label>Schedule Type</mat-label>
+              <mat-select [(value)]="selectedScheduleType" formControlName="color">
+                @for (scheduleType of scheduleTypes; track scheduleType) {
+                  <mat-option [value]="scheduleType.idScheduleType">{{ scheduleType.name }}</mat-option>
+                }
+              </mat-select>
             </mat-form-field>
           </div>
         </mat-grid-tile>

@@ -10,7 +10,6 @@ import { MatGridListModule } from '@angular/material/grid-list';
 import {State} from '../../models/state.model';
 import {AppState} from '../../models/app-state.model';
 import {StateService} from '../../services/state.service';
-import {state} from '@angular/animations';
 import {MatSelectModule} from '@angular/material/select';
 import {PhaseService} from '../../services/phase.service';
 import {Phase} from '../../models/phase.model';
@@ -26,6 +25,8 @@ import {ProjectTypeService} from '../../services/project-type.service';
 import {ProjectType} from '../../models/project-type.model';
 import {ColorService} from '../../services/color.service';
 import {Color} from '../../models/color.model';
+import {ScheduleTypeService} from '../../services/schedule-type.service';
+import {ScheduleType} from '../../models/schedule-type.model';
 
 
 @Component({
@@ -52,6 +53,7 @@ export class ProjectFormComponent implements OnInit {
   private readonly providerService = inject(ProviderService);
   private readonly projectTypeService = inject(ProjectTypeService);
   private readonly colorService = inject(ColorService);
+  private readonly scheduleTypeService = inject(ScheduleTypeService);
 
   protected readonly AppState = AppState;
 
@@ -69,6 +71,7 @@ export class ProjectFormComponent implements OnInit {
   providers: Provider[] = [];
   projectTypes: ProjectType[] = [];
   colors: Color[] = [];
+  scheduleTypes: ScheduleType[] = [];
 
   selectedState!: State;
   selectedPhase!: Phase;
@@ -78,6 +81,7 @@ export class ProjectFormComponent implements OnInit {
   selectedProvider!: Provider;
   selectedProjectType!: ProjectType;
   selectedColor!: Color;
+  selectedScheduleType!: ScheduleType;
 
   ngOnInit() {
     this.appState = AppState.Loading;
@@ -90,6 +94,7 @@ export class ProjectFormComponent implements OnInit {
     this.getProviders();
     this.getProjectTypes();
     this.getColors();
+    this.getScheduleTypes();
 
     this.projectForm = this.fb.group({
       idProject: [0, Validators.required],
@@ -111,7 +116,7 @@ export class ProjectFormComponent implements OnInit {
       provider: [this.selectedProvider],
       projectType: [this.selectedProjectType],
       color: [this.selectedColor],
-      scheduleTypeId: [0],
+      scheduleType: [this.selectedScheduleType],
     });
   }
 
@@ -220,6 +225,20 @@ export class ProjectFormComponent implements OnInit {
         this.colors = data;
         if (data.length > 0) {
           this.selectedColor = data[0];
+        }
+      }, error: error => {
+        this.appState = AppState.Error;
+        throw error;
+      }
+    });
+  }
+
+  private getScheduleTypes() {
+    this.scheduleTypeService.getScheduleTypes().subscribe({
+      next: (data: ScheduleType[]) => {
+        this.scheduleTypes = data;
+        if (data.length > 0) {
+          this.selectedScheduleType = data[0];
         }
       }, error: error => {
         this.appState = AppState.Error;
