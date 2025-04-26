@@ -18,6 +18,8 @@ import {FocusTopicService} from '../../services/focus-topic.service';
 import {FocusTopic} from '../../models/focus-topic.model';
 import {ProgramService} from '../../services/program.service';
 import {Program} from '../../models/program.model';
+import {ClassEntityService} from '../../services/class-entity.service';
+import {ClassEntity} from '../../models/class-entity.model';
 
 
 @Component({
@@ -40,6 +42,7 @@ export class ProjectFormComponent implements OnInit {
   private readonly phaseService = inject(PhaseService);
   private readonly focusTopicService = inject(FocusTopicService);
   private readonly programService = inject(ProgramService);
+  private readonly classEntityService = inject(ClassEntityService);
 
   protected readonly AppState = AppState;
 
@@ -53,12 +56,13 @@ export class ProjectFormComponent implements OnInit {
   phases: Phase[] = [];
   focusTopics: FocusTopic[] = [];
   programs: Program[] = [];
+  classEntities: ClassEntity[] = [];
 
   selectedState!: State;
   selectedPhase!: Phase;
   selectedFocusTopic!: FocusTopic;
   selectedProgram!: Program;
-
+  selectedClassEntity!: ClassEntity;
 
   ngOnInit() {
     this.appState = AppState.Loading;
@@ -67,6 +71,7 @@ export class ProjectFormComponent implements OnInit {
     this.getPhases();
     this.getFocusTopics();
     this.getPrograms();
+    this.getClassEntities();
 
     this.projectForm = this.fb.group({
       idProject: [0, Validators.required],
@@ -84,7 +89,7 @@ export class ProjectFormComponent implements OnInit {
       phase: [this.selectedPhase, Validators.required],
       focusTopic: [this.selectedFocusTopic, Validators.required],
       program: [this.selectedProgram],
-      classId: [0],
+      class: [this.selectedClassEntity],
       providerId: [0],
       projectTypeId: [0],
       colorId: [0],
@@ -141,6 +146,20 @@ export class ProjectFormComponent implements OnInit {
         this.programs = data;
         if (data.length > 0) {
           this.selectedProgram = data[0];
+        }
+      }, error: error => {
+        this.appState = AppState.Error;
+        throw error;
+      }
+    });
+  }
+
+  private getClassEntities() {
+    this.classEntityService.getClassEntities().subscribe({
+      next: (data: ClassEntity[]) => {
+        this.classEntities = data;
+        if (data.length > 0) {
+          this.selectedClassEntity = data[0];
         }
       }, error: error => {
         this.appState = AppState.Error;
