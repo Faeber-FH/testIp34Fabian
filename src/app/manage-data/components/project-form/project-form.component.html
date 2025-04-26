@@ -147,12 +147,16 @@
           </div>
         </mat-grid-tile>
 
-        <!-- Program ID -->
+        <!-- Program -->
         <mat-grid-tile>
           <div class="custom-tile-content">
             <mat-form-field appearance="outline" class="full-width">
-              <mat-label>Program ID</mat-label>
-              <input matInput formControlName="programId" type="number">
+              <mat-label>Program</mat-label>
+              <mat-select [(value)]="selectedProgram" formControlName="program">
+                @for (program of programs; track program) {
+                  <mat-option [value]="program.idProgram">{{ program.name }}</mat-option>
+                }
+              </mat-select>
             </mat-form-field>
           </div>
         </mat-grid-tile>

@@ -16,6 +16,8 @@ import {PhaseService} from '../../services/phase.service';
 import {Phase} from '../../models/phase.model';
 import {FocusTopicService} from '../../services/focus-topic.service';
 import {FocusTopic} from '../../models/focus-topic.model';
+import {ProgramService} from '../../services/program.service';
+import {Program} from '../../models/program.model';
 
 
 @Component({
@@ -37,6 +39,7 @@ export class ProjectFormComponent implements OnInit {
   private readonly stateService = inject(StateService);
   private readonly phaseService = inject(PhaseService);
   private readonly focusTopicService = inject(FocusTopicService);
+  private readonly programService = inject(ProgramService);
 
   protected readonly AppState = AppState;
 
@@ -49,10 +52,13 @@ export class ProjectFormComponent implements OnInit {
   states: State[] = [];
   phases: Phase[] = [];
   focusTopics: FocusTopic[] = [];
+  programs: Program[] = [];
 
   selectedState!: State;
   selectedPhase!: Phase;
   selectedFocusTopic!: FocusTopic;
+  selectedProgram!: Program;
+
 
   ngOnInit() {
     this.appState = AppState.Loading;
@@ -60,6 +66,7 @@ export class ProjectFormComponent implements OnInit {
     this.getStates();
     this.getPhases();
     this.getFocusTopics();
+    this.getPrograms();
 
     this.projectForm = this.fb.group({
       idProject: [0, Validators.required],
@@ -76,7 +83,7 @@ export class ProjectFormComponent implements OnInit {
       state: [this.selectedState, Validators.required],
       phase: [this.selectedPhase, Validators.required],
       focusTopic: [this.selectedFocusTopic, Validators.required],
-      programId: [0],
+      program: [this.selectedProgram],
       classId: [0],
       providerId: [0],
       projectTypeId: [0],
@@ -113,12 +120,27 @@ export class ProjectFormComponent implements OnInit {
       }
     });
   }
+
   private getFocusTopics() {
     this.focusTopicService.getFocusTopics().subscribe({
       next: (data: FocusTopic[]) => {
         this.focusTopics = data;
         if (data.length > 0) {
           this.selectedFocusTopic = data[0];
+        }
+      }, error: error => {
+        this.appState = AppState.Error;
+        throw error;
+      }
+    });
+  }
+
+  private getPrograms() {
+    this.programService.getPrograms().subscribe({
+      next: (data: Program[]) => {
+        this.programs = data;
+        if (data.length > 0) {
+          this.selectedProgram = data[0];
         }
       }, error: error => {
         this.appState = AppState.Error;
