@@ -2,7 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Project } from '../models/project.model';
-import { environment } from '../../.././environments/environment';
+import { environment } from '../../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class ProjectService {
@@ -22,5 +22,9 @@ export class ProjectService {
     return this.http.delete<void>(this.baseUrl + '/delete', {
       body: idProject
     });
+  }
+
+  updateProject(project: Project): Observable<Project> {
+    return this.http.post<Project>(this.baseUrl + '/update', project);
   }
 }

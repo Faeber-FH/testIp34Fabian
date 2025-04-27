@@ -1,4 +1,4 @@
-import {Component, inject, OnInit} from '@angular/core';
+import {Component, EventEmitter, inject, OnInit, Output} from '@angular/core';
 import {ProjectService} from '../../services/project.service';
 import {DatePipe} from '@angular/common';
 import {Project} from '../../models/project.model';
@@ -25,6 +25,8 @@ export class ProjectListComponent implements OnInit {
   displayedColumns = ['select', 'name', 'owner', 'created'];
   appState = AppState.Initializing;
   selectedProject!: Project;
+  @Output()
+  updateEvent = new EventEmitter<Project>();
 
   ngOnInit() {
     this.appState = AppState.Loading;
@@ -51,7 +53,7 @@ export class ProjectListComponent implements OnInit {
   }
 
   addData() {
-    this.router.navigate(['/add-project']);
+    this.router.navigate(['/add-project/']);
   }
 
   deleteData(idProject: number) {
@@ -64,5 +66,9 @@ export class ProjectListComponent implements OnInit {
         throw error;
       }
     });
+  }
+
+  updateData(project: Project){
+    this.updateEvent.emit(project);
   }
 }
