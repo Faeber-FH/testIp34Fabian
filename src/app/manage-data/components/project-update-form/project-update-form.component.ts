@@ -104,8 +104,9 @@ export class ProjectUpdateFormComponent implements OnInit {
         this.getScheduleTypes();
 
         this.projectUpdateForm = this.fb.group({
-            idProject: [null],
-            id: [this.project.idProject, Validators.required],
+            idProject: [this.project.idProject],
+            created: [this.project.created],
+            id: [this.project.id, Validators.required],
             name: [this.project.name, Validators.required],
             owner: [this.project.owner, Validators.required],
             startDate: [this.project.startDate, Validators.required],
