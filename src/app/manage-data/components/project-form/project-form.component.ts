@@ -1,12 +1,12 @@
 import {Component, inject, OnInit} from '@angular/core';
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
-import { ProjectService } from '../../services/project.service';
-import { Project } from '../../models/project.model';
-import { MatInputModule } from '@angular/material/input';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatCheckboxModule } from '@angular/material/checkbox';
-import { MatButtonModule} from '@angular/material/button';
-import { MatGridListModule } from '@angular/material/grid-list';
+import {ProjectService} from '../../services/project.service';
+import {Project} from '../../models/project.model';
+import {MatInputModule} from '@angular/material/input';
+import {MatFormFieldModule} from '@angular/material/form-field';
+import {MatCheckboxModule} from '@angular/material/checkbox';
+import {MatButtonModule} from '@angular/material/button';
+import {MatGridListModule} from '@angular/material/grid-list';
 import {State} from '../../models/state.model';
 import {AppState} from '../../models/app-state.model';
 import {StateService} from '../../services/state.service';
@@ -27,6 +27,7 @@ import {ColorService} from '../../services/color.service';
 import {Color} from '../../models/color.model';
 import {ScheduleTypeService} from '../../services/schedule-type.service';
 import {ScheduleType} from '../../models/schedule-type.model';
+import {Router} from '@angular/router';
 
 
 @Component({
@@ -56,6 +57,8 @@ export class ProjectFormComponent implements OnInit {
   private readonly scheduleTypeService = inject(ScheduleTypeService);
 
   protected readonly AppState = AppState;
+
+  private router = inject(Router);
 
   private fb: FormBuilder = inject(FormBuilder);
 
@@ -97,7 +100,8 @@ export class ProjectFormComponent implements OnInit {
     this.getScheduleTypes();
 
     this.projectForm = this.fb.group({
-      idProject: [0, Validators.required],
+      idProject: [null],
+      id: ['', Validators.required],
       name: ['', Validators.required],
       owner: ['', Validators.required],
       startDate: ['', Validators.required],
@@ -112,7 +116,7 @@ export class ProjectFormComponent implements OnInit {
       phase: [this.selectedPhase, Validators.required],
       focusTopic: [this.selectedFocusTopic, Validators.required],
       program: [this.selectedProgram],
-      class: [this.selectedClassEntity],
+      projectClass: [this.selectedClassEntity],
       provider: [this.selectedProvider],
       projectType: [this.selectedProjectType],
       color: [this.selectedColor],
@@ -141,7 +145,6 @@ export class ProjectFormComponent implements OnInit {
         if (data.length > 0) {
           this.selectedPhase = data[0];
         }
-        this.appState = AppState.Ready;
       }, error: error => {
         this.appState = AppState.Error;
         throw error;
@@ -240,6 +243,7 @@ export class ProjectFormComponent implements OnInit {
         if (data.length > 0) {
           this.selectedScheduleType = data[0];
         }
+        this.appState = AppState.Ready;
       }, error: error => {
         this.appState = AppState.Error;
         throw error;
@@ -250,10 +254,17 @@ export class ProjectFormComponent implements OnInit {
   onSubmit() {
     if (this.projectForm.valid) {
       const newProject: Project = this.projectForm.value;
+      const date = new Date();
+
+      const pad = (n: number) => n.toString().padStart(2, '0');
+      newProject.created = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}` +
+        `T${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+
       this.projectService.addProject(newProject).subscribe({
         next: project => {
           console.log('Project created successfully', project);
           this.projectForm.reset();
+          this.router.navigate(['/manage-data'])
         },
         error: error => {
           console.error('Error creating project', error);

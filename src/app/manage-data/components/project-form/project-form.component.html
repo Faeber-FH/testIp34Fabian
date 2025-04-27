@@ -28,6 +28,16 @@
           </div>
         </mat-grid-tile>
 
+        <!-- Project Id -->
+        <mat-grid-tile>
+          <div class="custom-tile-content">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Project Id</mat-label>
+              <input matInput formControlName="id" placeholder="Enter project Id">
+            </mat-form-field>
+          </div>
+        </mat-grid-tile>
+
         <!-- Start Date -->
         <mat-grid-tile>
           <div class="custom-tile-content">
@@ -112,7 +122,7 @@
               <mat-label>State</mat-label>
               <mat-select [(value)]="selectedState" formControlName="state">
                 @for (state of states; track state) {
-                  <mat-option [value]="state.idState">{{ state.name }}</mat-option>
+                  <mat-option [value]="state">{{ state.name }}</mat-option>
                 }
               </mat-select>
             </mat-form-field>
@@ -126,7 +136,7 @@
               <mat-label>Phase</mat-label>
               <mat-select [(value)]="selectedPhase" formControlName="phase">
                 @for (phase of phases; track phase) {
-                  <mat-option [value]="phase.idPhase">{{ phase.name }}</mat-option>
+                  <mat-option [value]="phase">{{ phase.name }}</mat-option>
                 }
               </mat-select>
             </mat-form-field>
@@ -140,7 +150,7 @@
               <mat-label>Parent Focus Topic</mat-label>
               <mat-select [(value)]="selectedFocusTopic" formControlName="focusTopic">
                 @for (focusTopic of focusTopics; track focusTopic) {
-                  <mat-option [value]="focusTopic.idFocusTopic">{{ focusTopic.name }}</mat-option>
+                  <mat-option [value]="focusTopic">{{ focusTopic.name }}</mat-option>
                 }
               </mat-select>
             </mat-form-field>
@@ -154,7 +164,7 @@
               <mat-label>Program</mat-label>
               <mat-select [(value)]="selectedProgram" formControlName="program">
                 @for (program of programs; track program) {
-                  <mat-option [value]="program.idProgram">{{ program.name }}</mat-option>
+                  <mat-option [value]="program">{{ program.name }}</mat-option>
                 }
               </mat-select>
             </mat-form-field>
@@ -166,9 +176,9 @@
           <div class="custom-tile-content">
             <mat-form-field appearance="outline" class="full-width">
               <mat-label>Class</mat-label>
-              <mat-select [(value)]="selectedClassEntity" formControlName="class">
+              <mat-select [(value)]="selectedClassEntity" formControlName="projectClass">
                 @for (classEntity of classEntities; track classEntity) {
-                  <mat-option [value]="classEntity.idClass">{{ classEntity.name }}</mat-option>
+                  <mat-option [value]="classEntity">{{ classEntity.name }}</mat-option>
                 }
               </mat-select>
             </mat-form-field>
@@ -182,7 +192,7 @@
               <mat-label>Provider</mat-label>
               <mat-select [(value)]="selectedProvider" formControlName="provider">
                 @for (provider of providers; track provider) {
-                  <mat-option [value]="provider.idProvider">{{ provider.name }}</mat-option>
+                  <mat-option [value]="provider">{{ provider.name }}</mat-option>
                 }
               </mat-select>
             </mat-form-field>
@@ -196,7 +206,7 @@
               <mat-label>Project Type</mat-label>
               <mat-select [(value)]="selectedProjectType" formControlName="projectType">
                 @for (projectType of projectTypes; track projectType) {
-                  <mat-option [value]="projectType.idProjectType">{{ projectType.name }}</mat-option>
+                  <mat-option [value]="projectType">{{ projectType.name }}</mat-option>
                 }
               </mat-select>
             </mat-form-field>
@@ -210,7 +220,7 @@
               <mat-label>Color</mat-label>
               <mat-select [(value)]="selectedColor" formControlName="color">
                 @for (color of colors; track color) {
-                  <mat-option [value]="color.idColor">{{ color.name }}</mat-option>
+                  <mat-option [value]="color">{{ color.name }}</mat-option>
                 }
               </mat-select>
             </mat-form-field>
@@ -222,9 +232,9 @@
           <div class="custom-tile-content">
             <mat-form-field appearance="outline" class="full-width">
               <mat-label>Schedule Type</mat-label>
-              <mat-select [(value)]="selectedScheduleType" formControlName="color">
+              <mat-select [(value)]="selectedScheduleType" formControlName="scheduleType">
                 @for (scheduleType of scheduleTypes; track scheduleType) {
-                  <mat-option [value]="scheduleType.idScheduleType">{{ scheduleType.name }}</mat-option>
+                  <mat-option [value]="scheduleType">{{ scheduleType.name }}</mat-option>
                 }
               </mat-select>
             </mat-form-field>

@@ -1,7 +1,18 @@
+import {State} from './state.model';
+import {Phase} from './phase.model';
+import {FocusTopic} from './focus-topic.model';
+import {Program} from './program.model';
+import {ClassEntity} from './class-entity.model';
+import {Provider} from './provider.model';
+import {ProjectType} from './project-type.model';
+import {Color} from './color.model';
+import {ScheduleType} from './schedule-type.model';
+
 export interface Project {
   idProject: number;
   name: string;
   owner: string;
+  created: string;
   startDate: string;
   endDate: string;
   strategic: boolean;
@@ -10,13 +21,13 @@ export interface Project {
   budget: number;
   points: number;
   progress: number;
-  stateId: number;
-  phaseId: number;
-  focusTopicId: number;
-  programId: number;
-  classId: number;
-  providerId: number;
-  projectTypeId: number;
-  colorId: number;
-  scheduleTypeId: number;
+  state: State;
+  phase: Phase;
+  focusTopic: FocusTopic;
+  program: Program;
+  projectClass: ClassEntity;
+  provider: Provider;
+  projectType: ProjectType;
+  color: Color;
+  scheduleType: ScheduleType;
 }
