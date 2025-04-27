@@ -55,6 +55,10 @@ export class ProjectUpdateFormComponent implements OnInit {
     private readonly colorService = inject(ColorService);
     private readonly scheduleTypeService = inject(ScheduleTypeService);
 
+    protected readonly AppState = AppState;
+
+    private router = inject(Router);
+
     private fb: FormBuilder = inject(FormBuilder);
 
     projectUpdateForm!: FormGroup;
@@ -62,11 +66,6 @@ export class ProjectUpdateFormComponent implements OnInit {
     appState = AppState.Initializing;
 
     @Input() project!: Project;
-
-    constructor(
-        private route: ActivatedRoute,
-        private router: Router,
-    ) {}
 
     states: State[] = [];
     phases: Phase[] = [];
@@ -263,7 +262,6 @@ export class ProjectUpdateFormComponent implements OnInit {
             this.projectService.updateProject(newProject).subscribe({
                 next: project => {
                     console.log('Project saved successfully', project);
-                    this.projectUpdateForm.reset();
                     this.router.navigate(['/manage-data'])
                 },
                 error: error => {
@@ -272,6 +270,4 @@ export class ProjectUpdateFormComponent implements OnInit {
             });
         }
     }
-
-    protected readonly AppState = AppState;
 }

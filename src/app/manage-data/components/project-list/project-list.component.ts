@@ -25,8 +25,7 @@ export class ProjectListComponent implements OnInit {
   displayedColumns = ['select', 'name', 'owner', 'created'];
   appState = AppState.Initializing;
   selectedProject!: Project;
-  @Output()
-  updateEvent = new EventEmitter<Project>();
+  @Output() updateEvent = new EventEmitter<Project>();
 
   ngOnInit() {
     this.appState = AppState.Loading;
