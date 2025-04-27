@@ -10,18 +10,19 @@ cache:
   paths:
     - node_modules/
 
-# Build Angular App
+# Build Angular app
 build-frontend-job:
   stage: build
   image: node:18
   script:
     - npm ci
-    - npm run build -- --output-path=dist
+    - npm run build
   artifacts:
     paths:
-      - dist
+      - dist/browser
   only: [merge_requests, main, dev]
 
+# Linting
 lint-frontend-job:
   stage: lint
   image: node:18
@@ -36,7 +37,7 @@ build-frontend-docker-job:
   stage: docker
   image: docker:24.0.6
   variables:
-    DOCKER_IMAGE_TAG: "${CI_REGISTRY_IMAGE}/backend:latest"
+    DOCKER_IMAGE_TAG: "${CI_REGISTRY_IMAGE}/frontend:latest"
     REMOTE_BUILD_DIR: ".ci-build"
   before_script:
     - apk add --no-cache openssh-client
@@ -48,7 +49,7 @@ build-frontend-docker-job:
   script:
     - ssh "${DEPLOY_USER}@${DEPLOY_HOST}" "mkdir -p ${REMOTE_BUILD_DIR}/build"
     - scp -r dist/browser/* "${DEPLOY_USER}@${DEPLOY_HOST}:${REMOTE_BUILD_DIR}/build/"
-    - scp Dockerfile "${DEPLOY_USER}@${DEPLOY_HOST}:${REMOTE_BUILD_DIR}/Dockerfile"
+    - scp Dockerfile nginx.conf "${DEPLOY_USER}@${DEPLOY_HOST}:${REMOTE_BUILD_DIR}/"
     - ssh "${DEPLOY_USER}@${DEPLOY_HOST}" "
       cd ${REMOTE_BUILD_DIR} &&
       echo '${CI_REGISTRY_PASSWORD}' |

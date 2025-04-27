@@ -2,9 +2,9 @@
   "name": "itstrategycontrolling-frontend",
   "version": "0.0.0",
   "scripts": {
-    "ng": "ng",
     "start": "ng serve",
-    "build": "ng build",
+    "build": "ng build --configuration=production --output-path=dist",
+    "build:dev": "ng build --configuration=development",
     "lint": "ng lint"
   },
   "private": true,
