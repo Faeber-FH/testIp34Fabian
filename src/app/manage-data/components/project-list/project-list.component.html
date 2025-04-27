@@ -3,7 +3,7 @@
 
     <div class="toolbar">
       <h2>Manage Data</h2>
-      <button mat-raised-button color="primary">+ Add Data</button>
+      <button mat-raised-button color="primary" (click)="addData()">+ Add Data</button>
     </div>
     <table mat-table [dataSource]="projects" class="mat-elevation-z1">
 
