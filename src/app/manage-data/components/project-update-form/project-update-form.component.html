@@ -206,7 +206,7 @@
                             <mat-label>Project Type</mat-label>
                             <mat-select [(value)]="selectedProjectType" formControlName="projectType">
                                 @for (projectType of projectTypes; track projectType) {
-                                    <mat-option [value]="projectType">{{ projectType.name }}</mat-option>
+                                    <mat-option [value]="project.projectType">{{ projectType.name }}</mat-option>
                                 }
                             </mat-select>
                         </mat-form-field>
