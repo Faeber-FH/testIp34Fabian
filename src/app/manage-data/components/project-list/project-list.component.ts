@@ -53,4 +53,16 @@ export class ProjectListComponent implements OnInit {
   addData() {
     this.router.navigate(['/add-project']);
   }
+
+  deleteData(idProject: number) {
+    this.projectService.deleteProject(idProject).subscribe({
+      next: () => {
+        this.ngOnInit(); // Load the updated list again
+      },
+      error: (error) => {
+        this.appState = AppState.Error;
+        throw error;
+      }
+    });
+  }
 }
