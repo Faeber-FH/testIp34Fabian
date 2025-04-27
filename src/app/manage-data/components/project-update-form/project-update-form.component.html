@@ -122,7 +122,7 @@
                             <mat-label>State</mat-label>
                             <mat-select formControlName="state">
                                 @for (state of states; track state) {
-                                    <mat-option [value]="state">{{ state.name }}</mat-option>
+                                    <mat-option [value]="project.state">{{ state.name }}</mat-option>
                                 }
                             </mat-select>
                         </mat-form-field>
@@ -136,7 +136,7 @@
                             <mat-label>Phase</mat-label>
                             <mat-select [(value)]="selectedPhase" formControlName="phase">
                                 @for (phase of phases; track phase) {
-                                    <mat-option [value]="phase">{{ phase.name }}</mat-option>
+                                    <mat-option [value]="project.phase">{{ phase.name }}</mat-option>
                                 }
                             </mat-select>
                         </mat-form-field>
@@ -150,7 +150,7 @@
                             <mat-label>Parent Focus Topic</mat-label>
                             <mat-select [(value)]="selectedFocusTopic" formControlName="focusTopic">
                                 @for (focusTopic of focusTopics; track focusTopic) {
-                                    <mat-option [value]="focusTopic">{{ focusTopic.name }}</mat-option>
+                                    <mat-option [value]="project.focusTopic">{{ focusTopic.name }}</mat-option>
                                 }
                             </mat-select>
                         </mat-form-field>
@@ -164,7 +164,7 @@
                             <mat-label>Program</mat-label>
                             <mat-select [(value)]="selectedProgram" formControlName="program">
                                 @for (program of programs; track program) {
-                                    <mat-option [value]="program">{{ program.name }}</mat-option>
+                                    <mat-option [value]="project.program">{{ program.name }}</mat-option>
                                 }
                             </mat-select>
                         </mat-form-field>
@@ -178,7 +178,7 @@
                             <mat-label>Class</mat-label>
                             <mat-select [(value)]="selectedClassEntity" formControlName="projectClass">
                                 @for (classEntity of classEntities; track classEntity) {
-                                    <mat-option [value]="classEntity">{{ classEntity.name }}</mat-option>
+                                    <mat-option [value]="project.projectClass">{{ classEntity.name }}</mat-option>
                                 }
                             </mat-select>
                         </mat-form-field>
@@ -192,7 +192,7 @@
                             <mat-label>Provider</mat-label>
                             <mat-select [(value)]="selectedProvider" formControlName="provider">
                                 @for (provider of providers; track provider) {
-                                    <mat-option [value]="provider">{{ provider.name }}</mat-option>
+                                    <mat-option [value]="project.provider">{{ provider.name }}</mat-option>
                                 }
                             </mat-select>
                         </mat-form-field>
@@ -234,7 +234,7 @@
                             <mat-label>Schedule Type</mat-label>
                             <mat-select [(value)]="selectedScheduleType" formControlName="scheduleType">
                                 @for (scheduleType of scheduleTypes; track scheduleType) {
-                                    <mat-option [value]="scheduleType">{{ scheduleType.name }}</mat-option>
+                                    <mat-option [value]="project.scheduleType">{{ scheduleType.name }}</mat-option>
                                 }
                             </mat-select>
                         </mat-form-field>
