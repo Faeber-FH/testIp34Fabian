@@ -91,8 +91,6 @@ export class ProjectUpdateFormComponent implements OnInit {
     ngOnInit() {
         this.appState = AppState.Loading;
 
-        console.log(this.project);
-
         this.getStates();
 
         this.projectUpdateForm = this.fb.group({
