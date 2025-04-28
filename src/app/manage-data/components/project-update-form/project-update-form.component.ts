@@ -262,8 +262,7 @@ export class ProjectUpdateFormComponent implements OnInit {
             this.projectService.updateProject(newProject).subscribe({
                 next: project => {
                     console.log('Project saved successfully', project);
-                    this.router.navigate(['/manage-data'])
-                },
+                    this.router.navigate(['/manage-data'])               },
                 error: error => {
                     console.error('Error saving project', error);
                 }
