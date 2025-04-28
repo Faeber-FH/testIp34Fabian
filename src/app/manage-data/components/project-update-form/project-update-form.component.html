@@ -220,7 +220,7 @@
                             <mat-label>Color</mat-label>
                             <mat-select [(value)]="selectedColor" formControlName="color">
                                 @for (color of colors; track color) {
-                                    <mat-option [value]="color">{{ color.name }}</mat-option>
+                                    <mat-option [value]="project.color">{{ color.name }}</mat-option>
                                 }
                             </mat-select>
                         </mat-form-field>
