@@ -94,14 +94,6 @@ export class ProjectUpdateFormComponent implements OnInit {
         console.log(this.project);
 
         this.getStates();
-        this.getPhases();
-        this.getFocusTopics();
-        this.getPrograms();
-        this.getClassEntities();
-        this.getProviders();
-        this.getProjectTypes();
-        this.getColors();
-        this.getScheduleTypes();
 
         this.projectUpdateForm = this.fb.group({
             idProject: [this.project.idProject],
@@ -136,6 +128,7 @@ export class ProjectUpdateFormComponent implements OnInit {
                 if (data.length > 0) {
                     this.selectedState = data[0];
                 }
+                this.getPhases();
             }, error: error => {
                 this.appState = AppState.Error;
                 throw error;
@@ -150,6 +143,7 @@ export class ProjectUpdateFormComponent implements OnInit {
                 if (data.length > 0) {
                     this.selectedPhase = data[0];
                 }
+                this.getFocusTopics();
             }, error: error => {
                 this.appState = AppState.Error;
                 throw error;
@@ -164,6 +158,7 @@ export class ProjectUpdateFormComponent implements OnInit {
                 if (data.length > 0) {
                     this.selectedFocusTopic = data[0];
                 }
+                this.getPrograms();
             }, error: error => {
                 this.appState = AppState.Error;
                 throw error;
@@ -178,6 +173,7 @@ export class ProjectUpdateFormComponent implements OnInit {
                 if (data.length > 0) {
                     this.selectedProgram = data[0];
                 }
+                this.getClassEntities();
             }, error: error => {
                 this.appState = AppState.Error;
                 throw error;
@@ -192,6 +188,7 @@ export class ProjectUpdateFormComponent implements OnInit {
                 if (data.length > 0) {
                     this.selectedClassEntity = data[0];
                 }
+                this.getProviders();
             }, error: error => {
                 this.appState = AppState.Error;
                 throw error;
@@ -206,6 +203,7 @@ export class ProjectUpdateFormComponent implements OnInit {
                 if (data.length > 0) {
                     this.selectedProvider = data[0];
                 }
+                this.getProjectTypes();
             }, error: error => {
                 this.appState = AppState.Error;
                 throw error;
@@ -220,6 +218,7 @@ export class ProjectUpdateFormComponent implements OnInit {
                 if (data.length > 0) {
                     this.selectedProjectType = data[0];
                 }
+                this.getColors();
             }, error: error => {
                 this.appState = AppState.Error;
                 throw error;
@@ -234,6 +233,7 @@ export class ProjectUpdateFormComponent implements OnInit {
                 if (data.length > 0) {
                     this.selectedColor = data[0];
                 }
+                this.getScheduleTypes();
             }, error: error => {
                 this.appState = AppState.Error;
                 throw error;
