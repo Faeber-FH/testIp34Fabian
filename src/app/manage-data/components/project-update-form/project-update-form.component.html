@@ -244,9 +244,12 @@
             </mat-grid-list>
 
             <!-- Submit Button -->
-            <div class="submit-button">
+            <div class="actions">
                 <button mat-raised-button color="primary" type="submit" [disabled]="projectUpdateForm.invalid">
                     Save Project
+                </button>
+                <button mat-raised-button color="warn" type="button" (click)="onCancel()">
+                    Cancel
                 </button>
             </div>
         </form>

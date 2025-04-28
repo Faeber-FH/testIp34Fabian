@@ -1,6 +1,5 @@
 import {Component, inject, Input, OnInit} from '@angular/core';
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
-import {ActivatedRoute, Router} from '@angular/router';
 import {Project} from "../../models/project.model";
 import {MatFormFieldModule} from "@angular/material/form-field";
 import {MatSelectModule} from "@angular/material/select";
@@ -28,6 +27,7 @@ import {ProviderService} from "../../services/provider.service";
 import {ProjectTypeService} from "../../services/project-type.service";
 import {ColorService} from "../../services/color.service";
 import {ScheduleTypeService} from "../../services/schedule-type.service";
+import {Router} from "@angular/router";
 
 @Component({
     selector: 'app-project-update-form',
@@ -56,6 +56,7 @@ export class ProjectUpdateFormComponent implements OnInit {
     private readonly scheduleTypeService = inject(ScheduleTypeService);
 
     protected readonly AppState = AppState;
+    protected readonly window = window;
 
     private router = inject(Router);
 
@@ -258,16 +259,21 @@ export class ProjectUpdateFormComponent implements OnInit {
     onSubmit() {
         if (this.projectUpdateForm.valid) {
             const newProject: Project = this.projectUpdateForm.value;
-
             this.projectService.updateProject(newProject).subscribe({
                 next: project => {
                     console.log('Project saved successfully', project);
                     this.router.navigate(['/manage-data'])
+                    window.location.reload();
                 },
                 error: error => {
                     console.error('Error saving project', error);
                 }
             });
         }
+    }
+
+    onCancel() {
+        this.router.navigate(['/manage-data'])
+        window.location.reload();
     }
 }
