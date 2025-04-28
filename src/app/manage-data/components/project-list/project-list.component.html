@@ -38,7 +38,7 @@
     </table>
 
     <div class="actions">
-      <button mat-raised-button color="accent" [disabled]="!selectedProject">Edit</button>
+      <button mat-raised-button color="accent" [disabled]="!selectedProject" (click)="updateData(selectedProject)">Edit</button>
       <button mat-raised-button color="warn" [disabled]="!selectedProject" (click)="deleteData(selectedProject.idProject)">Delete</button>
     </div>
   </div>

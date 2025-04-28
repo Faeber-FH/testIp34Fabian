@@ -1,1 +1,5 @@
-<app-project-list />
+@if (project) {
+  <app-project-update-form [project]="project" />
+} @else {
+  <app-project-list (updateEvent)="updateData($event)"/>
+}

@@ -1,10 +1,22 @@
-import {ProjectListComponent} from '../../components/project-list/project-list.component';
 import {Component} from '@angular/core';
+import {Project} from '../../models/project.model';
+import {ProjectUpdateFormComponent} from '../../components/project-update-form/project-update-form.component';
+import {ProjectListComponent} from '../../components/project-list/project-list.component';
 
 @Component({
   selector: 'app-manage-data-overview',
   standalone: true,
-  imports: [ProjectListComponent],
+  imports: [
+    ProjectUpdateFormComponent,
+    ProjectListComponent
+  ],
   templateUrl: './manage-data-overview.component.html'
 })
-export class ManageDataOverviewComponent {}
+export class ManageDataOverviewComponent {
+
+  protected project!: Project;
+
+  updateData(project: Project) {
+    this.project = project;
+  }
+}
