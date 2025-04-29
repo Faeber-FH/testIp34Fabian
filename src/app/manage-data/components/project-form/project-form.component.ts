@@ -1,34 +1,36 @@
-import {Component, inject, OnInit} from '@angular/core';
-import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
-import {ProjectService} from '../../services/project.service';
-import {Project} from '../../models/project.model';
-import {MatInputModule} from '@angular/material/input';
-import {MatFormFieldModule} from '@angular/material/form-field';
-import {MatCheckboxModule} from '@angular/material/checkbox';
-import {MatButtonModule} from '@angular/material/button';
-import {MatGridListModule} from '@angular/material/grid-list';
-import {State} from '../../models/state.model';
-import {AppState} from '../../models/app-state.model';
-import {StateService} from '../../services/state.service';
-import {MatSelectModule} from '@angular/material/select';
-import {PhaseService} from '../../services/phase.service';
-import {Phase} from '../../models/phase.model';
-import {FocusTopicService} from '../../services/focus-topic.service';
-import {FocusTopic} from '../../models/focus-topic.model';
-import {ProgramService} from '../../services/program.service';
-import {Program} from '../../models/program.model';
-import {ClassEntityService} from '../../services/class-entity.service';
-import {ClassEntity} from '../../models/class-entity.model';
-import {ProviderService} from '../../services/provider.service';
-import {Provider} from '../../models/provider.model';
-import {ProjectTypeService} from '../../services/project-type.service';
-import {ProjectType} from '../../models/project-type.model';
-import {ColorService} from '../../services/color.service';
-import {Color} from '../../models/color.model';
-import {ScheduleTypeService} from '../../services/schedule-type.service';
-import {ScheduleType} from '../../models/schedule-type.model';
-import {Router} from '@angular/router';
-
+import { Component, inject, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ProjectService } from '../../services/project.service';
+import { Project } from '../../models/project.model';
+import { MatInputModule } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatButtonModule } from '@angular/material/button';
+import { MatGridListModule } from '@angular/material/grid-list';
+import { State } from '../../models/state.model';
+import { AppState } from '../../models/app-state.model';
+import { StateService } from '../../services/state.service';
+import { MatSelectModule } from '@angular/material/select';
+import { PhaseService } from '../../services/phase.service';
+import { Phase } from '../../models/phase.model';
+import { FocusTopicService } from '../../services/focus-topic.service';
+import { FocusTopic } from '../../models/focus-topic.model';
+import { ProgramService } from '../../services/program.service';
+import { Program } from '../../models/program.model';
+import { ClassEntityService } from '../../services/class-entity.service';
+import { ClassEntity } from '../../models/class-entity.model';
+import { ProviderService } from '../../services/provider.service';
+import { Provider } from '../../models/provider.model';
+import { ProjectTypeService } from '../../services/project-type.service';
+import { ProjectType } from '../../models/project-type.model';
+import { ColorService } from '../../services/color.service';
+import { Color } from '../../models/color.model';
+import { ScheduleTypeService } from '../../services/schedule-type.service';
+import { ScheduleType } from '../../models/schedule-type.model';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatNativeDateModule } from '@angular/material/core';
 
 @Component({
   selector: 'app-project-form',
@@ -40,6 +42,9 @@ import {Router} from '@angular/router';
     MatCheckboxModule,
     MatButtonModule,
     MatGridListModule,
+    CommonModule,
+    MatDatepickerModule,
+    MatNativeDateModule,
     MatSelectModule,
   ],
   styleUrls: ['./project-form.component.scss']
@@ -271,5 +276,9 @@ export class ProjectFormComponent implements OnInit {
         }
       });
     }
+  }
+
+  onCancel() {
+    this.router.navigate(['/manage-data']);
   }
 }
