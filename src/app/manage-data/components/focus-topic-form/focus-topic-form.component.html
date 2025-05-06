@@ -1,0 +1,46 @@
+@if (appState === AppState.Ready) {
+<div class="form-container">
+  <div class="toolbar">
+    <h2>Add Focus Topic</h2>
+  </div>
+
+  <form [formGroup]="focusTopicForm" (ngSubmit)="onSubmit()" class="focus-topic-form">
+    <mat-grid-list cols="2" rowHeight="fit">
+
+      <!-- Name -->
+      <mat-grid-tile>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Name</mat-label>
+          <input matInput formControlName="name" placeholder="Enter name">
+        </mat-form-field>
+      </mat-grid-tile>
+
+      <!-- Description (multiline) -->
+      <mat-grid-tile>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Description</mat-label>
+          <textarea matInput formControlName="description" placeholder="Enter description" rows="4"></textarea>
+        </mat-form-field>
+      </mat-grid-tile>
+
+      <!-- Parent Action Field -->
+      <mat-grid-tile>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Parent Action Field</mat-label>
+          <mat-select [(value)]="selectedActionField" formControlName="parentActionField">
+            @for (field of actionFields; track field) {
+            <mat-option [value]="field">{{ field.name }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </mat-grid-tile>
+    </mat-grid-list>
+
+    <div class="submit-button">
+      <button mat-raised-button color="primary" type="submit" [disabled]="focusTopicForm.invalid">
+        Create Focus Topic
+      </button>
+    </div>
+  </form>
+</div>
+}
