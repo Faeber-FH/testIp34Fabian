@@ -8,10 +8,12 @@ export const routes: Routes = [
   { path: '',
     component: LayoutComponent,
     children: [
-      { path: 'manage-data', component: ManageDataOverviewComponent },
+      { path: 'manage-data',
+        component: ManageDataOverviewComponent,
+      },
+      { path: 'manage-data/project/add', component: ProjectFormComponent },
+      { path: 'manage-data/project/update', component: ProjectUpdateFormComponent },
       { path: '', redirectTo: 'manage-data', pathMatch: 'full' },
   ]},
-  { path: 'add-project', component: ProjectFormComponent },
-  { path: 'update-project', component: ProjectUpdateFormComponent },
   { path: '**', redirectTo: '/manage-data' }
 ];
