@@ -12,7 +12,7 @@ export const routes: Routes = [
         component: ManageDataOverviewComponent,
       },
       { path: 'manage-data/project/add', component: ProjectFormComponent },
-      { path: 'manage-data/project/update', component: ProjectUpdateFormComponent },
+      { path: 'manage-data/project/update/:id', component: ProjectUpdateFormComponent },
       { path: '', redirectTo: 'manage-data', pathMatch: 'full' },
   ]},
   { path: '**', redirectTo: '/manage-data' }

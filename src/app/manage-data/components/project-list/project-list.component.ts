@@ -67,7 +67,7 @@ export class ProjectListComponent implements OnInit {
     });
   }
 
-  updateData(project: Project){
-    this.updateEvent.emit(project);
+  updateData(idProject: number){
+    this.router.navigate(['manage-data/project/update/', idProject]);
   }
 }

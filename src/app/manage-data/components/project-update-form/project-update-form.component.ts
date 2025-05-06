@@ -1,4 +1,4 @@
-import { Component, inject, Input, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Project } from "../../models/project.model";
 import { MatFormFieldModule } from "@angular/material/form-field";
@@ -31,6 +31,7 @@ import { Router } from "@angular/router";
 import { CommonModule } from "@angular/common";
 import { MatDatepickerModule } from "@angular/material/datepicker";
 import { MatNativeDateModule } from "@angular/material/core";
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
     selector: 'app-project-update-form',
@@ -60,6 +61,7 @@ export class ProjectUpdateFormComponent implements OnInit {
     private readonly projectTypeService = inject(ProjectTypeService);
     private readonly colorService = inject(ColorService);
     private readonly scheduleTypeService = inject(ScheduleTypeService);
+    private readonly route = inject(ActivatedRoute);
 
     protected readonly AppState = AppState;
     protected readonly window = window;
@@ -72,7 +74,7 @@ export class ProjectUpdateFormComponent implements OnInit {
 
     appState = AppState.Initializing;
 
-    @Input() project!: Project;
+    project!: Project;
 
     states: State[] = [];
     phases: Phase[] = [];
@@ -97,33 +99,50 @@ export class ProjectUpdateFormComponent implements OnInit {
     ngOnInit() {
         this.appState = AppState.Loading;
 
-        this.getStates();
+        this.getProject();
+    }
 
-        this.projectUpdateForm = this.fb.group({
-            idProject: [this.project.idProject],
-            created: [this.project.created],
-            id: [this.project.id, Validators.required],
-            name: [this.project.name, Validators.required],
-            owner: [this.project.owner, Validators.required],
-            startDate: [this.project.startDate, Validators.required],
-            endDate: [this.project.endDate, Validators.required],
-            strategic: [this.project.strategic],
-            effortDay: [this.project.effortDay, Validators.required],
-            dayCost: [this.project.dayCost, Validators.required],
-            budget: [this.project.budget, Validators.required],
-            points: [this.project.points],
-            progress: [this.project.progress],
-            state: [this.project.state?.idState, Validators.required],
-            phase: [this.project.phase?.idPhase, Validators.required],
-            focusTopic: [this.project.focusTopic?.idFocusTopic, Validators.required],
-            program: [this.project.program?.idProgram],
-            projectClass: [this.project.projectClass?.idClass],
-            provider: [this.project.provider?.idProvider],
-            projectType: [this.project.projectType?.idProjectType],
-            color: [this.project.color?.idColor],
-            scheduleType: [this.project.scheduleType?.idScheduleType],
-        });
-        console.log(this.project.color);
+    private getProject() {
+        const projectToEditId = this.route.snapshot.paramMap.get('id');
+        if (projectToEditId) {
+            this.projectService.getProject(Number(projectToEditId)).subscribe({
+                next: (data: Project) => {
+                    this.project = data;
+
+                    this.projectUpdateForm = this.fb.group({
+                        idProject: [this.project.idProject],
+                        created: [this.project.created],
+                        id: [this.project.id, Validators.required],
+                        name: [this.project.name, Validators.required],
+                        owner: [this.project.owner, Validators.required],
+                        startDate: [this.project.startDate, Validators.required],
+                        endDate: [this.project.endDate, Validators.required],
+                        strategic: [this.project.strategic],
+                        effortDay: [this.project.effortDay, Validators.required],
+                        dayCost: [this.project.dayCost, Validators.required],
+                        budget: [this.project.budget, Validators.required],
+                        points: [this.project.points],
+                        progress: [this.project.progress],
+                        state: [this.project.state?.idState, Validators.required],
+                        phase: [this.project.phase?.idPhase, Validators.required],
+                        focusTopic: [this.project.focusTopic?.idFocusTopic, Validators.required],
+                        program: [this.project.program?.idProgram],
+                        projectClass: [this.project.projectClass?.idClass],
+                        provider: [this.project.provider?.idProvider],
+                        projectType: [this.project.projectType?.idProjectType],
+                        color: [this.project.color?.idColor],
+                        scheduleType: [this.project.scheduleType?.idScheduleType],
+                    });
+
+                    this.getStates();
+                }, error: error => {
+                    this.appState = AppState.Error;
+                    throw error;
+                }
+            });
+        } else {
+            console.error('Invalid project ID');
+        }
     }
 
     private getStates() {
@@ -273,12 +292,10 @@ export class ProjectUpdateFormComponent implements OnInit {
             updatedProject.provider = this.providers[this.projectUpdateForm.get('provider')?.value - 1];
             updatedProject.projectType = this.projectTypes[this.projectUpdateForm.get('projectType')?.value - 1];
 
-            console.log(updatedProject.color);
             this.projectService.updateProject(updatedProject).subscribe({
                 next: project => {
                     console.log('Project updated successfully', project);
                     this.router.navigate(['/manage-data'])
-                    window.location.reload();
                 },
                 error: error => {
                     console.error('Error updating project', error);
@@ -289,6 +306,5 @@ export class ProjectUpdateFormComponent implements OnInit {
 
     onCancel() {
         this.router.navigate(['/manage-data'])
-        window.location.reload();
     }
 }
