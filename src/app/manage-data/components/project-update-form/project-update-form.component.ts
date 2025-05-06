@@ -1,33 +1,36 @@
-import {Component, inject, Input, OnInit} from '@angular/core';
-import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
-import {Project} from "../../models/project.model";
-import {MatFormFieldModule} from "@angular/material/form-field";
-import {MatSelectModule} from "@angular/material/select";
-import {MatInputModule} from "@angular/material/input";
-import {MatCheckboxModule} from "@angular/material/checkbox";
-import {MatButtonModule} from "@angular/material/button";
-import {MatGridListModule} from "@angular/material/grid-list";
-import {State} from "../../models/state.model";
-import {Phase} from "../../models/phase.model";
-import {FocusTopic} from "../../models/focus-topic.model";
-import {Program} from "../../models/program.model";
-import {ClassEntity} from "../../models/class-entity.model";
-import {Provider} from "../../models/provider.model";
-import {ProjectType} from "../../models/project-type.model";
-import {Color} from "../../models/color.model";
-import {ScheduleType} from "../../models/schedule-type.model";
-import {AppState} from "../../models/app-state.model";
-import {ProjectService} from "../../services/project.service";
-import {StateService} from "../../services/state.service";
-import {PhaseService} from "../../services/phase.service";
-import {FocusTopicService} from "../../services/focus-topic.service";
-import {ProgramService} from "../../services/program.service";
-import {ClassEntityService} from "../../services/class-entity.service";
-import {ProviderService} from "../../services/provider.service";
-import {ProjectTypeService} from "../../services/project-type.service";
-import {ColorService} from "../../services/color.service";
-import {ScheduleTypeService} from "../../services/schedule-type.service";
-import {Router} from "@angular/router";
+import { Component, inject, Input, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Project } from "../../models/project.model";
+import { MatFormFieldModule } from "@angular/material/form-field";
+import { MatSelectModule } from "@angular/material/select";
+import { MatInputModule } from "@angular/material/input";
+import { MatCheckboxModule } from "@angular/material/checkbox";
+import { MatButtonModule } from "@angular/material/button";
+import { MatGridListModule } from "@angular/material/grid-list";
+import { State } from "../../models/state.model";
+import { Phase } from "../../models/phase.model";
+import { FocusTopic } from "../../models/focus-topic.model";
+import { Program } from "../../models/program.model";
+import { ClassEntity } from "../../models/class-entity.model";
+import { Provider } from "../../models/provider.model";
+import { ProjectType } from "../../models/project-type.model";
+import { Color } from "../../models/color.model";
+import { ScheduleType } from "../../models/schedule-type.model";
+import { AppState } from "../../models/app-state.model";
+import { ProjectService } from "../../services/project.service";
+import { StateService } from "../../services/state.service";
+import { PhaseService } from "../../services/phase.service";
+import { FocusTopicService } from "../../services/focus-topic.service";
+import { ProgramService } from "../../services/program.service";
+import { ClassEntityService } from "../../services/class-entity.service";
+import { ProviderService } from "../../services/provider.service";
+import { ProjectTypeService } from "../../services/project-type.service";
+import { ColorService } from "../../services/color.service";
+import { ScheduleTypeService } from "../../services/schedule-type.service";
+import { Router } from "@angular/router";
+import { CommonModule } from "@angular/common";
+import { MatDatepickerModule } from "@angular/material/datepicker";
+import { MatNativeDateModule } from "@angular/material/core";
 
 @Component({
     selector: 'app-project-update-form',
@@ -38,6 +41,9 @@ import {Router} from "@angular/router";
         MatCheckboxModule,
         MatButtonModule,
         MatGridListModule,
+        CommonModule,
+        MatDatepickerModule,
+        MatNativeDateModule,
         MatSelectModule,
     ],
     templateUrl: './project-update-form.component.html',
@@ -107,16 +113,17 @@ export class ProjectUpdateFormComponent implements OnInit {
             budget: [this.project.budget, Validators.required],
             points: [this.project.points],
             progress: [this.project.progress],
-            state: [this.project.state, Validators.required],
-            phase: [this.project.phase, Validators.required],
-            focusTopic: [this.project.focusTopic, Validators.required],
-            program: [this.project.program],
-            projectClass: [this.project.projectClass],
-            provider: [this.project.provider],
-            projectType: [this.project.projectType],
-            color: [this.project.color],
-            scheduleType: [this.project.scheduleType],
+            state: [this.project.state?.idState, Validators.required],
+            phase: [this.project.phase?.idPhase, Validators.required],
+            focusTopic: [this.project.focusTopic?.idFocusTopic, Validators.required],
+            program: [this.project.program?.idProgram],
+            projectClass: [this.project.projectClass?.idClass],
+            provider: [this.project.provider?.idProvider],
+            projectType: [this.project.projectType?.idProjectType],
+            color: [this.project.color?.idColor],
+            scheduleType: [this.project.scheduleType?.idScheduleType],
         });
+        console.log(this.project.color);
     }
 
     private getStates() {
@@ -228,9 +235,7 @@ export class ProjectUpdateFormComponent implements OnInit {
         this.colorService.getColors().subscribe({
             next: (data: Color[]) => {
                 this.colors = data;
-                if (data.length > 0) {
-                    this.selectedColor = data[0];
-                }
+
                 this.getScheduleTypes();
             }, error: error => {
                 this.appState = AppState.Error;
@@ -256,15 +261,27 @@ export class ProjectUpdateFormComponent implements OnInit {
 
     onSubmit() {
         if (this.projectUpdateForm.valid) {
-            const newProject: Project = this.projectUpdateForm.value;
-            this.projectService.updateProject(newProject).subscribe({
+            const updatedProject: Project = this.projectUpdateForm.value;
+
+            updatedProject.color = this.colors[this.projectUpdateForm.get('color')?.value - 1];
+            updatedProject.scheduleType = this.scheduleTypes[this.projectUpdateForm.get('scheduleType')?.value - 1];
+            updatedProject.state = this.states[this.projectUpdateForm.get('state')?.value - 1] ?? this.states[0];
+            updatedProject.phase = this.phases[this.projectUpdateForm.get('phase')?.value - 1] ?? this.phases[0];
+            updatedProject.focusTopic = this.focusTopics[this.projectUpdateForm.get('focusTopic')?.value - 1] ?? this.focusTopics[0];
+            updatedProject.program = this.programs[this.projectUpdateForm.get('program')?.value - 1];
+            updatedProject.projectClass = this.classEntities[this.projectUpdateForm.get('projectClass')?.value - 1];
+            updatedProject.provider = this.providers[this.projectUpdateForm.get('provider')?.value - 1];
+            updatedProject.projectType = this.projectTypes[this.projectUpdateForm.get('projectType')?.value - 1];
+
+            console.log(updatedProject.color);
+            this.projectService.updateProject(updatedProject).subscribe({
                 next: project => {
-                    console.log('Project saved successfully', project);
+                    console.log('Project updated successfully', project);
                     this.router.navigate(['/manage-data'])
                     window.location.reload();
                 },
                 error: error => {
-                    console.error('Error saving project', error);
+                    console.error('Error updating project', error);
                 }
             });
         }
