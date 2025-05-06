@@ -4,6 +4,9 @@
 </mat-toolbar>
 <mat-nav-list>
   @for (route of routes; track route) {
-    <a mat-list-item routerLink="{{ route.routePath }}" routerLinkActive="active-link">{{ route.name }}</a>
+    <a mat-list-item
+       [routerLink]="route.routePath"
+       routerLinkActive="active-link">
+      {{ route.name }}</a>
   }
 </mat-nav-list>
