@@ -1,0 +1,14 @@
+<mat-toolbar color="primary" class="topbar">
+
+  <span class="spacer"></span>
+
+  <div class="profile-section">
+    User
+    <button class="avatar" mat-icon-button [matMenuTriggerFor]="profileMenu">
+      <i class="material-icons">person</i>
+    </button>
+    <mat-menu #profileMenu="matMenu">
+      <button mat-menu-item>Logout</button>
+    </mat-menu>
+  </div>
+</mat-toolbar>
