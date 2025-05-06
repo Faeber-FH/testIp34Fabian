@@ -27,7 +27,7 @@ import { ColorService } from '../../services/color.service';
 import { Color } from '../../models/color.model';
 import { ScheduleTypeService } from '../../services/schedule-type.service';
 import { ScheduleType } from '../../models/schedule-type.model';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
@@ -60,16 +60,16 @@ export class ProjectFormComponent implements OnInit {
   private readonly projectTypeService = inject(ProjectTypeService);
   private readonly colorService = inject(ColorService);
   private readonly scheduleTypeService = inject(ScheduleTypeService);
-
-  protected readonly AppState = AppState;
-
+  private readonly route = inject(ActivatedRoute);
   private router = inject(Router);
-
   private fb: FormBuilder = inject(FormBuilder);
 
+  protected readonly AppState = AppState;
   projectForm!: FormGroup;
-
   appState = AppState.Initializing;
+  isEditMode = false;
+  projectId: number | null = null;
+  formTitle = 'Add Project';
 
   states: State[] = [];
   phases: Phase[] = [];
@@ -81,200 +81,169 @@ export class ProjectFormComponent implements OnInit {
   colors: Color[] = [];
   scheduleTypes: ScheduleType[] = [];
 
-  selectedState!: State;
-  selectedPhase!: Phase;
-  selectedFocusTopic!: FocusTopic;
-  selectedProgram!: Program;
-  selectedClassEntity!: ClassEntity;
-  selectedProvider!: Provider;
-  selectedProjectType!: ProjectType;
-  selectedColor!: Color;
-  selectedScheduleType!: ScheduleType;
-
   ngOnInit() {
     this.appState = AppState.Loading;
 
-    this.getStates();
-    this.getPhases();
-    this.getFocusTopics();
-    this.getPrograms();
-    this.getClassEntities();
-    this.getProviders();
-    this.getProjectTypes();
-    this.getColors();
-    this.getScheduleTypes();
+    const projectIdParam = this.route.snapshot.paramMap.get('id');
+    this.isEditMode = !!projectIdParam;
 
-    this.projectForm = this.fb.group({
-      idProject: [null],
-      id: ['', Validators.required],
-      name: ['', Validators.required],
-      owner: ['', Validators.required],
-      startDate: ['', Validators.required],
-      endDate: ['', Validators.required],
-      strategic: [false],
-      effortDay: [0, Validators.required],
-      dayCost: [0, Validators.required],
-      budget: [0, Validators.required],
-      points: [0],
-      progress: [0],
-      state: [this.selectedState, Validators.required],
-      phase: [this.selectedPhase, Validators.required],
-      focusTopic: [this.selectedFocusTopic, Validators.required],
-      program: [this.selectedProgram],
-      projectClass: [this.selectedClassEntity],
-      provider: [this.selectedProvider],
-      projectType: [this.selectedProjectType],
-      color: [this.selectedColor],
-      scheduleType: [this.selectedScheduleType],
+
+    if (this.isEditMode) {
+      this.projectId = Number(projectIdParam);
+      this.formTitle = 'Update Project';
+      this.loadProject(this.projectId);
+    } else {
+      this.initializeForm();
+      this.loadReferenceData();
+    }
+  }
+
+  private loadProject(id: number) {
+    this.projectService.getProject(id).subscribe({
+      next: (project: Project) => {
+        this.initializeForm(project);
+        this.loadReferenceData();
+      },
+      error: error => {
+        console.error('Error loading project', error);
+        this.appState = AppState.Error;
+      }
     });
   }
 
-  private getStates() {
+  private initializeForm(project?: Project) {
+    this.projectForm = this.fb.group({
+      idProject: [project?.idProject || null],
+      created: [project?.created || null],
+      id: [project?.id || '', Validators.required],
+      name: [project?.name || '', Validators.required],
+      owner: [project?.owner || '', Validators.required],
+      startDate: [project?.startDate || '', Validators.required],
+      endDate: [project?.endDate || '', Validators.required],
+      strategic: [project?.strategic || false],
+      effortDay: [project?.effortDay || 0, Validators.required],
+      dayCost: [project?.dayCost || 0, Validators.required],
+      budget: [project?.budget || 0, Validators.required],
+      points: [project?.points || 0],
+      progress: [project?.progress || 0],
+      state: [project?.state?.idState || null, Validators.required],
+      phase: [project?.phase?.idPhase || null, Validators.required],
+      focusTopic: [project?.focusTopic?.idFocusTopic || null, Validators.required],
+      program: [project?.program?.idProgram || null],
+      projectClass: [project?.projectClass?.idClass || null],
+      provider: [project?.provider?.idProvider || null],
+      projectType: [project?.projectType?.idProjectType || null],
+      color: [project?.color?.idColor || null],
+      scheduleType: [project?.scheduleType?.idScheduleType || null],
+    });
+  }
+
+  private loadReferenceData() {
     this.stateService.getStates().subscribe({
       next: (data: State[]) => {
         this.states = data;
-        if (data.length > 0) {
-          this.selectedState = data[0];
-        }
-      }, error: error => {
-        this.appState = AppState.Error;
-        throw error;
-      }
+        this.phaseService.getPhases().subscribe({
+          next: (data: Phase[]) => {
+            this.phases = data;
+            this.focusTopicService.getFocusTopics().subscribe({
+              next: (data: FocusTopic[]) => {
+                this.focusTopics = data;
+                this.programService.getPrograms().subscribe({
+                  next: (data: Program[]) => {
+                    this.programs = data;
+                    this.classEntityService.getClassEntities().subscribe({
+                      next: (data: ClassEntity[]) => {
+                        this.classEntities = data;
+                        this.providerService.getProviders().subscribe({
+                          next: (data: Provider[]) => {
+                            this.providers = data;
+                            this.projectTypeService.getProjectTypes().subscribe({
+                              next: (data: ProjectType[]) => {
+                                this.projectTypes = data;
+                                this.colorService.getColors().subscribe({
+                                  next: (data: Color[]) => {
+                                    this.colors = data;
+                                    this.scheduleTypeService.getScheduleTypes().subscribe({
+                                      next: (data: ScheduleType[]) => {
+                                        this.scheduleTypes = data;
+                                        this.appState = AppState.Ready;
+                                      },
+                                      error: this.handleError
+                                    });
+                                  },
+                                  error: this.handleError
+                                });
+                              },
+                              error: this.handleError
+                            });
+                          },
+                          error: this.handleError
+                        });
+                      },
+                      error: this.handleError
+                    });
+                  },
+                  error: this.handleError
+                });
+              },
+              error: this.handleError
+            });
+          },
+          error: this.handleError
+        });
+      },
+      error: this.handleError
     });
   }
 
-  private getPhases() {
-    this.phaseService.getPhases().subscribe({
-      next: (data: Phase[]) => {
-        this.phases = data;
-        if (data.length > 0) {
-          this.selectedPhase = data[0];
-        }
-      }, error: error => {
-        this.appState = AppState.Error;
-        throw error;
-      }
-    });
+  private handleError = (error: unknown) => {
+    console.error('Error loading data', error);
+    this.appState = AppState.Error;
   }
 
-  private getFocusTopics() {
-    this.focusTopicService.getFocusTopics().subscribe({
-      next: (data: FocusTopic[]) => {
-        this.focusTopics = data;
-        if (data.length > 0) {
-          this.selectedFocusTopic = data[0];
-        }
-      }, error: error => {
-        this.appState = AppState.Error;
-        throw error;
-      }
-    });
-  }
-
-  private getPrograms() {
-    this.programService.getPrograms().subscribe({
-      next: (data: Program[]) => {
-        this.programs = data;
-        if (data.length > 0) {
-          this.selectedProgram = data[0];
-        }
-      }, error: error => {
-        this.appState = AppState.Error;
-        throw error;
-      }
-    });
-  }
-
-  private getClassEntities() {
-    this.classEntityService.getClassEntities().subscribe({
-      next: (data: ClassEntity[]) => {
-        this.classEntities = data;
-        if (data.length > 0) {
-          this.selectedClassEntity = data[0];
-        }
-      }, error: error => {
-        this.appState = AppState.Error;
-        throw error;
-      }
-    });
-  }
-
-  private getProviders() {
-    this.providerService.getProviders().subscribe({
-      next: (data: Provider[]) => {
-        this.providers = data;
-        if (data.length > 0) {
-          this.selectedProvider = data[0];
-        }
-      }, error: error => {
-        this.appState = AppState.Error;
-        throw error;
-      }
-    });
-  }
-
-  private getProjectTypes() {
-    this.projectTypeService.getProjectTypes().subscribe({
-      next: (data: ProjectType[]) => {
-        this.projectTypes = data;
-        if (data.length > 0) {
-          this.selectedProjectType = data[0];
-        }
-      }, error: error => {
-        this.appState = AppState.Error;
-        throw error;
-      }
-    });
-  }
-
-  private getColors() {
-    this.colorService.getColors().subscribe({
-      next: (data: Color[]) => {
-        this.colors = data;
-        if (data.length > 0) {
-          this.selectedColor = data[0];
-        }
-      }, error: error => {
-        this.appState = AppState.Error;
-        throw error;
-      }
-    });
-  }
-
-  private getScheduleTypes() {
-    this.scheduleTypeService.getScheduleTypes().subscribe({
-      next: (data: ScheduleType[]) => {
-        this.scheduleTypes = data;
-        if (data.length > 0) {
-          this.selectedScheduleType = data[0];
-        }
-        this.appState = AppState.Ready;
-      }, error: error => {
-        this.appState = AppState.Error;
-        throw error;
-      }
-    });
-  }
 
   onSubmit() {
     if (this.projectForm.valid) {
-      const newProject: Project = this.projectForm.value;
-      const date = new Date();
+      const projectData: Project = this.projectForm.value;
 
-      const pad = (n: number) => n.toString().padStart(2, '0');
-      newProject.created = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}` +
-        `T${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+      projectData.color = this.colors[this.projectForm.get('color')?.value - 1];
+      projectData.scheduleType = this.scheduleTypes[this.projectForm.get('scheduleType')?.value - 1];
+      projectData.state = this.states[this.projectForm.get('state')?.value - 1] ?? this.states[0];
+      projectData.phase = this.phases[this.projectForm.get('phase')?.value - 1] ?? this.phases[0];
+      projectData.focusTopic = this.focusTopics[this.projectForm.get('focusTopic')?.value - 1] ?? this.focusTopics[0];
+      projectData.program = this.programs[this.projectForm.get('program')?.value - 1];
+      projectData.projectClass = this.classEntities[this.projectForm.get('projectClass')?.value - 1];
+      projectData.provider = this.providers[this.projectForm.get('provider')?.value - 1];
+      projectData.projectType = this.projectTypes[this.projectForm.get('projectType')?.value - 1];
 
-      this.projectService.addProject(newProject).subscribe({
-        next: project => {
-          console.log('Project created successfully', project);
-          this.projectForm.reset();
-          this.router.navigate(['/manage-data'])
-        },
-        error: error => {
-          console.error('Error creating project', error);
-        }
-      });
+      if (this.isEditMode) {
+        this.projectService.updateProject(projectData).subscribe({
+          next: project => {
+            console.log('Project updated successfully', project);
+            this.router.navigate(['/manage-data'])
+          },
+          error: error => {
+            console.error('Error updating project', error);
+          }
+        });
+      } else {
+        console.log(projectData);
+        const date = new Date();
+        const pad = (n: number) => n.toString().padStart(2, '0');
+        projectData.created = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}` +
+          `T${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+
+        this.projectService.addProject(projectData).subscribe({
+          next: project => {
+            console.log('Project created successfully', project);
+            this.projectForm.reset();
+            this.router.navigate(['/manage-data'])
+          },
+          error: error => {
+            console.error('Error creating project', error);
+          }
+        });
+      }
     }
   }
 
