@@ -1,0 +1,32 @@
+.sidenav-container {
+  height: 100vh;
+}
+
+.sidenav-header {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0;
+  border-bottom: 1px solid black;
+}
+
+mat-nav-list {
+  width: 100%;
+  padding: 0;
+}
+
+.title {
+  margin-left: 10px;
+}
+
+.mdc-list-item {
+  border-bottom: black solid 1px !important;
+  border-radius: 0 !important;
+  height: 64px !important;
+}
+
+.active-link {
+  font-weight: bold !important;
+  background-color: lightgray !important;
+}

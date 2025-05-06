@@ -52,7 +52,7 @@ export class ProjectListComponent implements OnInit {
   }
 
   addData() {
-    this.router.navigate(['/add-project/']);
+    this.router.navigate(['manage-data/project/add/']);
   }
 
   deleteData(idProject: number) {
