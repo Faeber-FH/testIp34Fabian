@@ -2,6 +2,7 @@ import {Component} from '@angular/core';
 import {MatSidenav, MatSidenavContainer, MatSidenavContent} from '@angular/material/sidenav';
 import {RouterOutlet} from '@angular/router';
 import {SidebarComponent} from '../../components/sidebar/sidebar.component';
+import {TopbarComponent} from '../../components/topbar/topbar.component';
 
 @Component({
   selector: 'app-manage-data-overview',
@@ -11,7 +12,8 @@ import {SidebarComponent} from '../../components/sidebar/sidebar.component';
     RouterOutlet,
     MatSidenav,
     MatSidenavContainer,
-    SidebarComponent
+    SidebarComponent,
+    TopbarComponent
   ],
   templateUrl: './layout.component.html',
   styleUrl: './layout.component.scss'
