@@ -30,7 +30,7 @@
 
       <ng-container matColumnDef="created">
         <th mat-header-cell *matHeaderCellDef>Created</th>
-        <td mat-cell *matCellDef="let proj">{{ proj.created | date:'medium' }}</td>
+        <td mat-cell *matCellDef="let proj">{{ proj.created | date:'dd.MM.yyyy - HH:mm:ss-zzzz' }}</td>
       </ng-container>
 
       <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
