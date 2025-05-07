@@ -30,7 +30,20 @@ import { ScheduleType } from '../../models/schedule-type.model';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { MatDatepickerModule } from '@angular/material/datepicker';
-import { MatNativeDateModule } from '@angular/material/core';
+import { MatNativeDateModule, MAT_DATE_LOCALE, MAT_DATE_FORMATS, DateAdapter } from '@angular/material/core';
+import { MomentDateAdapter } from '@angular/material-moment-adapter';
+
+const MY_DATE_FORMAT = {
+  parse: {
+    dateInput: 'DD.MM.YYYY',
+  },
+  display: {
+    dateInput: 'DD.MM.YYYY',
+    monthYearLabel: 'MMMM YYYY',
+    dateA11yLabel: 'LL',
+    monthYearA11yLabel: 'MMMM YYYY'
+  }
+};
 
 @Component({
   selector: 'app-project-form',
@@ -47,8 +60,17 @@ import { MatNativeDateModule } from '@angular/material/core';
     MatNativeDateModule,
     MatSelectModule,
   ],
-  styleUrls: ['./project-form.component.scss']
+  styleUrls: ['./project-form.component.scss'],
+  providers: [
+    {
+      provide: DateAdapter,
+      useClass: MomentDateAdapter,
+      deps: [MAT_DATE_LOCALE],
+    },
+    { provide: MAT_DATE_FORMATS, useValue: MY_DATE_FORMAT },
+  ]
 })
+
 export class ProjectFormComponent implements OnInit {
   private readonly projectService = inject(ProjectService);
   private readonly stateService = inject(StateService);
@@ -215,6 +237,14 @@ export class ProjectFormComponent implements OnInit {
       projectData.projectClass = this.classEntities[this.projectForm.get('projectClass')?.value - 1];
       projectData.provider = this.providers[this.projectForm.get('provider')?.value - 1];
       projectData.projectType = this.projectTypes[this.projectForm.get('projectType')?.value - 1];
+
+      const startDateLocal = new Date(projectData.startDate);
+      startDateLocal.setMinutes(startDateLocal.getMinutes() - startDateLocal.getTimezoneOffset());
+      projectData.startDate = startDateLocal.toISOString();
+
+      const endDateLocal = new Date(projectData.endDate);
+      endDateLocal.setMinutes(endDateLocal.getMinutes() - endDateLocal.getTimezoneOffset());
+      projectData.endDate = endDateLocal.toISOString();
 
       if (this.isEditMode) {
         this.projectService.updateProject(projectData).subscribe({
