@@ -257,10 +257,6 @@ export class ProjectFormComponent implements OnInit {
           }
         });
       } else {
-        console.log(projectData);
-        const date = new Date();
-        projectData.created = date.toISOString();
-
         this.projectService.addProject(projectData).subscribe({
           next: project => {
             console.log('Project created successfully', project);
