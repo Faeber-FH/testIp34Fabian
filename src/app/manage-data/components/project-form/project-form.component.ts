@@ -259,9 +259,7 @@ export class ProjectFormComponent implements OnInit {
       } else {
         console.log(projectData);
         const date = new Date();
-        const pad = (n: number) => n.toString().padStart(2, '0');
-        projectData.created = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}` +
-          `T${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+        projectData.created = date.toISOString();
 
         this.projectService.addProject(projectData).subscribe({
           next: project => {
