@@ -1,12 +1,12 @@
-import {Component, EventEmitter, inject, OnInit, Output} from '@angular/core';
-import {ProjectService} from '../../services/project.service';
-import {DatePipe} from '@angular/common';
-import {Project} from '../../models/project.model';
-import {MatTableModule} from '@angular/material/table';
-import {MatRadioModule} from '@angular/material/radio';
-import {MatButtonModule} from '@angular/material/button';
-import {AppState} from '../../models/app-state.model';
-import {Router} from '@angular/router';
+import { Component, EventEmitter, inject, OnInit, Output } from '@angular/core';
+import { ProjectService } from '../../services/project.service';
+import { DatePipe } from '@angular/common';
+import { Project } from '../../models/project.model';
+import { MatTableModule } from '@angular/material/table';
+import { MatRadioModule } from '@angular/material/radio';
+import { MatButtonModule } from '@angular/material/button';
+import { AppState } from '../../models/app-state.model';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-project-list',
@@ -24,7 +24,7 @@ export class ProjectListComponent implements OnInit {
   projects: Project[] = [];
   displayedColumns = ['select', 'name', 'owner', 'created'];
   appState = AppState.Initializing;
-  selectedProject!: Project;
+  selectedProject: Project | null = null;
   @Output() updateEvent = new EventEmitter<Project>();
 
   ngOnInit() {
@@ -32,9 +32,6 @@ export class ProjectListComponent implements OnInit {
     this.projectService.getProjects().subscribe({
       next: (data: Project[]) => {
         this.projects = data;
-        if (data.length > 0) {
-          this.selectedProject = data[0];
-        }
         this.appState = AppState.Ready;
       }, error: (error) => {
         this.appState = AppState.Error;
@@ -44,7 +41,11 @@ export class ProjectListComponent implements OnInit {
   }
 
   select(project: Project) {
-    this.selectedProject = project;
+    if (this.selectedProject?.idProject === project.idProject) {
+      this.selectedProject = null;
+    } else {
+      this.selectedProject = project;
+    }
   }
 
   isSelectedProject(project: Project): boolean {
@@ -55,19 +56,21 @@ export class ProjectListComponent implements OnInit {
     this.router.navigate(['manage-data/project/add/']);
   }
 
-  deleteData(idProject: number) {
-    this.projectService.deleteProject(idProject).subscribe({
-      next: () => {
-        this.ngOnInit(); // Load the updated list again
-      },
-      error: (error) => {
-        this.appState = AppState.Error;
-        throw error;
-      }
-    });
+  deleteData(idProject: number | undefined) {
+    if (idProject) {
+      this.projectService.deleteProject(idProject).subscribe({
+        next: () => {
+          this.ngOnInit(); // Load the updated list again
+        },
+        error: (error) => {
+          this.appState = AppState.Error;
+          throw error;
+        }
+      });
+    }
   }
 
-  updateData(idProject: number){
+  updateData(idProject: number | undefined) {
     this.router.navigate(['manage-data/project/update/', idProject]);
   }
 }

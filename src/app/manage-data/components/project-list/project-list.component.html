@@ -34,12 +34,12 @@
       </ng-container>
 
       <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      <tr mat-row  *matRowDef="let row; columns: displayedColumns;" (click)="select(row)" [class.selected]="isSelectedProject(row)"></tr>
     </table>
 
     <div class="actions">
-      <button mat-raised-button color="accent" [disabled]="!selectedProject" (click)="updateData(selectedProject.idProject)">Edit</button>
-      <button mat-raised-button color="warn" [disabled]="!selectedProject" (click)="deleteData(selectedProject.idProject)">Delete</button>
+      <button mat-raised-button color="accent" [disabled]="!selectedProject" (click)="updateData(selectedProject?.idProject)">Edit</button>
+      <button mat-raised-button color="warn" [disabled]="!selectedProject" (click)="deleteData(selectedProject?.idProject)">Delete</button>
     </div>
   </div>
 }
