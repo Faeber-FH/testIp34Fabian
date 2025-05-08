@@ -32,6 +32,7 @@ import { CommonModule } from '@angular/common';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule, MAT_DATE_LOCALE, MAT_DATE_FORMATS, DateAdapter } from '@angular/material/core';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
+import { forkJoin, EMPTY, catchError } from 'rxjs';
 
 const MY_DATE_FORMAT = {
   parse: {
@@ -162,60 +163,32 @@ export class ProjectFormComponent implements OnInit {
   }
 
   private loadReferenceData() {
-    this.stateService.getStates().subscribe({
-      next: (data: State[]) => {
-        this.states = data;
-        this.phaseService.getPhases().subscribe({
-          next: (data: Phase[]) => {
-            this.phases = data;
-            this.focusTopicService.getFocusTopics().subscribe({
-              next: (data: FocusTopic[]) => {
-                this.focusTopics = data;
-                this.programService.getPrograms().subscribe({
-                  next: (data: Program[]) => {
-                    this.programs = data;
-                    this.classEntityService.getClassEntities().subscribe({
-                      next: (data: ClassEntity[]) => {
-                        this.classEntities = data;
-                        this.providerService.getProviders().subscribe({
-                          next: (data: Provider[]) => {
-                            this.providers = data;
-                            this.projectTypeService.getProjectTypes().subscribe({
-                              next: (data: ProjectType[]) => {
-                                this.projectTypes = data;
-                                this.colorService.getColors().subscribe({
-                                  next: (data: Color[]) => {
-                                    this.colors = data;
-                                    this.scheduleTypeService.getScheduleTypes().subscribe({
-                                      next: (data: ScheduleType[]) => {
-                                        this.scheduleTypes = data;
-                                        this.appState = AppState.Ready;
-                                      },
-                                      error: this.handleError
-                                    });
-                                  },
-                                  error: this.handleError
-                                });
-                              },
-                              error: this.handleError
-                            });
-                          },
-                          error: this.handleError
-                        });
-                      },
-                      error: this.handleError
-                    });
-                  },
-                  error: this.handleError
-                });
-              },
-              error: this.handleError
-            });
-          },
-          error: this.handleError
-        });
-      },
-      error: this.handleError
+    forkJoin({
+      states: this.stateService.getStates(),
+      phases: this.phaseService.getPhases(),
+      focusTopics: this.focusTopicService.getFocusTopics(),
+      programs: this.programService.getPrograms(),
+      classEntities: this.classEntityService.getClassEntities(),
+      providers: this.providerService.getProviders(),
+      projectTypes: this.projectTypeService.getProjectTypes(),
+      colors: this.colorService.getColors(),
+      scheduleTypes: this.scheduleTypeService.getScheduleTypes()
+    }).pipe(
+      catchError(error => {
+        this.handleError(error);
+        return EMPTY;
+      })
+    ).subscribe(results => {
+      this.states = results.states;
+      this.phases = results.phases;
+      this.focusTopics = results.focusTopics;
+      this.programs = results.programs;
+      this.classEntities = results.classEntities;
+      this.providers = results.providers;
+      this.projectTypes = results.projectTypes;
+      this.colors = results.colors;
+      this.scheduleTypes = results.scheduleTypes;
+      this.appState = AppState.Ready;
     });
   }
 
