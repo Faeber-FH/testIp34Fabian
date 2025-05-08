@@ -90,6 +90,7 @@ export class ProjectFormComponent implements OnInit {
   projectForm!: FormGroup;
   appState = AppState.Initializing;
   isEditMode = false;
+  isViewMode = false;
   projectId: number | null = null;
   formTitle = 'Add Project';
 
@@ -107,12 +108,12 @@ export class ProjectFormComponent implements OnInit {
     this.appState = AppState.Loading;
 
     const projectIdParam = this.route.snapshot.paramMap.get('id');
+    this.isViewMode = this.route.snapshot.url.toString().includes("view");
     this.isEditMode = !!projectIdParam;
-
 
     if (this.isEditMode) {
       this.projectId = Number(projectIdParam);
-      this.formTitle = 'Update Project';
+      this.formTitle = this.isViewMode ? 'View Project' : 'Update Project';
       this.loadProject(this.projectId);
     } else {
       this.initializeForm();
@@ -135,28 +136,28 @@ export class ProjectFormComponent implements OnInit {
 
   private initializeForm(project?: Project) {
     this.projectForm = this.fb.group({
-      idProject: [project?.idProject || null],
-      created: [project?.created || null],
-      id: [project?.id || '', Validators.required],
-      name: [project?.name || '', Validators.required],
-      owner: [project?.owner || '', Validators.required],
-      startDate: [project?.startDate || '', Validators.required],
-      endDate: [project?.endDate || '', Validators.required],
-      strategic: [project?.strategic || false],
-      effortDay: [project?.effortDay || 0, Validators.required],
-      dayCost: [project?.dayCost || 0, Validators.required],
-      budget: [project?.budget || 0, Validators.required],
-      points: [project?.points || 0],
-      progress: [project?.progress || 0],
-      state: [project?.state?.idState || null, Validators.required],
-      phase: [project?.phase?.idPhase || null, Validators.required],
-      focusTopic: [project?.focusTopic?.idFocusTopic || null, Validators.required],
-      program: [project?.program?.idProgram || null],
-      projectClass: [project?.projectClass?.idClass || null],
-      provider: [project?.provider?.idProvider || null],
-      projectType: [project?.projectType?.idProjectType || null],
-      color: [project?.color?.idColor || null],
-      scheduleType: [project?.scheduleType?.idScheduleType || null],
+      idProject: [{ value: project?.idProject || null, disabled: this.isViewMode }],
+      created: [{ value: project?.created || null, disabled: this.isViewMode }],
+      id: [{ value: project?.id || '', disabled: this.isViewMode }, Validators.required],
+      name: [{ value: project?.name || '', disabled: this.isViewMode }, Validators.required],
+      owner: [{ value: project?.owner || '', disabled: this.isViewMode }, Validators.required],
+      startDate: [{ value: project?.startDate || '', disabled: this.isViewMode }, Validators.required],
+      endDate: [{ value: project?.endDate || '', disabled: this.isViewMode }, Validators.required],
+      strategic: [{ value: project?.strategic || false, disabled: this.isViewMode }],
+      effortDay: [{ value: project?.effortDay || 0, disabled: this.isViewMode }, Validators.required],
+      dayCost: [{ value: project?.dayCost || 0, disabled: this.isViewMode }, Validators.required],
+      budget: [{ value: project?.budget || 0, disabled: this.isViewMode }, Validators.required],
+      points: [{ value: project?.points || 0, disabled: this.isViewMode }],
+      progress: [{ value: project?.progress || 0, disabled: this.isViewMode }],
+      state: [{ value: project?.state?.idState || null, disabled: this.isViewMode }, Validators.required],
+      phase: [{ value: project?.phase?.idPhase || null, disabled: this.isViewMode }, Validators.required],
+      focusTopic: [{ value: project?.focusTopic?.idFocusTopic || null, disabled: this.isViewMode }, Validators.required],
+      program: [{ value: project?.program?.idProgram || null, disabled: this.isViewMode }],
+      projectClass: [{ value: project?.projectClass?.idClass || null, disabled: this.isViewMode }],
+      provider: [{ value: project?.provider?.idProvider || null, disabled: this.isViewMode }],
+      projectType: [{ value: project?.projectType?.idProjectType || null, disabled: this.isViewMode }],
+      color: [{ value: project?.color?.idColor || null, disabled: this.isViewMode }],
+      scheduleType: [{ value: project?.scheduleType?.idScheduleType || null, disabled: this.isViewMode }],
     });
   }
 

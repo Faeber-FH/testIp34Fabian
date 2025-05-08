@@ -1,277 +1,279 @@
 @if (appState === AppState.Ready && projectForm) {
-  <div class="list-container">
-      <div class="toolbar">
-          <h2>{{ formTitle }}</h2>
-      </div>
-  
-      <div class="form-container">
-          <form [formGroup]="projectForm" (ngSubmit)="onSubmit()" class="project-form">
-  
-              <div class="form-section">
-                  <div class="form-section-title">Project Information</div>
-                  <mat-grid-list cols="3" rowHeight="4:1" gutterSize="16px">
-                      <!-- Project Name -->
-                      <mat-grid-tile>
-                          <div class="custom-tile-content">
-                              <mat-form-field appearance="outline" class="full-width">
-                                  <mat-label>Project Name</mat-label>
-                                  <input matInput formControlName="name" placeholder="Enter project name">
-                              </mat-form-field>
-                          </div>
-                      </mat-grid-tile>
-  
-                      <!-- Owner -->
-                      <mat-grid-tile>
-                          <div class="custom-tile-content">
-                              <mat-form-field appearance="outline" class="full-width">
-                                  <mat-label>Owner</mat-label>
-                                  <input matInput formControlName="owner" placeholder="Owner name">
-                              </mat-form-field>
-                          </div>
-                      </mat-grid-tile>
-  
-                      <!-- Project Id -->
-                      <mat-grid-tile>
-                          <div class="custom-tile-content">
-                              <mat-form-field appearance="outline" class="full-width">
-                                  <mat-label>Project Id</mat-label>
-                                  <input matInput formControlName="id" placeholder="Enter project Id">
-                              </mat-form-field>
-                          </div>
-                      </mat-grid-tile>
-  
-                      <!-- Start Date -->
-                      <mat-grid-tile>
-                          <div class="custom-tile-content">
-                              <mat-form-field appearance="outline" class="full-width">
-                                  <mat-label>Start Date</mat-label>
-                                  <input matInput formControlName="startDate" [matDatepicker]="startPicker">
-                                  <mat-datepicker-toggle matIconSuffix [for]="startPicker"></mat-datepicker-toggle>
-                                  <mat-datepicker #startPicker></mat-datepicker>
-                              </mat-form-field>
-                          </div>
-                      </mat-grid-tile>
-  
-                      <!-- End Date -->
-                      <mat-grid-tile>
-                          <div class="custom-tile-content">
-                              <mat-form-field appearance="outline" class="full-width">
-                                  <mat-label>End Date</mat-label>
-                                  <input matInput formControlName="endDate"
-                                      [min]="projectForm.get('startDate')?.value" [matDatepicker]="endPicker">
-                                  <mat-datepicker-toggle matIconSuffix [for]="endPicker"></mat-datepicker-toggle>
-                                  <mat-datepicker #endPicker></mat-datepicker>
-                              </mat-form-field>
-                          </div>
-                      </mat-grid-tile>
-  
-                      <!-- Strategic -->
-                      <mat-grid-tile>
-                          <div class="custom-tile-content">
-                              <mat-checkbox formControlName="strategic">Strategic Project</mat-checkbox>
-                          </div>
-                      </mat-grid-tile>
-                  </mat-grid-list>
-              </div>
-  
-              <div class="form-section">
-                  <div class="form-section-title">Budget & Progress</div>
-                  <mat-grid-list cols="3" rowHeight="4:1" gutterSize="16px">
-                      <!-- Effort Day -->
-                      <mat-grid-tile>
-                          <div class="custom-tile-content">
-                              <mat-form-field appearance="outline" class="full-width">
-                                  <mat-label>Effort Days</mat-label>
-                                  <input matInput formControlName="effortDay" type="number">
-                              </mat-form-field>
-                          </div>
-                      </mat-grid-tile>
-  
-                      <!-- Day Cost -->
-                      <mat-grid-tile>
-                          <div class="custom-tile-content">
-                              <mat-form-field appearance="outline" class="full-width">
-                                  <mat-label>Day Cost</mat-label>
-                                  <input matInput formControlName="dayCost" type="number">
-                              </mat-form-field>
-                          </div>
-                      </mat-grid-tile>
-  
-                      <!-- Budget -->
-                      <mat-grid-tile>
-                          <div class="custom-tile-content">
-                              <mat-form-field appearance="outline" class="full-width">
-                                  <mat-label>Budget</mat-label>
-                                  <input matInput formControlName="budget" type="number">
-                              </mat-form-field>
-                          </div>
-                      </mat-grid-tile>
-  
-                      <!-- Points -->
-                      <mat-grid-tile>
-                          <div class="custom-tile-content">
-                              <mat-form-field appearance="outline" class="full-width">
-                                  <mat-label>Points</mat-label>
-                                  <input matInput formControlName="points" type="number">
-                              </mat-form-field>
-                          </div>
-                      </mat-grid-tile>
-  
-                      <!-- Progress -->
-                      <mat-grid-tile>
-                          <div class="custom-tile-content">
-                              <mat-form-field appearance="outline" class="full-width">
-                                  <mat-label>Progress</mat-label>
-                                  <input matInput formControlName="progress" type="number">
-                              </mat-form-field>
-                          </div>
-                      </mat-grid-tile>
-                  </mat-grid-list>
-              </div>
-  
-              <div class="form-section">
-                  <div class="form-section-title">Classification</div>
-                  <mat-grid-list cols="3" rowHeight="4:1" gutterSize="16px">
-                      <!-- State -->
-                      <mat-grid-tile>
-                          <div class="custom-tile-content">
-                              <mat-form-field appearance="outline" class="full-width">
-                                  <mat-label>State</mat-label>
-                                  <mat-select formControlName="state">
-                                      @for (state of states; track state) {
-                                      <mat-option [value]="state.idState">{{ state.name }}</mat-option>
-                                      }
-                                  </mat-select>
-                              </mat-form-field>
-                          </div>
-                      </mat-grid-tile>
-  
-                      <!-- Phase -->
-                      <mat-grid-tile>
-                          <div class="custom-tile-content">
-                              <mat-form-field appearance="outline" class="full-width">
-                                  <mat-label>Phase</mat-label>
-                                  <mat-select formControlName="phase">
-                                      @for (phase of phases; track phase) {
-                                      <mat-option [value]="phase.idPhase">{{ phase.name }}</mat-option>
-                                      }
-                                  </mat-select>
-                              </mat-form-field>
-                          </div>
-                      </mat-grid-tile>
-  
-                      <!-- Focus Topic -->
-                      <mat-grid-tile>
-                          <div class="custom-tile-content">
-                              <mat-form-field appearance="outline" class="full-width">
-                                  <mat-label>Parent Focus Topic</mat-label>
-                                  <mat-select formControlName="focusTopic">
-                                      @for (focusTopic of focusTopics; track focusTopic) {
-                                      <mat-option [value]="focusTopic.idFocusTopic">{{ focusTopic.name }}</mat-option>
-                                      }
-                                  </mat-select>
-                              </mat-form-field>
-                          </div>
-                      </mat-grid-tile>
-  
-                      <!-- Program -->
-                      <mat-grid-tile>
-                          <div class="custom-tile-content">
-                              <mat-form-field appearance="outline" class="full-width">
-                                  <mat-label>Program</mat-label>
-                                  <mat-select formControlName="program">
-                                      @for (program of programs; track program) {
-                                      <mat-option [value]="program.idProgram">{{ program.name }}</mat-option>
-                                      }
-                                  </mat-select>
-                              </mat-form-field>
-                          </div>
-                      </mat-grid-tile>
-  
-                      <!-- Class -->
-                      <mat-grid-tile>
-                          <div class="custom-tile-content">
-                              <mat-form-field appearance="outline" class="full-width">
-                                  <mat-label>Class</mat-label>
-                                  <mat-select formControlName="projectClass">
-                                      @for (classEntity of classEntities; track classEntity) {
-                                      <mat-option [value]="classEntity.idClass">{{ classEntity.name }}</mat-option>
-                                      }
-                                  </mat-select>
-                              </mat-form-field>
-                          </div>
-                      </mat-grid-tile>
-  
-                      <!-- Provider -->
-                      <mat-grid-tile>
-                          <div class="custom-tile-content">
-                              <mat-form-field appearance="outline" class="full-width">
-                                  <mat-label>Provider</mat-label>
-                                  <mat-select formControlName="provider">
-                                      @for (provider of providers; track provider) {
-                                      <mat-option [value]="provider.idProvider">{{ provider.name }}</mat-option>
-                                      }
-                                  </mat-select>
-                              </mat-form-field>
-                          </div>
-                      </mat-grid-tile>
-  
-                      <!-- Project Type -->
-                      <mat-grid-tile>
-                          <div class="custom-tile-content">
-                              <mat-form-field appearance="outline" class="full-width">
-                                  <mat-label>Project Type</mat-label>
-                                  <mat-select formControlName="projectType">
-                                      @for (projectType of projectTypes; track projectType) {
-                                      <mat-option [value]="projectType.idProjectType">{{ projectType.name }}</mat-option>
-                                      }
-                                  </mat-select>
-                              </mat-form-field>
-                          </div>
-                      </mat-grid-tile>
-  
-                      <!-- Color -->
-                      <mat-grid-tile>
-                          <div class="custom-tile-content">
-                              <mat-form-field appearance="outline" class="full-width">
-                                  <mat-label>Color</mat-label>
-                                  <mat-select formControlName="color">
-                                      @for (color of colors; track color) {
-                                      <mat-option [value]="color.idColor">
-                                          {{ color.name }}
-                                      </mat-option>
-                                      }
-                                  </mat-select>
-                              </mat-form-field>
-                          </div>
-                      </mat-grid-tile>
-  
-                      <!-- Schedule Type -->
-                      <mat-grid-tile>
-                          <div class="custom-tile-content">
-                              <mat-form-field appearance="outline" class="full-width">
-                                  <mat-label>Schedule Type</mat-label>
-                                  <mat-select formControlName="scheduleType">
-                                      @for (scheduleType of scheduleTypes; track scheduleType) {
-                                      <mat-option [value]="scheduleType.idScheduleType">
-                                          {{ scheduleType.name }}
-                                      </mat-option>
-                                      }
-                                  </mat-select>
-                              </mat-form-field>
-                          </div>
-                      </mat-grid-tile>
-                  </mat-grid-list>
-              </div>
-  
-              <!-- Action Buttons -->
-              <div class="actions">
-                  <button mat-button type="button" (click)="onCancel()">Cancel</button>
-                  <button mat-raised-button color="primary" type="submit" [disabled]="projectForm.invalid">
-                      {{ isEditMode ? 'Save Changes' : 'Save' }}
-                  </button>
-              </div>
-          </form>
-      </div>
-  </div>
-  }
+<div class="list-container">
+    <div class="toolbar">
+        <h2>{{ formTitle }}</h2>
+    </div>
+
+    <div class="form-container">
+        <form [formGroup]="projectForm" (ngSubmit)="onSubmit()" class="project-form">
+
+            <div class="form-section">
+                <div class="form-section-title">Project Information</div>
+                <mat-grid-list cols="3" rowHeight="4:1" gutterSize="16px">
+                    <!-- Project Name -->
+                    <mat-grid-tile>
+                        <div class="custom-tile-content">
+                            <mat-form-field appearance="outline" class="full-width">
+                                <mat-label>Project Name</mat-label>
+                                <input matInput formControlName="name" placeholder="Enter project name">
+                            </mat-form-field>
+                        </div>
+                    </mat-grid-tile>
+
+                    <!-- Owner -->
+                    <mat-grid-tile>
+                        <div class="custom-tile-content">
+                            <mat-form-field appearance="outline" class="full-width">
+                                <mat-label>Owner</mat-label>
+                                <input matInput formControlName="owner" placeholder="Owner name">
+                            </mat-form-field>
+                        </div>
+                    </mat-grid-tile>
+
+                    <!-- Project Id -->
+                    <mat-grid-tile>
+                        <div class="custom-tile-content">
+                            <mat-form-field appearance="outline" class="full-width">
+                                <mat-label>Project Id</mat-label>
+                                <input matInput formControlName="id" placeholder="Enter project Id">
+                            </mat-form-field>
+                        </div>
+                    </mat-grid-tile>
+
+                    <!-- Start Date -->
+                    <mat-grid-tile>
+                        <div class="custom-tile-content">
+                            <mat-form-field appearance="outline" class="full-width">
+                                <mat-label>Start Date</mat-label>
+                                <input matInput formControlName="startDate" [matDatepicker]="startPicker">
+                                <mat-datepicker-toggle matIconSuffix [for]="startPicker"></mat-datepicker-toggle>
+                                <mat-datepicker #startPicker></mat-datepicker>
+                            </mat-form-field>
+                        </div>
+                    </mat-grid-tile>
+
+                    <!-- End Date -->
+                    <mat-grid-tile>
+                        <div class="custom-tile-content">
+                            <mat-form-field appearance="outline" class="full-width">
+                                <mat-label>End Date</mat-label>
+                                <input matInput formControlName="endDate" [min]="projectForm.get('startDate')?.value"
+                                    [matDatepicker]="endPicker">
+                                <mat-datepicker-toggle matIconSuffix [for]="endPicker"></mat-datepicker-toggle>
+                                <mat-datepicker #endPicker></mat-datepicker>
+                            </mat-form-field>
+                        </div>
+                    </mat-grid-tile>
+
+                    <!-- Strategic -->
+                    <mat-grid-tile>
+                        <div class="custom-tile-content">
+                            <mat-checkbox formControlName="strategic">Strategic
+                                Project</mat-checkbox>
+                        </div>
+                    </mat-grid-tile>
+                </mat-grid-list>
+            </div>
+
+            <div class="form-section">
+                <div class="form-section-title">Budget & Progress</div>
+                <mat-grid-list cols="3" rowHeight="4:1" gutterSize="16px">
+                    <!-- Effort Day -->
+                    <mat-grid-tile>
+                        <div class="custom-tile-content">
+                            <mat-form-field appearance="outline" class="full-width">
+                                <mat-label>Effort Days</mat-label>
+                                <input matInput formControlName="effortDay" type="number">
+                            </mat-form-field>
+                        </div>
+                    </mat-grid-tile>
+
+                    <!-- Day Cost -->
+                    <mat-grid-tile>
+                        <div class="custom-tile-content">
+                            <mat-form-field appearance="outline" class="full-width">
+                                <mat-label>Day Cost</mat-label>
+                                <input matInput formControlName="dayCost" type="number">
+                            </mat-form-field>
+                        </div>
+                    </mat-grid-tile>
+
+                    <!-- Budget -->
+                    <mat-grid-tile>
+                        <div class="custom-tile-content">
+                            <mat-form-field appearance="outline" class="full-width">
+                                <mat-label>Budget</mat-label>
+                                <input matInput formControlName="budget" type="number">
+                            </mat-form-field>
+                        </div>
+                    </mat-grid-tile>
+
+                    <!-- Points -->
+                    <mat-grid-tile>
+                        <div class="custom-tile-content">
+                            <mat-form-field appearance="outline" class="full-width">
+                                <mat-label>Points</mat-label>
+                                <input matInput formControlName="points" type="number">
+                            </mat-form-field>
+                        </div>
+                    </mat-grid-tile>
+
+                    <!-- Progress -->
+                    <mat-grid-tile>
+                        <div class="custom-tile-content">
+                            <mat-form-field appearance="outline" class="full-width">
+                                <mat-label>Progress</mat-label>
+                                <input matInput formControlName="progress" type="number">
+                            </mat-form-field>
+                        </div>
+                    </mat-grid-tile>
+                </mat-grid-list>
+            </div>
+
+            <div class="form-section">
+                <div class="form-section-title">Classification</div>
+                <mat-grid-list cols="3" rowHeight="4:1" gutterSize="16px">
+                    <!-- State -->
+                    <mat-grid-tile>
+                        <div class="custom-tile-content">
+                            <mat-form-field appearance="outline" class="full-width">
+                                <mat-label>State</mat-label>
+                                <mat-select formControlName="state">
+                                    @for (state of states; track state) {
+                                    <mat-option [value]="state.idState">{{ state.name }}</mat-option>
+                                    }
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+                    </mat-grid-tile>
+
+                    <!-- Phase -->
+                    <mat-grid-tile>
+                        <div class="custom-tile-content">
+                            <mat-form-field appearance="outline" class="full-width">
+                                <mat-label>Phase</mat-label>
+                                <mat-select formControlName="phase">
+                                    @for (phase of phases; track phase) {
+                                    <mat-option [value]="phase.idPhase">{{ phase.name }}</mat-option>
+                                    }
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+                    </mat-grid-tile>
+
+                    <!-- Focus Topic -->
+                    <mat-grid-tile>
+                        <div class="custom-tile-content">
+                            <mat-form-field appearance="outline" class="full-width">
+                                <mat-label>Parent Focus Topic</mat-label>
+                                <mat-select formControlName="focusTopic">
+                                    @for (focusTopic of focusTopics; track focusTopic) {
+                                    <mat-option [value]="focusTopic.idFocusTopic">{{ focusTopic.name }}</mat-option>
+                                    }
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+                    </mat-grid-tile>
+
+                    <!-- Program -->
+                    <mat-grid-tile>
+                        <div class="custom-tile-content">
+                            <mat-form-field appearance="outline" class="full-width">
+                                <mat-label>Program</mat-label>
+                                <mat-select formControlName="program">
+                                    @for (program of programs; track program) {
+                                    <mat-option [value]="program.idProgram">{{ program.name }}</mat-option>
+                                    }
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+                    </mat-grid-tile>
+
+                    <!-- Class -->
+                    <mat-grid-tile>
+                        <div class="custom-tile-content">
+                            <mat-form-field appearance="outline" class="full-width">
+                                <mat-label>Class</mat-label>
+                                <mat-select formControlName="projectClass">
+                                    @for (classEntity of classEntities; track classEntity) {
+                                    <mat-option [value]="classEntity.idClass">{{ classEntity.name }}</mat-option>
+                                    }
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+                    </mat-grid-tile>
+
+                    <!-- Provider -->
+                    <mat-grid-tile>
+                        <div class="custom-tile-content">
+                            <mat-form-field appearance="outline" class="full-width">
+                                <mat-label>Provider</mat-label>
+                                <mat-select formControlName="provider">
+                                    @for (provider of providers; track provider) {
+                                    <mat-option [value]="provider.idProvider">{{ provider.name }}</mat-option>
+                                    }
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+                    </mat-grid-tile>
+
+                    <!-- Project Type -->
+                    <mat-grid-tile>
+                        <div class="custom-tile-content">
+                            <mat-form-field appearance="outline" class="full-width">
+                                <mat-label>Project Type</mat-label>
+                                <mat-select formControlName="projectType">
+                                    @for (projectType of projectTypes; track projectType) {
+                                    <mat-option [value]="projectType.idProjectType">{{ projectType.name }}</mat-option>
+                                    }
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+                    </mat-grid-tile>
+
+                    <!-- Color -->
+                    <mat-grid-tile>
+                        <div class="custom-tile-content">
+                            <mat-form-field appearance="outline" class="full-width">
+                                <mat-label>Color</mat-label>
+                                <mat-select formControlName="color">
+                                    @for (color of colors; track color) {
+                                    <mat-option [value]="color.idColor">
+                                        {{ color.name }}
+                                    </mat-option>
+                                    }
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+                    </mat-grid-tile>
+
+                    <!-- Schedule Type -->
+                    <mat-grid-tile>
+                        <div class="custom-tile-content">
+                            <mat-form-field appearance="outline" class="full-width">
+                                <mat-label>Schedule Type</mat-label>
+                                <mat-select formControlName="scheduleType">
+                                    @for (scheduleType of scheduleTypes; track scheduleType) {
+                                    <mat-option [value]="scheduleType.idScheduleType">
+                                        {{ scheduleType.name }}
+                                    </mat-option>
+                                    }
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+                    </mat-grid-tile>
+                </mat-grid-list>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="actions">
+                <button mat-stroked-button type="button" (click)="onCancel()">Cancel</button>
+                <button mat-raised-button color="primary" type="submit" [disabled]="projectForm.invalid"
+                    *ngIf="!isViewMode">
+                    {{ isEditMode ? 'Save Changes' : 'Save' }}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+}
