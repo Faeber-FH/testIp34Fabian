@@ -83,7 +83,7 @@
                         <div class="custom-tile-content">
                             <mat-form-field appearance="outline" class="full-width">
                                 <mat-label>Effort Days</mat-label>
-                                <input matInput formControlName="effortDay" type="number">
+                                <input matInput formControlName="effortDay" type="number" min=0>
                             </mat-form-field>
                         </div>
                     </mat-grid-tile>
@@ -93,7 +93,7 @@
                         <div class="custom-tile-content">
                             <mat-form-field appearance="outline" class="full-width">
                                 <mat-label>Day Cost</mat-label>
-                                <input matInput formControlName="dayCost" type="number">
+                                <input matInput formControlName="dayCost" type="number" min=0>
                             </mat-form-field>
                         </div>
                     </mat-grid-tile>
@@ -103,7 +103,7 @@
                         <div class="custom-tile-content">
                             <mat-form-field appearance="outline" class="full-width">
                                 <mat-label>Budget</mat-label>
-                                <input matInput formControlName="budget" type="number">
+                                <input matInput formControlName="budget" type="number" min=0>
                             </mat-form-field>
                         </div>
                     </mat-grid-tile>
