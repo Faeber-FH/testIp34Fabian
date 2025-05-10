@@ -3,6 +3,7 @@ import {ManageDataOverviewComponent} from './manage-data/pages/overview/manage-d
 import {ProjectFormComponent} from './manage-data/components/project-form/project-form.component';
 import {ProjectUpdateFormComponent} from './manage-data/components/project-update-form/project-update-form.component';
 import {LayoutComponent} from './navigation/pages/layout/layout.component';
+import {ActionFieldFormComponent} from './manage-data/components/action-field-form/action-field-form.component';
 
 export const routes: Routes = [
   { path: '',
@@ -13,6 +14,7 @@ export const routes: Routes = [
       },
       { path: 'manage-data/project/add', component: ProjectFormComponent },
       { path: 'manage-data/project/update', component: ProjectUpdateFormComponent },
+      { path: 'manage-data/action-field/add', component: ActionFieldFormComponent},
       { path: '', redirectTo: 'manage-data', pathMatch: 'full' },
   ]},
   { path: '**', redirectTo: '/manage-data' }

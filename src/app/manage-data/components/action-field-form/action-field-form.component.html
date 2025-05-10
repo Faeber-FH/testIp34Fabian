@@ -1,0 +1,26 @@
+@if (appState === AppState.Ready) {
+<div class="form-container">
+<h2>Add Action Field</h2>
+
+<form [formGroup]="actionFieldForm" (ngSubmit)="onSubmit()" class="form-container">
+<mat-form-field appearance="outline" class="full-width">
+<mat-label>Name</mat-label>
+<input matInput formControlName="name" placeholder="Enter action field name" />
+</mat-form-field>
+
+<mat-form-field appearance="outline" class="full-width">
+<mat-label>Description</mat-label>
+<textarea matInput formControlName="description" rows="4" placeholder="Enter description"></textarea>
+</mat-form-field>
+
+<mat-form-field appearance="outline" class="full-width">
+<mat-label>Goal</mat-label>
+<textarea matInput formControlName="goal" rows="4" placeholder="Enter goal"></textarea>
+</mat-form-field>
+
+<button mat-raised-button color="primary" type="submit" [disabled]="actionFieldForm.invalid" class="submit-button">
+Create Action Field
+</button>
+</form>
+</div>
+}

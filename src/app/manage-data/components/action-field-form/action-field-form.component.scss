@@ -1,0 +1,29 @@
+.form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px; // Abstand zwischen Feldern
+  width: 100%; // oder eine gewünschte Breite
+}
+
+.submit-button {
+  align-self: flex-start; // verhindert, dass der Button die volle Breite nimmt
+  width: auto; // oder eine feste Breite z. B. 200px
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  h2 {
+    margin: 0;
+    font-weight: 600;
+  }
+}
+
+.custom-tile-content {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+  padding: 8px; // optional, for spacing
+}
