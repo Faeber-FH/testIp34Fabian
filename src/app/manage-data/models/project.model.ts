@@ -25,10 +25,10 @@ export interface Project {
   state: State;
   phase: Phase;
   focusTopic: FocusTopic;
-  program: Program;
-  projectClass: ClassEntity;
-  provider: Provider;
-  projectType: ProjectType;
-  color: Color;
-  scheduleType: ScheduleType;
+  program?: Program;
+  projectClass?: ClassEntity;
+  provider?: Provider;
+  projectType?: ProjectType;
+  color?: Color;
+  scheduleType?: ScheduleType;
 }
