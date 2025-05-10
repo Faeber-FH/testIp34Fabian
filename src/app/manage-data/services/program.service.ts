@@ -3,6 +3,7 @@ import {HttpClient} from '@angular/common/http';
 import {environment} from '../../../environments/environment';
 import {Observable} from 'rxjs';
 import {Program} from '../models/program.model';
+import {ActionField} from '../models/action-field.model';
 
 @Injectable({
   providedIn: 'root'
@@ -14,5 +15,19 @@ export class ProgramService {
 
   getPrograms(): Observable<Program[]> {
     return this.http.get<Program[]>(this.baseUrl + '/all');
+  }
+
+  addProgram(program: Program): Observable<Program> {
+    return this.http.post<Program>(this.baseUrl + '/add', program);
+  }
+
+  deleteProgram(idProgram: number): Observable<void> {
+    return this.http.delete<void>(this.baseUrl + '/delete', {
+      body: idProgram
+    });
+  }
+
+  updateProgram(program: Program): Observable<Program> {
+    return this.http.post<Program>(this.baseUrl + '/update', program);
   }
 }
