@@ -1,6 +1,6 @@
-import {ActionField} from './action-field.model';
 import {State} from './state.model';
 import {Category} from './category.model';
+import {FocusTopic} from './focus-topic.model';
 
 export interface WorkItem {
   idWorkItem: number;
@@ -11,6 +11,6 @@ export interface WorkItem {
   progress: number;
   points: number;
   state: State;
-  actionField: ActionField;
+  focusTopic: FocusTopic;
   category: Category;
 }
