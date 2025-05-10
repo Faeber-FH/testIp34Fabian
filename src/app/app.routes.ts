@@ -5,6 +5,7 @@ import {ProjectUpdateFormComponent} from './manage-data/components/project-updat
 import {LayoutComponent} from './navigation/pages/layout/layout.component';
 import {ActionFieldFormComponent} from './manage-data/components/action-field-form/action-field-form.component';
 import {FocusTopicFormComponent} from './manage-data/components/focus-topic-form/focus-topic-form.component';
+import {ProgramFormComponent} from './manage-data/components/program-form/program-form.component';
 
 export const routes: Routes = [
   { path: '',
@@ -17,6 +18,7 @@ export const routes: Routes = [
       { path: 'manage-data/project/update', component: ProjectUpdateFormComponent },
       { path: 'manage-data/action-field/add', component: ActionFieldFormComponent},
       { path: 'manage-data/focus-topic/add', component: FocusTopicFormComponent},
+      { path: 'manage-data/program/add', component: ProgramFormComponent},
       { path: '', redirectTo: 'manage-data', pathMatch: 'full' },
   ]},
   { path: '**', redirectTo: '/manage-data' }

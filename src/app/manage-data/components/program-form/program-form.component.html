@@ -1,0 +1,24 @@
+@if (appState === AppState.Ready) {
+<div class="form-container">
+  <h2>Add Program</h2>
+
+  <form [formGroup]="programForm" (ngSubmit)="onSubmit()" class="form-container">
+    <!-- Name -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Name</mat-label>
+      <input matInput formControlName="name" placeholder="Enter program name"/>
+    </mat-form-field>
+
+    <!-- Description -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Description</mat-label>
+      <textarea matInput formControlName="description" rows="4" placeholder="Enter description"></textarea>
+    </mat-form-field>
+
+    <!-- Submit Button -->
+    <button mat-raised-button color="primary" type="submit" [disabled]="programForm.invalid" class="submit-button">
+      Create Program
+    </button>
+  </form>
+</div>
+}
