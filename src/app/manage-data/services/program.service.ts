@@ -3,7 +3,6 @@ import {HttpClient} from '@angular/common/http';
 import {environment} from '../../../environments/environment';
 import {Observable} from 'rxjs';
 import {Program} from '../models/program.model';
-import {ActionField} from '../models/action-field.model';
 
 @Injectable({
   providedIn: 'root'
