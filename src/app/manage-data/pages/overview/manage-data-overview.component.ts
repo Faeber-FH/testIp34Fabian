@@ -9,8 +9,7 @@ import {FocusTopicFormComponent} from '../../components/focus-topic-form/focus-t
   standalone: true,
   imports: [
     ProjectUpdateFormComponent,
-    ProjectListComponent,
-    FocusTopicFormComponent
+    ProjectListComponent
   ],
   templateUrl: './manage-data-overview.component.html'
 })
