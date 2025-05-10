@@ -1,13 +1,13 @@
 .form-container {
   display: flex;
   flex-direction: column;
-  gap: 16px; // Abstand zwischen Feldern
-  width: 100%; // oder eine gewünschte Breite
+  gap: 16px;
+  width: 100%;
 }
 
 .submit-button {
-  align-self: flex-start; // verhindert, dass der Button die volle Breite nimmt
-  width: auto; // oder eine feste Breite z. B. 200px
+  align-self: flex-start;
+  width: auto;
 }
 
 .toolbar {
