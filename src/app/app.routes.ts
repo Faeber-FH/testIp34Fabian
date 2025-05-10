@@ -2,6 +2,7 @@ import {Routes} from '@angular/router';
 import {ManageDataOverviewComponent} from './manage-data/pages/overview/manage-data-overview.component';
 import {ProjectFormComponent} from './manage-data/components/project-form/project-form.component';
 import {LayoutComponent} from './navigation/pages/layout/layout.component';
+import {ManageDataScreenComponent} from './manage-data/components/manage-data-screen/manage-data-screen.component';
 
 export const routes: Routes = [
   { path: '',
@@ -10,6 +11,7 @@ export const routes: Routes = [
       { path: 'manage-data',
         component: ManageDataOverviewComponent,
       },
+      { path: 'manage-data/add', component: ManageDataScreenComponent },
       { path: 'manage-data/project/add', component: ProjectFormComponent },
       { path: 'manage-data/project/update/:id', component: ProjectFormComponent },
       { path: 'manage-data/project/view/:id', component: ProjectFormComponent },

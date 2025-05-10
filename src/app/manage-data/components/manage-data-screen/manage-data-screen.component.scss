@@ -1,0 +1,54 @@
+.card-grid {
+  height: 90vh;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4rem;
+  max-width: calc(4 * 260px + 3 * 4rem);
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.card {
+  cursor: pointer;
+  flex: 0 0 260px;
+  height: 300px;
+  background: #d3d3d3;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2rem 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px) scale(1.05);
+  background-image: linear-gradient(#BED7FF, #B4FAE1);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+}
+
+.card-icon {
+  display: block;
+  font-size: 150px;
+  width: 150px;
+  height: 150px;
+  line-height: 150px;
+  color: #666666;
+  margin-top: 3rem;
+  text-align: center;
+}
+
+.card-label {
+  background: #666;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  white-space: nowrap;
+  margin-bottom: 1rem;
+}
