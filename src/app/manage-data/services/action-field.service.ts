@@ -15,4 +15,18 @@ export class ActionFieldService {
   getActionFields(): Observable<ActionField[]> {
     return this.http.get<ActionField[]>(this.baseUrl + '/all');
   }
+
+  addActionField(actionField: ActionField): Observable<ActionField> {
+    return this.http.post<ActionField>(this.baseUrl + '/add', actionField);
+  }
+
+  deleteActionField(idActionField: number): Observable<void> {
+    return this.http.delete<void>(this.baseUrl + '/delete', {
+      body: idActionField
+    });
+  }
+
+  updateActionField(actionField: ActionField): Observable<ActionField> {
+    return this.http.post<ActionField>(this.baseUrl + '/update', actionField);
+  }
 }
