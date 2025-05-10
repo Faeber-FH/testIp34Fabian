@@ -11,10 +11,10 @@ import {MatGridListModule} from '@angular/material/grid-list';
     MatGridListModule,
     MatIconModule
   ],
-  templateUrl: './manage-data-screen.component.html',
-  styleUrls: ['./manage-data-screen.component.scss']
+  templateUrl: './choose-data-screen.component.html',
+  styleUrls: ['./choose-data-screen.component.scss']
 })
-export class ManageDataScreenComponent {
+export class ChooseDataScreenComponent {
   cards = [
     { icon: 'rocket_launch', title: 'Action Field',    route: 'manage-data/action/add' },
     { icon: 'visibility',    title: 'Focus Topic',     route: 'manage-data/focus-topic/add'  },

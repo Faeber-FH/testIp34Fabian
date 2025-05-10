@@ -14,21 +14,22 @@
 .card {
   cursor: pointer;
   flex: 0 0 260px;
-  height: 300px;
+  height: 350px;
   background: #d3d3d3;
-  border-radius: 16px;
+  border-radius: 24px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
   padding: 2rem 0;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: none;
 }
 
 .card:hover {
   transform: translateY(-6px) scale(1.05);
   background-image: linear-gradient(#BED7FF, #B4FAE1);
-  box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
 }
 
 .card-icon {
@@ -46,9 +47,8 @@
   background: #666;
   color: #fff;
   font-weight: 600;
-  font-size: 1rem;
-  padding: 0.6rem 1.2rem;
-  border-radius: 8px;
+  font-size: 1.5rem;
+  padding: 1rem 2rem;
+  border-radius: 18px;
   white-space: nowrap;
-  margin-bottom: 1rem;
 }
