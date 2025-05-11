@@ -2,6 +2,7 @@ import {Routes} from '@angular/router';
 import {ManageDataOverviewComponent} from './manage-data/pages/overview/manage-data-overview.component';
 import {ProjectFormComponent} from './manage-data/components/project-form/project-form.component';
 import {LayoutComponent} from './navigation/pages/layout/layout.component';
+import {TrackProgressOverviewComponent} from './track-progress/pages/overview/track-progress-overview.component';
 
 export const routes: Routes = [
   { path: '',
@@ -14,6 +15,7 @@ export const routes: Routes = [
       { path: 'manage-data/project/update/:id', component: ProjectFormComponent },
       { path: 'manage-data/project/view/:id', component: ProjectFormComponent },
       { path: '', redirectTo: 'manage-data', pathMatch: 'full' },
+      { path: 'track-progress', component: TrackProgressOverviewComponent },
   ]},
   { path: '**', redirectTo: '/manage-data' }
 ];
