@@ -3,6 +3,7 @@ import {ManageDataOverviewComponent} from './manage-data/pages/overview/manage-d
 import {ProjectFormComponent} from './manage-data/components/project-form/project-form.component';
 import {LayoutComponent} from './navigation/pages/layout/layout.component';
 import {TrackProgressOverviewComponent} from './track-progress/pages/overview/track-progress-overview.component';
+import {TrackFormComponent} from './track-progress/components/track-form/track-form.component';
 
 export const routes: Routes = [
   { path: '',
@@ -16,6 +17,8 @@ export const routes: Routes = [
       { path: 'manage-data/project/view/:id', component: ProjectFormComponent },
       { path: '', redirectTo: 'manage-data', pathMatch: 'full' },
       { path: 'track-progress', component: TrackProgressOverviewComponent },
+      { path: 'track-progress/update/:id', component: TrackFormComponent },
+      { path: 'track-progress/view/:id', component: TrackFormComponent },
   ]},
   { path: '**', redirectTo: '/manage-data' }
 ];

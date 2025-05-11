@@ -40,7 +40,7 @@
       </ng-container>
 
       <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-      <tr mat-row  *matRowDef="let row; columns: displayedColumns;" (click)="select(row)" [class.selected]="isSelectedProject(row)" (dblclick)="viewData()"></tr>
+      <tr mat-row  *matRowDef="let row; columns: displayedColumns;" (click)="select(row)" [class.selected]="isSelectedProject(row)" (dblclick)="viewData(row?.idProject)"></tr>
 
       <tr class="mat-row" *matNoDataRow>
         <td class="mat-cell" colspan="4">No data matching the filter "{{input.value}}"</td>
@@ -48,7 +48,7 @@
     </table>
 
     <div class="actions">
-      <button mat-raised-button color="accent" [disabled]="!selectedProject" (click)="updateData()">Edit</button>
+      <button mat-raised-button color="accent" [disabled]="!selectedProject" (click)="updateData(selectedProject?.idProject)">Edit</button>
     </div>
   </div>
 }

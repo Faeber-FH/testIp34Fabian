@@ -64,11 +64,11 @@ export class TrackListComponent implements OnInit{
     return this.selectedProject ? this.selectedProject?.name === project?.name : false;
   }
 
-  updateData() {
-    this.router.navigate(['track-progress']);
+  updateData(idProject: number | undefined) {
+    this.router.navigate(['track-progress/update/', idProject]);
   }
 
-  viewData(){
-    this.router.navigate(['track-progress']);
+  viewData(idProject: number){
+    this.router.navigate(['track-progress/view/', idProject]);
   }
 }
