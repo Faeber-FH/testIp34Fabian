@@ -5,6 +5,12 @@
       <h2>Track Progress</h2>
     </div>
     <p>Double click on a project to get to a detail view.</p>
+
+    <div class="search-wrapper">
+      <label for="project-search" class="search-label">Search by Name</label>
+      <input id="project-search" class="search-input" matInput (keyup)="applyFilter($event)" placeholder="Ex. Workplace Concept" #input>
+    </div>
+
     <table mat-table [dataSource]="projects" class="mat-elevation-z1">
 
       <ng-container matColumnDef="select">
@@ -35,6 +41,10 @@
 
       <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
       <tr mat-row  *matRowDef="let row; columns: displayedColumns;" (click)="select(row)" [class.selected]="isSelectedProject(row)" (dblclick)="viewData()"></tr>
+
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell" colspan="4">No data matching the filter "{{input.value}}"</td>
+      </tr>
     </table>
 
     <div class="actions">

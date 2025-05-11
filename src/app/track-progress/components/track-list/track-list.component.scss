@@ -43,3 +43,43 @@ table {
 .mat-mdc-header-cell {
   background: #e0e0e0;
 }
+
+.search-wrapper {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+  max-width: 320px;
+}
+
+.search-label {
+  font-size: 1.2rem;
+  margin-bottom: 0.25rem;
+  margin-left: 0.5rem;
+  color: #333;
+}
+
+.search-input {
+  height: 40px;
+  padding: 0 16px;
+  font-size: 1rem;
+  color: #222;
+  border: 2px solid #000;
+  border-radius: 20px;
+  outline: none;
+  transition: box-shadow 0.2s ease;
+
+  &::placeholder {
+    color: #aaa;
+    font-style: italic;
+  }
+
+  &:focus {
+    box-shadow: 0 0 0 2px rgba(110,20,220,0.5);
+    border-color: #D7BEFF;
+  }
+
+  &:hover {
+    transition-delay: 0.1s;
+    border-color: #D7BEFF;
+  }
+}
