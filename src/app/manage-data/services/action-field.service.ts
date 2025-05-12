@@ -16,6 +16,10 @@ export class ActionFieldService {
     return this.http.get<ActionField[]>(this.baseUrl + '/all');
   }
 
+  getActionField(id: number): Observable<ActionField> {
+    return this.http.get<ActionField>(this.baseUrl + '/get/' + id);
+  }
+
   addActionField(actionField: ActionField): Observable<ActionField> {
     return this.http.post<ActionField>(this.baseUrl + '/add', actionField);
   }
