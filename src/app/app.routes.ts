@@ -2,6 +2,10 @@ import {Routes} from '@angular/router';
 import {ManageDataOverviewComponent} from './manage-data/pages/overview/manage-data-overview.component';
 import {ProjectFormComponent} from './manage-data/components/project-form/project-form.component';
 import {LayoutComponent} from './navigation/pages/layout/layout.component';
+import {ActionFieldFormComponent} from './manage-data/components/action-field-form/action-field-form.component';
+import {FocusTopicFormComponent} from './manage-data/components/focus-topic-form/focus-topic-form.component';
+import {ProgramFormComponent} from './manage-data/components/program-form/program-form.component';
+import {WorkItemFormComponent} from './manage-data/components/work-item-form/work-item-form.component';
 import {TrackProgressOverviewComponent} from './track-progress/pages/overview/track-progress-overview.component';
 import {TrackFormComponent} from './track-progress/components/track-form/track-form.component';
 
@@ -15,6 +19,10 @@ export const routes: Routes = [
       { path: 'manage-data/project/add', component: ProjectFormComponent },
       { path: 'manage-data/project/update/:id', component: ProjectFormComponent },
       { path: 'manage-data/project/view/:id', component: ProjectFormComponent },
+      { path: 'manage-data/action-field/add', component: ActionFieldFormComponent},
+      { path: 'manage-data/focus-topic/add', component: FocusTopicFormComponent},
+      { path: 'manage-data/program/add', component: ProgramFormComponent},
+      { path: 'manage-data/work-item/add', component: WorkItemFormComponent},
       { path: '', redirectTo: 'manage-data', pathMatch: 'full' },
       { path: 'track-progress', component: TrackProgressOverviewComponent },
       { path: 'track-progress/update/:id', component: TrackFormComponent },

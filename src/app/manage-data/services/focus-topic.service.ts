@@ -15,4 +15,18 @@ export class FocusTopicService {
   getFocusTopics(): Observable<FocusTopic[]> {
     return this.http.get<FocusTopic[]>(this.baseUrl + '/all');
   }
+
+  addFocusTopic(focusTopic: FocusTopic): Observable<FocusTopic> {
+    return this.http.post<FocusTopic>(this.baseUrl + '/add', focusTopic);
+  }
+
+  deleteFocusTopic(idFocusTopic: number): Observable<void> {
+    return this.http.delete<void>(this.baseUrl + '/delete', {
+      body: idFocusTopic
+    });
+  }
+
+  updateFocusTopic(focusTopic: FocusTopic): Observable<FocusTopic> {
+    return this.http.post<FocusTopic>(this.baseUrl + '/update', focusTopic);
+  }
 }
