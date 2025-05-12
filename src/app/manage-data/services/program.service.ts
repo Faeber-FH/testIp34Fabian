@@ -16,6 +16,10 @@ export class ProgramService {
     return this.http.get<Program[]>(this.baseUrl + '/all');
   }
 
+  getProgram(id: number): Observable<Program> {
+    return this.http.get<Program>(this.baseUrl + '/get/' + id);
+  }
+
   addProgram(program: Program): Observable<Program> {
     return this.http.post<Program>(this.baseUrl + '/add', program);
   }

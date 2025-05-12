@@ -22,6 +22,7 @@ import {NgIf} from '@angular/common';
   ],
   standalone: true
 })
+
 export class ActionFieldFormComponent implements OnInit {
   private readonly actionFieldService = inject(ActionFieldService)
   private readonly route = inject(ActivatedRoute);
