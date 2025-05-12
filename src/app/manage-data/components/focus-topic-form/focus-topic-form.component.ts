@@ -24,7 +24,7 @@ import {FocusTopic} from '../../models/focus-topic.model';
     MatCheckboxModule,
     MatButtonModule,
     MatGridListModule,
-    MatSelectModule,
+    MatSelectModule
   ],
   standalone: true,
 
@@ -89,5 +89,8 @@ export class FocusTopicFormComponent implements OnInit {
         }
       });
     }
+  }
+  onCancel() {
+    this.router.navigate(['/manage-data/add']);
   }
 }

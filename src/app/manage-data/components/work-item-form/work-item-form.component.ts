@@ -115,4 +115,8 @@ export class WorkItemFormComponent implements OnInit {
       });
     }
   }
+
+  onCancel() {
+    this.router.navigate(['/manage-data/add']);
+  }
 }

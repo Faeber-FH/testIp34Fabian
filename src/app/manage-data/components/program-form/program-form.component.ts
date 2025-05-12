@@ -56,4 +56,7 @@ export class ProgramFormComponent implements OnInit {
       });
     }
   }
+  onCancel() {
+    this.router.navigate(['/manage-data/add']);
+  }
 }

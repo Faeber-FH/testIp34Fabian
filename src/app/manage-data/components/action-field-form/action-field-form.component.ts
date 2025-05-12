@@ -57,4 +57,8 @@ export class ActionFieldFormComponent implements OnInit {
       });
     }
   }
+
+  onCancel() {
+    this.router.navigate(['/manage-data/add']);
+  }
 }
