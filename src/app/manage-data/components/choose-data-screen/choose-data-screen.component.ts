@@ -16,13 +16,11 @@ import {MatGridListModule} from '@angular/material/grid-list';
 })
 export class ChooseDataScreenComponent {
   cards = [
-    { icon: 'rocket_launch', title: 'Action Field',    route: 'manage-data/action/add' },
+    { icon: 'rocket_launch', title: 'Action Field',    route: 'manage-data/action-field/add' },
     { icon: 'visibility',    title: 'Focus Topic',     route: 'manage-data/focus-topic/add'  },
-    { icon: 'settings',      title: 'Project',         route: 'manage-data/project/add'},
-    { icon: 'receipt_long',  title: 'Programm',        route: 'manage-data/programm/add'   },
-    { icon: 'lightbulb',     title: 'Initiative',      route: 'manage-data/initiative/add'   },
-    { icon: 'flag',          title: 'Tasks',           route: 'manage-data/tasks/add'  },
-    { icon: 'alarm',         title: 'Deferred Topic',  route: 'manage-data/deferred-topic/add'  },
+    { icon: 'settings',      title: 'Project',         route: 'manage-data/project/add'      },
+    { icon: 'receipt_long',  title: 'Programm',        route: 'manage-data/program/add'      },
+    { icon: 'work',          title: 'Work Item',       route: 'manage-data/work-item/add'    },
   ];
 
   constructor(private router: Router) {}
