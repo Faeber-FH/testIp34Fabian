@@ -19,7 +19,7 @@ export class ChooseDataScreenComponent {
     { icon: 'rocket_launch', title: 'Action Field',    route: 'manage-data/action-field/add' },
     { icon: 'visibility',    title: 'Focus Topic',     route: 'manage-data/focus-topic/add'  },
     { icon: 'settings',      title: 'Project',         route: 'manage-data/project/add'      },
-    { icon: 'receipt_long',  title: 'Programm',        route: 'manage-data/program/add'      },
+    { icon: 'receipt_long',  title: 'Program',        route: 'manage-data/program/add'      },
     { icon: 'work',          title: 'Work Item',       route: 'manage-data/work-item/add'    },
   ];
 
