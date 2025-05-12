@@ -3,8 +3,6 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Project } from '../models/project.model';
 import { environment } from '../../../environments/environment';
-import {State} from '../models/state.model';
-import {Phase} from '../models/phase.model';
 
 @Injectable({ providedIn: 'root' })
 export class ProjectService {
