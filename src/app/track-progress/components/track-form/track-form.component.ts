@@ -118,7 +118,7 @@ export class TrackFormComponent implements OnInit {
       projectData.state = this.states[this.projectForm.get('state')?.value - 1] ?? this.states[0];
       projectData.phase = this.phases[this.projectForm.get('phase')?.value - 1] ?? this.phases[0];
 
-      this.projectService.updateProject(projectData).subscribe({
+      this.projectService.updateProgress(projectData).subscribe({
         next: project => {
           console.log('Project updated successfully', project);
           this.router.navigate(['/track-progress']);

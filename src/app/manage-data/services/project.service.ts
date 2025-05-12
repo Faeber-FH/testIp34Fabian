@@ -3,6 +3,8 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Project } from '../models/project.model';
 import { environment } from '../../../environments/environment';
+import {State} from '../models/state.model';
+import {Phase} from '../models/phase.model';
 
 @Injectable({ providedIn: 'root' })
 export class ProjectService {
@@ -30,5 +32,9 @@ export class ProjectService {
 
   updateProject(project: Project): Observable<Project> {
     return this.http.post<Project>(this.baseUrl + '/update', project);
+  }
+
+  updateProgress(project: Project): Observable<Project> {
+    return this.http.post<Project>(this.baseUrl + '/progress/update', project);
   }
 }
