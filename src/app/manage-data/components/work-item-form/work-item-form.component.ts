@@ -8,12 +8,14 @@ import {MatCheckboxModule} from "@angular/material/checkbox";
 import {MatButtonModule} from "@angular/material/button";
 import {MatGridListModule} from "@angular/material/grid-list";
 import {AppState} from '../../models/app-state.model';
-import {Router} from '@angular/router';
+import {ActivatedRoute, Router} from '@angular/router';
 import {WorkItem} from '../../models/work-item.model';
 import {WorkItemService} from '../../services/work-item.service';
 import {FocusTopic} from '../../models/focus-topic.model';
 import {State} from '../../models/state.model';
 import {StateService} from '../../services/state.service';
+import {CommonModule} from '@angular/common';
+import {catchError, EMPTY, forkJoin} from 'rxjs';
 
 @Component({
   selector: 'app-work-item-form',
@@ -27,92 +29,128 @@ import {StateService} from '../../services/state.service';
     MatButtonModule,
     MatGridListModule,
     MatSelectModule,
+    CommonModule,
   ],
   standalone: true,
-
 })
+
 export class WorkItemFormComponent implements OnInit {
   private readonly workItemService = inject(WorkItemService);
   private readonly focusTopicService = inject(FocusTopicService);
   private readonly stateService = inject(StateService);
+  private readonly route = inject(ActivatedRoute);
+  private router = inject(Router);
+  private fb: FormBuilder = inject(FormBuilder);
 
   protected readonly AppState = AppState;
-
-  private fb: FormBuilder = inject(FormBuilder);
-  private router = inject(Router);
-
   workItemForm!: FormGroup;
-
   appState = AppState.Initializing;
+  isEditMode = false;
+  isViewMode = false;
+  workItemId: number | null = null;
+  formTitle = 'Add Work Item';
 
-  states: State[] = [];
   focusTopics: FocusTopic[] = [];
-
-  selectedState!: State;
-  selectedFocusTopic!: FocusTopic;
+  states: State[] = [];
 
   ngOnInit() {
     this.appState = AppState.Loading;
 
-    this.getStates();
-    this.getFocusTopics();
+    const workItemIdParam = this.route.snapshot.paramMap.get('id');
+    this.isViewMode = this.route.snapshot.url.toString().includes("view");
+    this.isEditMode = !!workItemIdParam;
 
-    this.workItemForm = this.fb.group({
-      identifier: ['', Validators.required],
-      name: ['', Validators.required],
-      description: ['', Validators.required],
-      owner: ['', Validators.required],
-      progress:  [0],
-      points:  [0],
-      state: [this.selectedState, Validators.required],
-      focusTopic: [this.selectedFocusTopic]
-    });
+    if (this.isEditMode) {
+      this.workItemId = Number(workItemIdParam);
+      this.formTitle = this.isViewMode ? 'View Work Item' : 'Update Work Item';
+      this.loadProject(this.workItemId);
+    } else {
+      this.initializeForm();
+      this.loadReferenceData();
+    }
   }
 
-  private getStates() {
-    this.stateService.getStates().subscribe({
-      next: (data: State[]) => {
-        this.states = data;
-        if (data.length > 0) {
-          this.selectedState = data[0];
-        }
-      }, error: error => {
-        this.appState = AppState.Error;
-        throw error;
-      }
-    });
-  }
-
-  private getFocusTopics() {
-    this.focusTopicService.getFocusTopics().subscribe({
-      next: (data: FocusTopic[]) => {
-        this.focusTopics = data;
-        if (data.length > 0) {
-          this.selectedFocusTopic = data[0];
-        }
-        this.appState = AppState.Ready;
+  private loadProject(id: number) {
+    this.workItemService.getWorkItem(id).subscribe({
+      next: (workItem: WorkItem) => {
+        this.initializeForm(workItem);
+        this.loadReferenceData();
       },
       error: error => {
+        console.error('Error loading work item', error);
         this.appState = AppState.Error;
-        throw error;
       }
     });
+  }
+
+  private initializeForm(workItem?: WorkItem) {
+    this.workItemForm = this.fb.group({
+      idWorkItem: [{ value: workItem?.idWorkItem || null, disabled: this.isViewMode }],
+      identifier: [{ value: workItem?.identifier || '', disabled: this.isViewMode }, Validators.required],
+      name: [{ value: workItem?.name || '', disabled: this.isViewMode }, Validators.required],
+      description: [{ value: workItem?.description || '', disabled: this.isViewMode }, Validators.required],
+      owner: [{ value: workItem?.owner || '', disabled: this.isViewMode }, Validators.required],
+      progress: [{ value: workItem?.progress || 0, disabled: this.isViewMode }],
+      points: [{ value: workItem?.points || 0, disabled: this.isViewMode }],
+      state: [{ value: workItem?.state?.idState || null, disabled: this.isViewMode }, Validators.required],
+      focusTopic: [{ value: workItem?.focusTopic?.idFocusTopic || null, disabled: this.isViewMode }, Validators.required],
+    });
+  }
+
+  private loadReferenceData() {
+    forkJoin({
+      focusTopics: this.focusTopicService.getFocusTopics(),
+      states: this.stateService.getStates(),
+    }).pipe(
+      catchError(error => {
+        this.handleError(error);
+        return EMPTY;
+      })
+    ).subscribe(results => {
+      this.focusTopics = results.focusTopics;
+      this.states = results.states;
+      this.appState = AppState.Ready;
+    });
+  }
+
+  private handleError = (error: unknown) => {
+    console.error('Error loading data', error);
+    this.appState = AppState.Error;
   }
 
   onSubmit() {
     if (this.workItemForm.valid) {
-      const newWorkItem: WorkItem = this.workItemForm.value;
+      const workItemData: WorkItem = this.workItemForm.value;
 
-      this.workItemService.addWorkItem(newWorkItem).subscribe({
-        next: workItem => {
-          console.log('Work Item created successfully', workItem);
-          this.workItemForm.reset();
-          this.router.navigate(['/manage-data'])
-        },
-        error: error => {
-          console.error('Error creating Work Item', error);
-        }
-      });
+      workItemData.focusTopic = this.focusTopics[this.workItemForm.get('focusTopic')?.value - 1] ?? this.focusTopics[0];
+      workItemData.state = this.states[this.workItemForm.get('state')?.value - 1] ?? this.states[0];
+
+      if (this.isEditMode) {
+        this.workItemService.updateWorkItem(workItemData).subscribe({
+          next: workItem => {
+            console.log('Work item updated successfully', workItem);
+            this.router.navigate(['/manage-data'])
+          },
+          error: error => {
+            console.error('Error updating work item', error);
+          }
+        });
+      } else {
+        this.workItemService.addWorkItem(workItemData).subscribe({
+          next: workItem => {
+            console.log('Work item created successfully', workItem);
+            this.workItemForm.reset();
+            this.router.navigate(['/manage-data'])
+          },
+          error: error => {
+            console.error('Error creating work item', error);
+          }
+        });
+      }
     }
+  }
+
+  onCancel() {
+    this.router.navigate(['/manage-data']);
   }
 }
