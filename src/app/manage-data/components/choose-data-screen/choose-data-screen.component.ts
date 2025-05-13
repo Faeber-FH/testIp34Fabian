@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component, HostListener} from '@angular/core';
 import { Router } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { CommonModule } from '@angular/common';
@@ -28,4 +28,14 @@ export class ChooseDataScreenComponent {
   goTo(route: string) {
     this.router.navigate([route]);
   }
+
+  @HostListener('document:keydown.escape', ['$event'])
+  onEscapePressed() {
+    this.onCancel();
+  }
+
+  onCancel() {
+    this.router.navigate(['/manage-data']);
+  }
+
 }

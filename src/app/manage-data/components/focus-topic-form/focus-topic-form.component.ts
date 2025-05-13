@@ -1,4 +1,4 @@
-import {Component, inject, OnInit} from '@angular/core';
+import {Component, HostListener, inject, OnInit} from '@angular/core';
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {FocusTopicService} from '../../services/focus-topic.service';
 import {ActionField} from '../../models/action-field.model';
@@ -90,6 +90,12 @@ export class FocusTopicFormComponent implements OnInit {
       });
     }
   }
+
+  @HostListener('document:keydown.escape', ['$event'])
+  onEscapePressed() {
+    this.onCancel();
+  }
+
   onCancel() {
     this.router.navigate(['/manage-data/add']);
   }

@@ -1,4 +1,4 @@
-import {Component, inject, OnInit} from '@angular/core';
+import {Component, HostListener, inject, OnInit} from '@angular/core';
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {FocusTopicService} from '../../services/focus-topic.service';
 import {MatFormFieldModule} from "@angular/material/form-field";
@@ -114,6 +114,11 @@ export class WorkItemFormComponent implements OnInit {
         }
       });
     }
+  }
+
+  @HostListener('document:keydown.escape', ['$event'])
+  onEscapePressed() {
+    this.onCancel();
   }
 
   onCancel() {
