@@ -15,18 +15,4 @@ export class CategoryService {
   getCategories(): Observable<Category[]> {
     return this.http.get<Category[]>(this.baseUrl + '/all');
   }
-
-  addCategory(category: Category): Observable<Category> {
-    return this.http.post<Category>(this.baseUrl + '/add', category);
-  }
-
-  deleteCategory(idCategory: number): Observable<void> {
-    return this.http.delete<void>(this.baseUrl + '/delete', {
-      body: idCategory
-    });
-  }
-
-  updateCategory(category: Category): Observable<Category> {
-    return this.http.post<Category>(this.baseUrl + '/update', category);
-  }
 }

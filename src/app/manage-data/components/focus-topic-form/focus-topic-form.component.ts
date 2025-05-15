@@ -10,8 +10,10 @@ import {MatCheckboxModule} from "@angular/material/checkbox";
 import {MatButtonModule} from "@angular/material/button";
 import {MatGridListModule} from "@angular/material/grid-list";
 import {AppState} from '../../models/app-state.model';
-import {Router} from '@angular/router';
+import {ActivatedRoute, Router} from '@angular/router';
 import {FocusTopic} from '../../models/focus-topic.model';
+import {catchError, EMPTY, forkJoin} from 'rxjs';
+import {CommonModule} from '@angular/common';
 
 @Component({
   selector: 'app-focus-topic-form',
@@ -25,69 +27,120 @@ import {FocusTopic} from '../../models/focus-topic.model';
     MatButtonModule,
     MatGridListModule,
     MatSelectModule,
+    CommonModule,
   ],
   standalone: true,
 
 })
+
 export class FocusTopicFormComponent implements OnInit {
   private readonly focusTopicService = inject(FocusTopicService);
   private readonly actionFieldService = inject(ActionFieldService);
+  private readonly route = inject(ActivatedRoute);
+  private router = inject(Router);
+  private fb: FormBuilder = inject(FormBuilder);
 
   protected readonly AppState = AppState;
-
-  private fb: FormBuilder = inject(FormBuilder);
-  private router = inject(Router);
-
   focusTopicForm!: FormGroup;
-
   appState = AppState.Initializing;
+  isEditMode = false;
+  isViewMode = false;
+  focusTopicId: number | null = null;
+  formTitle = 'Add Focus Topic';
 
   actionFields: ActionField[] = [];
-
-  selectedActionField!: ActionField;
 
   ngOnInit() {
     this.appState = AppState.Loading;
 
-    this.getActionFields();
+    const focusTopicIdParam = this.route.snapshot.paramMap.get('id');
+    this.isViewMode = this.route.snapshot.url.toString().includes("view");
+    this.isEditMode = !!focusTopicIdParam;
 
-    this.focusTopicForm = this.fb.group({
-      name: ['', Validators.required],
-      description: ['', Validators.required],
-      actionField: [this.selectedActionField]
-    });
+    if (this.isEditMode) {
+      this.focusTopicId = Number(focusTopicIdParam);
+      this.formTitle = this.isViewMode ? 'View Focus Topic' : 'Update Focus Topic';
+      this.loadFocusTopic(this.focusTopicId);
+      console.log(this.appState);
+      console.log(this.focusTopicForm);
+    } else {
+      this.initializeForm();
+      this.loadReferenceData();
+    }
   }
 
-  private getActionFields() {
-    this.actionFieldService.getActionFields().subscribe({
-      next: (data: ActionField[]) => {
-        this.actionFields = data;
-        if (data.length > 0) {
-          this.selectedActionField = data[0];
-        }
-        this.appState = AppState.Ready;
+  private loadFocusTopic(id: number) {
+    this.focusTopicService.getFocusTopic(id).subscribe({
+      next: (focusTopic: FocusTopic) => {
+        this.initializeForm(focusTopic);
+        this.loadReferenceData();
       },
       error: error => {
+        console.error('Error loading focus topic', error);
         this.appState = AppState.Error;
-        throw error;
       }
     });
   }
 
+  private initializeForm(focusTopic?: FocusTopic) {
+    this.focusTopicForm = this.fb.group({
+      idFocusTopic: [{ value: focusTopic?.idFocusTopic || null, disabled: this.isViewMode }],
+      name: [{ value: focusTopic?.name || '', disabled: this.isViewMode }, Validators.required],
+      actionField: [{ value: focusTopic?.actionField?.idActionField || null, disabled: this.isViewMode }, Validators.required],
+    });
+  }
+
+  private loadReferenceData() {
+    forkJoin({
+      actionFields: this.actionFieldService.getActionFields(),
+    }).pipe(
+      catchError(error => {
+        this.handleError(error);
+        return EMPTY;
+      })
+    ).subscribe(results => {
+      this.actionFields = results.actionFields;
+      this.appState = AppState.Ready;
+    });
+  }
+
+  private handleError = (error: unknown) => {
+    console.error('Error loading data', error);
+    this.appState = AppState.Error;
+  }
+
   onSubmit() {
     if (this.focusTopicForm.valid) {
-      const newFocusTopic: FocusTopic = this.focusTopicForm.value;
+      const focusTopicData: FocusTopic = this.focusTopicForm.value;
 
-      this.focusTopicService.addFocusTopic(newFocusTopic).subscribe({
-        next: focusTopic => {
-          console.log('Focus Topic created successfully', focusTopic);
-          this.focusTopicForm.reset();
-          this.router.navigate(['/manage-data'])
-        },
+      focusTopicData.actionField = this.actionFields[this.focusTopicForm.get('actionField')?.value - 1] ?? this.actionFields[0];
+
+      if (this.isEditMode) {
+        this.focusTopicService.updateFocusTopic(focusTopicData).subscribe({
+          next: focusTopic => {
+            console.log('Focus topic updated successfully', focusTopic);
+            this.router.navigate(['/manage-data'])
+          },
           error: error => {
-          console.error('Error creating Focus Topic', error);
-        }
-      });
+            console.error('Error updating focus topic', error);
+          }
+        });
+      } else {
+        this.focusTopicService.addFocusTopic(focusTopicData).subscribe({
+          next: focusTopic => {
+            console.log('Project created successfully', focusTopic);
+            this.focusTopicForm.reset();
+            this.router.navigate(['/manage-data'])
+          },
+          error: error => {
+            console.error('Error creating focus topic', error);
+          }
+        });
+      }
     }
+  }
+
+  onCancel() {
+    this.router.navigate(['/manage-data']);
   }
 }
