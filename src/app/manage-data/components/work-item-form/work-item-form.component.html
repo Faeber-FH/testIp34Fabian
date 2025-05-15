@@ -36,17 +36,15 @@
               <div class="custom-tile-content">
                 <mat-form-field appearance="outline" class="full-width">
                   <mat-label>Parent Focus Topic</mat-label>
-                  <mat-select [(value)]="selectedFocusTopic" formControlName="focusTopic">
+                  <mat-select formControlName="focusTopic">
                     @for (focusTopic of focusTopics; track focusTopic) {
-                      <mat-option [value]="focusTopic">{{ focusTopic.name }}</mat-option>
+                      <mat-option [value]="focusTopic.idFocusTopic">{{ focusTopic.name }}</mat-option>
                     }
                   </mat-select>
                 </mat-form-field>
               </div>
             </mat-grid-tile>
-          </mat-grid-list>
 
-          <mat-grid-list cols="3" rowHeight="85px" gutterSize="16px">
             <!-- Owner -->
             <mat-grid-tile>
               <div class="custom-tile-content">
@@ -62,9 +60,9 @@
               <div class="custom-tile-content">
                 <mat-form-field appearance="outline" class="full-width">
                   <mat-label>State</mat-label>
-                  <mat-select [(value)]="selectedState" formControlName="state">
+                  <mat-select formControlName="state">
                     @for (state of states; track state) {
-                      <mat-option [value]="state">{{ state.name }}</mat-option>
+                      <mat-option [value]="state.idState">{{ state.name }}</mat-option>
                     }
                   </mat-select>
                 </mat-form-field>

@@ -19,9 +19,9 @@
           <!-- Action Field -->
           <mat-form-field appearance="outline" class="full-width">
             <mat-label>Parent Action Field</mat-label>
-            <mat-select [(value)]="selectedActionField" formControlName="actionField">
+            <mat-select formControlName="actionField">
               @for (actionField of actionFields; track actionField) {
-                <mat-option [value]="actionField">{{ actionField.name }}</mat-option>
+                <mat-option [value]="actionField.idActionField">{{ actionField.name }}</mat-option>
               }
             </mat-select>
           </mat-form-field>

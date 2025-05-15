@@ -1,4 +1,4 @@
-import {Component, inject, OnInit} from '@angular/core';
+import {Component, HostListener, inject, OnInit} from '@angular/core';
 import {ProjectService} from '../../../manage-data/services/project.service';
 import {StateService} from '../../../manage-data/services/state.service';
 import {PhaseService} from '../../../manage-data/services/phase.service';
@@ -128,6 +128,11 @@ export class TrackFormComponent implements OnInit {
         }
       });
     }
+  }
+
+  @HostListener('document:keydown.escape', ['$event'])
+  onEscapePressed() {
+    this.onCancel();
   }
 
   onCancel() {

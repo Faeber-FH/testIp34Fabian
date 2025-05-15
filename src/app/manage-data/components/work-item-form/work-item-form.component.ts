@@ -156,6 +156,10 @@ export class WorkItemFormComponent implements OnInit {
   }
 
   onCancel() {
-    this.router.navigate(['/manage-data/add']);
+    if (this.isEditMode) {
+      this.router.navigate(['/manage-data']);
+    } else {
+      this.router.navigate(['/manage-data/add']);
+    }
   }
 }

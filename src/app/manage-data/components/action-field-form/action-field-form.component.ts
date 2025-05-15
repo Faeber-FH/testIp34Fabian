@@ -4,7 +4,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { AppState } from '../../models/app-state.model';
-import { Router } from '@angular/router';
+import {ActivatedRoute, Router} from '@angular/router';
 import {ActionFieldService} from '../../services/action-field.service';
 import {ActionField} from '../../models/action-field.model';
 import {NgIf} from '@angular/common';
@@ -109,6 +109,10 @@ export class ActionFieldFormComponent implements OnInit {
   }
 
   onCancel() {
-    this.router.navigate(['/manage-data/add']);
+    if (this.isEditMode) {
+      this.router.navigate(['/manage-data']);
+    } else {
+      this.router.navigate(['/manage-data/add']);
+    }
   }
 }
