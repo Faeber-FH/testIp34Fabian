@@ -1,9 +1,9 @@
-import {Component, OnInit, inject} from '@angular/core';
-import {FormBuilder, FormGroup, Validators, ReactiveFormsModule} from '@angular/forms';
-import {MatFormFieldModule} from '@angular/material/form-field';
-import {MatInputModule} from '@angular/material/input';
-import {MatButtonModule} from '@angular/material/button';
-import {AppState} from '../../models/app-state.model';
+import {Component, OnInit, inject, HostListener} from '@angular/core';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+import { AppState } from '../../models/app-state.model';
 import {ActivatedRoute, Router} from '@angular/router';
 import {ActionFieldService} from '../../services/action-field.service';
 import {ActionField} from '../../models/action-field.model';
@@ -103,7 +103,16 @@ export class ActionFieldFormComponent implements OnInit {
     }
   }
 
+  @HostListener('document:keydown.escape', ['$event'])
+  onEscapePressed() {
+    this.onCancel();
+  }
+
   onCancel() {
-    this.router.navigate(['/manage-data']);
+    if (this.isEditMode) {
+      this.router.navigate(['/manage-data']);
+    } else {
+      this.router.navigate(['/manage-data/add']);
+    }
   }
 }

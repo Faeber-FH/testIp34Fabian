@@ -1,0 +1,54 @@
+.card-grid {
+  height: 90vh;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4rem;
+  max-width: calc(3 * 260px + 3 * 4rem);
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.card {
+  width: clamp(180px, 20vw, 260px);
+  aspect-ratio: 260 / 350;
+  cursor: pointer;
+  background: #d3d3d3;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(1rem, 5%, 2rem) 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: none;
+}
+
+.card:hover {
+  transform: translateY(-6px) scale(1.05);
+  background-image: linear-gradient(#BED7FF, #B4FAE1);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+.card-icon {
+  display: block;
+  font-size: clamp(100px, 10vw, 150px);
+  width: 150px;
+  height: 150px;
+  line-height: 150px;
+  color: #666666;
+  margin-top: 3rem;
+  text-align: center;
+}
+
+.card-label {
+  background: #666;
+  color: #fff;
+  font-weight: 600;
+  font-size: clamp(0.8rem, 1vw, 1.5rem);
+  padding: 1rem 2rem;
+  border-radius: 18px;
+  white-space: nowrap;
+}

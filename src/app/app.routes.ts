@@ -6,6 +6,7 @@ import {ActionFieldFormComponent} from './manage-data/components/action-field-fo
 import {FocusTopicFormComponent} from './manage-data/components/focus-topic-form/focus-topic-form.component';
 import {ProgramFormComponent} from './manage-data/components/program-form/program-form.component';
 import {WorkItemFormComponent} from './manage-data/components/work-item-form/work-item-form.component';
+import {ChooseDataScreenComponent} from './manage-data/components/choose-data-screen/choose-data-screen.component';
 import {TrackProgressOverviewComponent} from './track-progress/pages/overview/track-progress-overview.component';
 import {TrackFormComponent} from './track-progress/components/track-form/track-form.component';
 
@@ -16,6 +17,7 @@ export const routes: Routes = [
       { path: 'manage-data',
         component: ManageDataOverviewComponent,
       },
+      { path: 'manage-data/add', component: ChooseDataScreenComponent },
       { path: 'manage-data/project/add', component: ProjectFormComponent },
       { path: 'manage-data/project/update/:id', component: ProjectFormComponent },
       { path: 'manage-data/project/view/:id', component: ProjectFormComponent },

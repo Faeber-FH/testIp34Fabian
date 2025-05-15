@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import {Component, OnInit, inject, HostListener} from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -102,7 +102,16 @@ export class ProgramFormComponent implements OnInit {
     }
   }
 
+  @HostListener('document:keydown.escape', ['$event'])
+  onEscapePressed() {
+    this.onCancel();
+  }
+
   onCancel() {
-    this.router.navigate(['/manage-data']);
+    if (this.isEditMode) {
+      this.router.navigate(['/manage-data']);
+    } else {
+      this.router.navigate(['/manage-data/add']);
+    }
   }
 }

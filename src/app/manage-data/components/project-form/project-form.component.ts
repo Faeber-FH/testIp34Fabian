@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import {Component, HostListener, inject, OnInit} from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ProjectService } from '../../services/project.service';
 import { Project } from '../../models/project.model';
@@ -245,7 +245,16 @@ export class ProjectFormComponent implements OnInit {
     }
   }
 
+  @HostListener('document:keydown.escape', ['$event'])
+  onEscapePressed() {
+    this.onCancel();
+  }
+
   onCancel() {
-    this.router.navigate(['/manage-data']);
+    if (this.isEditMode) {
+      this.router.navigate(['/manage-data']);
+    } else {
+      this.router.navigate(['/manage-data/add']);
+    }
   }
 }
