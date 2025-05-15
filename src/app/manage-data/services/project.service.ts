@@ -31,4 +31,8 @@ export class ProjectService {
   updateProject(project: Project): Observable<Project> {
     return this.http.post<Project>(this.baseUrl + '/update', project);
   }
+
+  updateProgress(project: Project): Observable<Project> {
+    return this.http.post<Project>(this.baseUrl + '/progress/update', project);
+  }
 }
