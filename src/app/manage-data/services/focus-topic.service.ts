@@ -16,6 +16,10 @@ export class FocusTopicService {
     return this.http.get<FocusTopic[]>(this.baseUrl + '/all');
   }
 
+  getFocusTopic(id: number): Observable<FocusTopic> {
+    return this.http.get<FocusTopic>(this.baseUrl + '/get/' + id);
+  }
+
   addFocusTopic(focusTopic: FocusTopic): Observable<FocusTopic> {
     return this.http.post<FocusTopic>(this.baseUrl + '/add', focusTopic);
   }

@@ -16,6 +16,10 @@ export class WorkItemService {
     return this.http.get<WorkItem[]>(this.baseUrl + '/all');
   }
 
+  getWorkItem(id: number): Observable<WorkItem> {
+    return this.http.get<WorkItem>(this.baseUrl + '/get/' + id);
+  }
+
   addWorkItem(workItem: WorkItem): Observable<WorkItem> {
     return this.http.post<WorkItem>(this.baseUrl + '/add', workItem);
   }

@@ -1,7 +1,7 @@
-@if (appState === AppState.Ready) {
+@if (appState === AppState.Ready && workItemForm) {
   <div class="list-container">
     <div class="toolbar">
-      <h2>Add Work Item</h2>
+      <h2>{{ formTitle }}</h2>
     </div>
 
     <div class="form-container">
@@ -10,6 +10,7 @@
         <div class="form-section">
           <div class="form-section-title">Work Item Information</div>
           <mat-grid-list cols="3" rowHeight="85px" gutterSize="16px">
+
             <!-- Name -->
             <mat-grid-tile>
               <div class="custom-tile-content">
@@ -44,12 +45,6 @@
               </div>
             </mat-grid-tile>
           </mat-grid-list>
-
-          <!-- Description -->
-          <mat-form-field appearance="outline" class="full-width">
-            <mat-label>Description</mat-label>
-            <textarea matInput formControlName="description" rows="4" placeholder="Enter description"></textarea>
-          </mat-form-field>
 
           <mat-grid-list cols="3" rowHeight="85px" gutterSize="16px">
             <!-- Owner -->
@@ -101,7 +96,8 @@
 
         <!-- Action Buttons -->
         <div class="actions">
-          <button mat-raised-button color="primary" type="submit" [disabled]="workItemForm.invalid">Create</button>
+          <button mat-raised-button color="primary" type="submit" [disabled]="workItemForm.invalid"
+            *ngIf="!isViewMode">{{ isEditMode ? 'Save Changes' : 'Save' }}</button>
           <button mat-raised-button type="button" (click)="onCancel()">Cancel</button>
         </div>
       </form>

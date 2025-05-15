@@ -7,6 +7,8 @@ import {FocusTopicFormComponent} from './manage-data/components/focus-topic-form
 import {ProgramFormComponent} from './manage-data/components/program-form/program-form.component';
 import {WorkItemFormComponent} from './manage-data/components/work-item-form/work-item-form.component';
 import {ChooseDataScreenComponent} from './manage-data/components/choose-data-screen/choose-data-screen.component';
+import {TrackProgressOverviewComponent} from './track-progress/pages/overview/track-progress-overview.component';
+import {TrackFormComponent} from './track-progress/components/track-form/track-form.component';
 
 export const routes: Routes = [
   { path: '',
@@ -20,10 +22,21 @@ export const routes: Routes = [
       { path: 'manage-data/project/update/:id', component: ProjectFormComponent },
       { path: 'manage-data/project/view/:id', component: ProjectFormComponent },
       { path: 'manage-data/action-field/add', component: ActionFieldFormComponent},
+      { path: 'manage-data/action-field/update/:id', component: ActionFieldFormComponent },
+      { path: 'manage-data/action-field/view/:id', component: ActionFieldFormComponent },
       { path: 'manage-data/focus-topic/add', component: FocusTopicFormComponent},
+      { path: 'manage-data/focus-topic/update/:id', component: FocusTopicFormComponent },
+      { path: 'manage-data/focus-topic/view/:id', component: FocusTopicFormComponent },
       { path: 'manage-data/program/add', component: ProgramFormComponent},
+      { path: 'manage-data/program/update/:id', component: ProgramFormComponent },
+      { path: 'manage-data/program/view/:id', component: ProgramFormComponent },
       { path: 'manage-data/work-item/add', component: WorkItemFormComponent},
+      { path: 'manage-data/work-item/update/:id', component: WorkItemFormComponent },
+      { path: 'manage-data/work-item/view/:id', component: WorkItemFormComponent },
       { path: '', redirectTo: 'manage-data', pathMatch: 'full' },
+      { path: 'track-progress', component: TrackProgressOverviewComponent },
+      { path: 'track-progress/update/:id', component: TrackFormComponent },
+      { path: 'track-progress/view/:id', component: TrackFormComponent },
   ]},
   { path: '**', redirectTo: '/manage-data' }
 ];
