@@ -104,10 +104,10 @@ export class TrackFormComponent implements OnInit, OnDestroy {
    */
   private initializeForm(project?: Project): void {
     this.projectForm = this.fb.group({
-      name: [{ value: project?.name || '', disabled: true }, Validators.required],
+      name: [{ value: project?.name ?? '', disabled: true }, Validators.required],
       progress: [{ value: project?.progress ?? 0, disabled: this.isViewMode }, [Validators.required, Validators.min(0), Validators.max(100)]],
-      state: [{ value: project?.state?.idState || null, disabled: this.isViewMode }, Validators.required],
-      phase: [{ value: project?.phase?.idPhase || null, disabled: this.isViewMode }, Validators.required],
+      state: [{ value: project?.state?.idState ?? null, disabled: this.isViewMode }, Validators.required],
+      phase: [{ value: project?.phase?.idPhase ?? null, disabled: this.isViewMode }, Validators.required],
     });
 
     if (this.isViewMode) {
