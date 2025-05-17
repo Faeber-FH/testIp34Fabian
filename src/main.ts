@@ -17,4 +17,4 @@ bootstrapApplication(AppComponent, {
     provideHttpClient(),   // Provides the HttpClient for making HTTP requests.
     provideAnimations()    // Enables animations for Angular Material components.
   ]
-}).catch(err => console.error(err)); // Logs any errors that occur during bootstrapping to the console.
+}).catch(err => console.error(err));

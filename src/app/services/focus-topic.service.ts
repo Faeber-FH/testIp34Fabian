@@ -2,7 +2,7 @@ import {inject, Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {environment} from '../../environments/environment';
 import {Observable} from 'rxjs';
-import {FocusTopic} from '../manage-data/models/focus-topic.model';
+import {FocusTopic} from '../models/focus-topic.model';
 
 @Injectable({
   providedIn: 'root'
@@ -10,7 +10,7 @@ import {FocusTopic} from '../manage-data/models/focus-topic.model';
 export class FocusTopicService {
   private readonly http = inject(HttpClient);
 
-  private baseUrl = `${environment.apiBase}/focusTopics`;
+  private readonly baseUrl = `${environment.apiBase}/focusTopics`;
 
   /**
    * Retrieves all focus topics.

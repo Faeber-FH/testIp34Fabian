@@ -2,7 +2,7 @@ import {inject, Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {environment} from '../../environments/environment';
 import {Observable} from 'rxjs';
-import {Program} from '../manage-data/models/program.model';
+import {Program} from '../models/program.model';
 
 @Injectable({
   providedIn: 'root'
@@ -10,7 +10,7 @@ import {Program} from '../manage-data/models/program.model';
 export class ProgramService {
   private readonly http = inject(HttpClient);
 
-  private baseUrl = `${environment.apiBase}/programs`;
+  private readonly baseUrl = `${environment.apiBase}/programs`;
 
   /**
    * Retrieves all programs.

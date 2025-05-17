@@ -2,7 +2,7 @@ import {inject, Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {environment} from '../../environments/environment';
 import {Observable} from 'rxjs';
-import {Category} from '../manage-data/models/category.model';
+import {Category} from '../models/category.model';
 
 @Injectable({
   providedIn: 'root'
@@ -10,7 +10,7 @@ import {Category} from '../manage-data/models/category.model';
 export class CategoryService {
   private readonly http = inject(HttpClient);
 
-  private baseUrl = `${environment.apiBase}/categories`;
+  private readonly baseUrl = `${environment.apiBase}/categories`;
 
   /**
    * Retrieves all categories.

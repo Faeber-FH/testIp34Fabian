@@ -2,7 +2,7 @@ import {inject, Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {environment} from '../../environments/environment';
 import {Observable} from 'rxjs';
-import {State} from '../manage-data/models/state.model';
+import {State} from '../models/state.model';
 
 @Injectable({
   providedIn: 'root'
@@ -10,7 +10,7 @@ import {State} from '../manage-data/models/state.model';
 export class StateService {
   private readonly http = inject(HttpClient);
 
-  private baseUrl = `${environment.apiBase}/states`;
+  private readonly baseUrl = `${environment.apiBase}/states`;
 
   /**
    * Retrieves all states.

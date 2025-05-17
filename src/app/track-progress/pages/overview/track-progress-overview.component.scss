@@ -36,7 +36,7 @@ table {
   margin-top: 16px;
 }
 
-// Wrapper for the search input field and its label (specific to track-progress)
+// Wrapper for the search input field and its label
 .search-wrapper {
   display: flex;
   flex-direction: column;
@@ -67,16 +67,15 @@ table {
   }
 
   &:focus {
-    border-color: #3f51b5; /* Indigo 500 equivalent */
+    border-color: #3f51b5;
     box-shadow: 0 0 0 2px rgba(63, 81, 181, 0.3);
   }
 
   &:hover:not(:focus) {
-    border-color: #9e9e9e; /* Grey 500 equivalent */
+    border-color: #9e9e9e;
   }
 }
 
-// Ensure mat-row has pointer cursor for clickability indication
 .mat-mdc-row {
   cursor: pointer;
 }

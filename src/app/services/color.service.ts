@@ -2,7 +2,7 @@ import {inject, Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {environment} from '../../environments/environment';
 import {Observable} from 'rxjs';
-import {Color} from '../manage-data/models/color.model';
+import {Color} from '../models/color.model';
 
 @Injectable({
   providedIn: 'root'
@@ -10,7 +10,7 @@ import {Color} from '../manage-data/models/color.model';
 export class ColorService {
   private readonly http = inject(HttpClient);
 
-  private baseUrl = `${environment.apiBase}/colors`;
+  private readonly baseUrl = `${environment.apiBase}/colors`;
 
   /**
    * Retrieves all colors.

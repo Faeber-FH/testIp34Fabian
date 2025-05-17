@@ -2,7 +2,7 @@ import {inject, Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {environment} from '../../environments/environment';
 import {Observable} from 'rxjs';
-import {ActionField} from '../manage-data/models/action-field.model';
+import {ActionField} from '../models/action-field.model';
 
 @Injectable({
   providedIn: 'root'
@@ -10,7 +10,7 @@ import {ActionField} from '../manage-data/models/action-field.model';
 export class ActionFieldService {
   private readonly http = inject(HttpClient);
 
-  private baseUrl = `${environment.apiBase}/actionFields`;
+  private readonly baseUrl = `${environment.apiBase}/actionFields`;
 
   /**
    * Retrieves all action fields.

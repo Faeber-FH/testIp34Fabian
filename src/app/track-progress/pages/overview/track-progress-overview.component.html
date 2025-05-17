@@ -40,7 +40,7 @@
       </ng-container>
 
       <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-      <tr mat-row  *matRowDef="let row; columns: displayedColumns;" (click)="select(row)" [class.selected]="isSelectedProject(row)" (dblclick)="viewData(row?.idProject)" tabindex="0"></tr>
+      <tr mat-row  *matRowDef="let row; columns: displayedColumns;" (click)="select(row)" [class.selected]="isSelectedProject(row)" (dblclick)="viewData(row?.idProject)" (keydown.enter)="viewData(row?.idProject)" tabindex="0"></tr>
 
       <tr class="mat-row" *matNoDataRow>
         <td class="mat-cell" [attr.colspan]="displayedColumns.length">No data matching the filter "{{input.value}}"</td>

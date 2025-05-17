@@ -3,10 +3,10 @@ import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angula
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
-import { AppState } from '../../models/app-state.model';
+import { AppState } from '../../../models/app-state.model';
 import {ActivatedRoute, Router} from '@angular/router';
 import {ActionFieldService} from '../../../services/action-field.service';
-import {ActionField} from '../../models/action-field.model';
+import {ActionField} from '../../../models/action-field.model';
 import {NgIf} from '@angular/common';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
@@ -24,7 +24,6 @@ import { takeUntil } from 'rxjs/operators';
   ],
   standalone: true
 })
-
 export class ActionFieldFormComponent implements OnInit, OnDestroy {
   private readonly actionFieldService = inject(ActionFieldService)
   private readonly route = inject(ActivatedRoute);
@@ -38,7 +37,7 @@ export class ActionFieldFormComponent implements OnInit, OnDestroy {
   isEditMode = false;
   isViewMode = false;
   actionFieldId: number | null = null;
-  formTitle = 'Add Action Field'
+  formTitle = 'Add Action Field';
 
   /**
    * Initializes the component, determines the mode (add, edit, view),
@@ -51,12 +50,14 @@ export class ActionFieldFormComponent implements OnInit, OnDestroy {
     this.isViewMode = this.route.snapshot.url.toString().includes("view");
     this.isEditMode = !!actionFieldIdParam;
 
-    if (this.isEditMode && actionFieldIdParam) {
+    if (this.isEditMode) {
+      if (!actionFieldIdParam) {
+        throw new Error('Action field ID is required');
+      }
       this.actionFieldId = Number(actionFieldIdParam);
       this.formTitle = this.isViewMode ? 'View Action Field' : 'Update Action Field';
       this.loadActionField(this.actionFieldId);
     } else {
-      this.formTitle = 'Add Action Field'; // Ensure title is set for add mode
       this.initializeForm();
     }
   }
@@ -106,12 +107,11 @@ export class ActionFieldFormComponent implements OnInit, OnDestroy {
    */
   onSubmit(): void {
     if (this.actionFieldForm.valid) {
-      const actionFieldData: ActionField = this.actionFieldForm.getRawValue();
+      const actionFieldData: ActionField = this.actionFieldForm.value;
 
       if (this.isEditMode && this.actionFieldId !== null) {
-        // Ensure idActionField from the form is used if it's part of the update payload structure
-        const payload = { ...actionFieldData, idActionField: this.actionFieldId };
-        this.actionFieldService.updateActionField(payload)
+        actionFieldData.idActionField = this.actionFieldId;
+        this.actionFieldService.updateActionField(actionFieldData)
           .pipe(takeUntil(this.destroy$))
           .subscribe({
             next: updatedActionField => {

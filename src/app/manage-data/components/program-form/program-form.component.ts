@@ -3,9 +3,9 @@ import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angula
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
-import { AppState } from '../../models/app-state.model';
+import { AppState } from '../../../models/app-state.model';
 import {ActivatedRoute, Router} from '@angular/router';
-import {Program} from '../../models/program.model';
+import {Program} from '../../../models/program.model';
 import {ProgramService} from '../../../services/program.service';
 import {NgIf} from '@angular/common';
 import { Subject } from 'rxjs';
@@ -45,19 +45,22 @@ export class ProgramFormComponent implements OnInit, OnDestroy {
    * Determines mode (add/edit/view), loads program data if applicable, and initializes the form.
    */
   ngOnInit(): void {
-    this.appState = AppState.Loading; // Set to Loading initially
+    this.appState = AppState.Loading;
     const programIdParam = this.route.snapshot.paramMap.get('id');
     this.isViewMode = this.route.snapshot.url.toString().includes("view");
     this.isEditMode = !!programIdParam;
 
-    if (this.isEditMode && programIdParam) {
+    if (this.isEditMode) {
+      if (!programIdParam) {
+        throw new Error('Program ID is required');
+      }
       this.programId = Number(programIdParam);
       this.formTitle = this.isViewMode ? 'View Program' : 'Update Program';
       this.loadProgram(this.programId);
     } else {
       this.formTitle = 'Add Program';
       this.initializeForm();
-      this.appState = AppState.Ready; // Ready after form initialization for add mode
+      this.appState = AppState.Ready;
     }
   }
 
@@ -99,7 +102,7 @@ export class ProgramFormComponent implements OnInit, OnDestroy {
       name: [{ value: program?.name ?? '', disabled: this.isViewMode }, Validators.required],
     });
     if (this.isViewMode) {
-      this.programForm.disable(); // Disable all controls in view mode
+      this.programForm.disable();
     }
   }
 

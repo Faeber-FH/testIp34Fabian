@@ -10,8 +10,8 @@ import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 
 import { ProjectService } from '../../../services/project.service';
-import { Project } from '../../../manage-data/models/project.model';
-import { AppState } from '../../../manage-data/models/app-state.model';
+import { Project } from '../../../models/project.model';
+import { AppState } from '../../../models/app-state.model';
 
 /**
  * TrackProgressOverviewComponent displays a list of projects to track their progress.
@@ -68,6 +68,7 @@ export class TrackProgressOverviewComponent implements OnInit, OnDestroy {
       .subscribe({
         next: (data: Project[]) => {
           this.projects.data = data;
+
           // Ensure focusTopic is available for filtering, provide a default if not
           this.projects.filterPredicate = (row: Project, filter: string) => {
             const f = filter.trim().toLowerCase();

@@ -2,7 +2,7 @@ import {inject, Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {environment} from '../../environments/environment';
 import {Observable} from 'rxjs';
-import {WorkItem} from '../manage-data/models/work-item.model';
+import {WorkItem} from '../models/work-item.model';
 
 @Injectable({
   providedIn: 'root'
@@ -10,7 +10,7 @@ import {WorkItem} from '../manage-data/models/work-item.model';
 export class WorkItemService {
   private readonly http = inject(HttpClient);
 
-  private baseUrl = `${environment.apiBase}/workItems`;
+  private readonly baseUrl = `${environment.apiBase}/workItems`;
 
   /**
    * Retrieves all work items.

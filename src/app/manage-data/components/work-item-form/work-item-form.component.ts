@@ -7,14 +7,14 @@ import {MatInputModule} from "@angular/material/input";
 import {MatCheckboxModule} from "@angular/material/checkbox";
 import {MatButtonModule} from "@angular/material/button";
 import {MatGridListModule} from "@angular/material/grid-list";
-import {AppState} from '../../models/app-state.model';
+import {AppState} from '../../../models/app-state.model';
 import {ActivatedRoute, Router} from '@angular/router';
-import {WorkItem} from '../../models/work-item.model';
+import {WorkItem} from '../../../models/work-item.model';
 import {WorkItemService} from '../../../services/work-item.service';
-import {FocusTopic} from '../../models/focus-topic.model';
-import {State} from '../../models/state.model';
+import {FocusTopic} from '../../../models/focus-topic.model';
+import {State} from '../../../models/state.model';
 import {StateService} from '../../../services/state.service';
-import {Category} from '../../models/category.model';
+import {Category} from '../../../models/category.model';
 import {CategoryService} from '../../../services/category.service';
 import {CommonModule} from '@angular/common';
 import {catchError, EMPTY, forkJoin, Subject, takeUntil} from 'rxjs';
@@ -35,7 +35,6 @@ import {catchError, EMPTY, forkJoin, Subject, takeUntil} from 'rxjs';
   ],
   standalone: true,
 })
-
 export class WorkItemFormComponent implements OnInit, OnDestroy {
   private readonly workItemService = inject(WorkItemService);
   private readonly focusTopicService = inject(FocusTopicService);
@@ -69,7 +68,7 @@ export class WorkItemFormComponent implements OnInit, OnDestroy {
     this.isViewMode = this.route.snapshot.url.toString().includes("view");
     this.isEditMode = !!workItemIdParam;
 
-    this.initializeForm(); // Initialize form structure first
+    this.initializeForm();
 
     if (this.isEditMode && workItemIdParam) {
       this.workItemId = Number(workItemIdParam);

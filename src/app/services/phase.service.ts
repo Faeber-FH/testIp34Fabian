@@ -2,7 +2,7 @@ import {inject, Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {environment} from '../../environments/environment';
 import {Observable} from 'rxjs';
-import {Phase} from '../manage-data/models/phase.model';
+import {Phase} from '../models/phase.model';
 
 @Injectable({
   providedIn: 'root'
@@ -10,7 +10,7 @@ import {Phase} from '../manage-data/models/phase.model';
 export class PhaseService {
   private readonly http = inject(HttpClient);
 
-  private baseUrl = `${environment.apiBase}/phases`;
+  private readonly baseUrl = `${environment.apiBase}/phases`;
 
   /**
    * Retrieves all phases.

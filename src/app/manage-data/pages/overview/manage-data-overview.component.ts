@@ -8,8 +8,8 @@ import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 
 import { ProjectService } from '../../../services/project.service';
-import { Project } from '../../models/project.model';
-import { AppState } from '../../models/app-state.model';
+import { Project } from '../../../models/project.model';
+import { AppState } from '../../../models/app-state.model';
 
 @Component({
   selector: 'app-manage-data-overview',
@@ -66,7 +66,6 @@ export class ManageDataOverviewComponent implements OnInit, OnDestroy {
         error: (error) => {
           console.error('Error loading projects:', error);
           this.appState = AppState.Error;
-          // Consider adding user-facing error message here
         }
       });
   }
@@ -90,8 +89,6 @@ export class ManageDataOverviewComponent implements OnInit, OnDestroy {
    * @returns True if the project is selected, false otherwise.
    */
   isSelectedProject(project: Project): boolean {
-    // In the original code, it was checking by name, which could be problematic if names are not unique.
-    // Changed to check by idProject for robustness, assuming idProject is the unique identifier.
     return this.selectedProject ? this.selectedProject.idProject === project.idProject : false;
   }
 
@@ -114,13 +111,12 @@ export class ManageDataOverviewComponent implements OnInit, OnDestroy {
         .pipe(takeUntil(this.destroy$))
         .subscribe({
           next: () => {
-            this.loadProjects(); // Reload the list after deletion
+            this.loadProjects();
             this.selectedProject = null; // Deselect after deletion
           },
           error: (error) => {
             console.error('Error deleting project:', error);
             this.appState = AppState.Error;
-            // Consider adding user-facing error message here
           }
         });
     }

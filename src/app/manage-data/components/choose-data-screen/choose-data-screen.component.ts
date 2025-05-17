@@ -1,4 +1,4 @@
-import {Component, HostListener} from '@angular/core';
+import {Component, HostListener, inject} from '@angular/core';
 import { Router } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { CommonModule } from '@angular/common';
@@ -16,6 +16,8 @@ import {MatGridListModule} from '@angular/material/grid-list';
   styleUrls: ['./choose-data-screen.component.scss']
 })
 export class ChooseDataScreenComponent {
+  private readonly router = inject(Router);
+  
   /**
    * Array of card objects representing different data types to choose from.
    * Each card has an icon, title, and a route for navigation.
@@ -27,11 +29,6 @@ export class ChooseDataScreenComponent {
     { icon: 'receipt_long',  title: 'Program',        route: 'manage-data/program/add'      },
     { icon: 'work',          title: 'Work Item',       route: 'manage-data/work-item/add'    },
   ];
-
-  /**
-   * @param router The Angular Router service for navigation.
-   */
-  constructor(private readonly router: Router) {}
 
   /**
    * Navigates to the specified route.

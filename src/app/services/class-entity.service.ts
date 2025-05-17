@@ -2,7 +2,7 @@ import {inject, Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {environment} from '../../environments/environment';
 import {Observable} from 'rxjs';
-import {ClassEntity} from '../manage-data/models/class-entity.model';
+import {ClassEntity} from '../models/class-entity.model';
 
 @Injectable({
   providedIn: 'root'
@@ -10,7 +10,7 @@ import {ClassEntity} from '../manage-data/models/class-entity.model';
 export class ClassEntityService {
   private readonly http = inject(HttpClient);
 
-  private baseUrl = `${environment.apiBase}/classEntities`;
+  private readonly baseUrl = `${environment.apiBase}/classEntities`;
 
   /**
    * Retrieves all class entities.
