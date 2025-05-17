@@ -43,3 +43,17 @@ table {
 .mat-mdc-header-cell {
   background: #e0e0e0;
 }
+
+.mat-mdc-icon-button {
+  line-height: 0;
+  min-width: 0;
+  padding: 0;
+  
+  &:not(:last-child) {
+    margin-right: 8px;
+  }
+}
+
+.actions-cell {
+  white-space: nowrap;
+}

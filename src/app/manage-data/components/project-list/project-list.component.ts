@@ -1,80 +1,231 @@
 import { Component, EventEmitter, inject, OnInit, Output } from '@angular/core';
 import { ProjectService } from '../../services/project.service';
-import { DatePipe } from '@angular/common';
 import { Project } from '../../models/project.model';
 import { MatTableModule } from '@angular/material/table';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatButtonModule } from '@angular/material/button';
 import { AppState } from '../../models/app-state.model';
 import { Router } from '@angular/router';
+import { ActionField } from '../../models/action-field.model';
+import { FocusTopic } from '../../models/focus-topic.model';
+import { Program } from '../../models/program.model';
+import { WorkItem } from '../../models/work-item.model';
+import { forkJoin } from 'rxjs';
+import { ActionFieldService } from '../../services/action-field.service';
+import { FocusTopicService } from '../../services/focus-topic.service';
+import { ProgramService } from '../../services/program.service';
+import { WorkItemService } from '../../services/work-item.service';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-project-list',
   standalone: true,
-  imports: [MatTableModule, MatRadioModule, MatButtonModule, DatePipe],
+  imports: [MatTableModule, MatRadioModule, MatButtonModule, MatIconModule],
   templateUrl: './project-list.component.html',
   styleUrls: ['./project-list.component.scss']
 })
 export class ProjectListComponent implements OnInit {
   private readonly projectService = inject(ProjectService);
+  private readonly actionFieldService = inject(ActionFieldService);
+  private readonly focusTopicService = inject(FocusTopicService);
+  private readonly programService = inject(ProgramService);
+  private readonly workItemService = inject(WorkItemService);
 
   protected readonly AppState = AppState;
 
   private router = inject(Router);
-  projects: Project[] = [];
-  displayedColumns = ['select', 'name', 'owner', 'created'];
+  allData: GenericData[] = [];
+  displayedColumns = ['name', 'type', 'parent', 'actions'];
   appState = AppState.Initializing;
-  selectedProject: Project | null = null;
   @Output() updateEvent = new EventEmitter<Project>();
 
   ngOnInit() {
     this.appState = AppState.Loading;
-    this.projectService.getProjects().subscribe({
-      next: (data: Project[]) => {
-        this.projects = data;
+    this.loadAllData();
+  }
+
+  loadAllData() {
+    forkJoin({
+      projects: this.projectService.getProjects(),
+      actionFields: this.actionFieldService.getActionFields(),
+      focusTopics: this.focusTopicService.getFocusTopics(),
+      programs: this.programService.getPrograms(),
+      workItems: this.workItemService.getWorkItems(),
+    }).subscribe({
+      next: (result) => {
+        this.allData = [
+          ...result.projects.map(item => ({
+            id: item.idProject,
+            name: item.name,
+            parentName: item.program?.name ?? '',
+            type: 'Project' as const,
+            originalData: item
+          })),
+          ...result.actionFields.map(item => ({
+            id: item.idActionField,
+            name: item.name,
+            parentName: "None",
+            type: 'ActionField' as const,
+            originalData: item
+          })),
+          ...result.focusTopics.map(item => ({
+            id: item.idFocusTopic,
+            name: item.name,
+            parentName: item.actionField?.name ?? '',
+            type: 'FocusTopic' as const,
+            originalData: item
+          })),
+          ...result.programs.map(item => ({
+            id: item.idProgram,
+            name: item.name,
+            parentName: "None",
+            type: 'Program' as const,
+            originalData: item
+          })),
+          ...result.workItems.map(item => ({
+            id: item.idWorkItem,
+            name: item.name,
+            parentName: item.focusTopic?.name ?? '',
+            type: 'WorkItem' as const,
+            originalData: item
+          })),
+        ];
+
         this.appState = AppState.Ready;
-      }, error: (error) => {
+      },
+      error: (error) => {
         this.appState = AppState.Error;
         throw error;
       }
     });
   }
 
-  select(project: Project) {
-    if (this.selectedProject?.idProject === project.idProject) {
-      this.selectedProject = null;
-    } else {
-      this.selectedProject = project;
-    }
-  }
-
-  isSelectedProject(project: Project): boolean {
-    return this.selectedProject ? this.selectedProject?.name === project?.name : false;
-  }
-
   addData() {
     this.router.navigate(['manage-data/add/']);
   }
 
-  deleteData(idProject: number | undefined) {
-    if (idProject) {
-      this.projectService.deleteProject(idProject).subscribe({
-        next: () => {
-          this.ngOnInit(); // Load the updated list again
-        },
-        error: (error) => {
-          this.appState = AppState.Error;
-          throw error;
-        }
-      });
+  deleteData(item: GenericData) {
+    if (!item) {
+      console.error('No item selected for deletion');
+      return;
+    }
+    switch (item.type) {
+      case 'ActionField':
+        this.actionFieldService.deleteActionField(item.id).subscribe({
+          next: () => {
+            this.ngOnInit(); // Load the updated list again
+          },
+          error: (error) => {
+            this.appState = AppState.Error;
+            throw error;
+          }
+        });
+        break;
+      case 'FocusTopic':
+        this.focusTopicService.deleteFocusTopic(item.id).subscribe({
+          next: () => {
+            this.ngOnInit(); // Load the updated list again
+          },
+          error: (error) => {
+            this.appState = AppState.Error;
+            throw error;
+          }
+        });
+        break;
+      case 'Program':
+        this.programService.deleteProgram(item.id).subscribe({
+          next: () => {
+            this.ngOnInit(); // Load the updated list again
+          },
+          error: (error) => {
+            this.appState = AppState.Error;
+            throw error;
+          }
+        });
+        break;
+      case 'WorkItem':
+        this.workItemService.deleteWorkItem(item.id).subscribe({
+          next: () => {
+            this.ngOnInit(); // Load the updated list again
+          },
+          error: (error) => {
+            this.appState = AppState.Error;
+            throw error;
+          }
+        });
+        break;
+      case 'Project':
+        this.projectService.deleteProject(item.id).subscribe({
+          next: () => {
+            this.ngOnInit(); // Load the updated list again
+          },
+          error: (error) => {
+            this.appState = AppState.Error;
+            throw error;
+          }
+        });
+        break;
+      default:
+        console.error(`Delete not implemented for type: ${item.type}`);
+        break;
     }
   }
 
-  updateData(idProject: number | undefined) {
-    this.router.navigate(['manage-data/project/update/', idProject]);
+  updateData(item: GenericData) {
+    if (!item) {
+      console.error('No item selected for update');
+      return;
+    }
+    switch (item.type) {
+      case 'ActionField':
+        this.router.navigate(['manage-data/action-field/update/', item.id]);
+        break;
+      case 'FocusTopic':
+        this.router.navigate(['manage-data/focus-topic/update/', item.id]);
+        break;
+      case 'Program':
+        this.router.navigate(['manage-data/program/update/', item.id]);
+        break;
+      case 'WorkItem':
+        this.router.navigate(['manage-data/work-item/update/', item.id]);
+        break;
+      case 'Project':
+        this.router.navigate(['manage-data/project/update/', item.id]);
+        break;
+      default:
+        console.error(`Update not implemented for type: ${item.type}`);
+        break;
+    }
   }
 
-  viewData(idProject: number){
-    this.router.navigate(['manage-data/project/view/', idProject]);
+  viewData(item: GenericData) {
+    switch (item.type) {
+      case 'ActionField':
+        this.router.navigate(['manage-data/action-field/view/', item.id]);
+        break;
+      case 'FocusTopic':
+        this.router.navigate(['manage-data/focus-topic/view/', item.id]);
+        break;
+      case 'Program':
+        this.router.navigate(['manage-data/program/view/', item.id]);
+        break;
+      case 'WorkItem':
+        this.router.navigate(['manage-data/work-item/view/', item.id]);
+        break;
+      case 'Project':
+        this.router.navigate(['manage-data/project/view/', item.id]);
+        break;
+      default:
+        console.error(`View not implemented for type: ${item.type}`);
+        break;
+    }
   }
+}
+
+export interface GenericData {
+  id: number;
+  name: string;
+  parentName?: string;
+  type: 'ActionField' | 'FocusTopic' | 'Program' | 'Project' | 'WorkItem';
+  originalData: ActionField | FocusTopic | Program | Project | WorkItem;
 }
