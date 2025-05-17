@@ -3,19 +3,8 @@ import {MatToolbar} from '@angular/material/toolbar';
 import {MatListItem, MatNavList} from '@angular/material/list';
 import {RouterLink, RouterLinkActive} from '@angular/router';
 
-/**
- * Represents a navigation route in the sidebar.
- */
-export interface Route {
-  /** The path for the router to navigate to. */
-  routePath: string;
-  /** The display name of the route in the sidebar. */
-  name: string;
-}
-
 @Component({
   selector: 'app-sidebar',
-  standalone: true,
   imports: [
     MatToolbar,
     MatNavList,
@@ -28,11 +17,8 @@ export interface Route {
 })
 export class SidebarComponent {
 
-  /**
-   * Defines the navigation links displayed in the sidebar.
-   * Each route has a path and a display name.
-   */
-  protected readonly routes: Route[] = [
+
+  protected routes: Route[] = [
     { routePath: '/dashboard', name: 'Dashboard' },
     { routePath: '/it-strategy', name: 'IT Strategy' },
     { routePath: '/manage-data', name: 'Manage Data' },
@@ -41,5 +27,10 @@ export class SidebarComponent {
     { routePath: '/permissions', name: 'Permissions' },
   ]
 
+}
+
+export interface Route {
+  routePath: string;
+  name: string;
 }
 

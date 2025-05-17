@@ -1,13 +1,13 @@
-import {Component, HostListener, inject, OnInit, OnDestroy} from '@angular/core';
-import {ProjectService} from '../../../services/project.service';
-import {StateService} from '../../../services/state.service';
-import {PhaseService} from '../../../services/phase.service';
+import {Component, HostListener, inject, OnInit} from '@angular/core';
+import {ProjectService} from '../../../manage-data/services/project.service';
+import {StateService} from '../../../manage-data/services/state.service';
+import {PhaseService} from '../../../manage-data/services/phase.service';
 import {ActivatedRoute, Router} from '@angular/router';
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {State} from '../../../manage-data/models/state.model';
 import {Phase} from '../../../manage-data/models/phase.model';
 import {Project} from '../../../manage-data/models/project.model';
-import {catchError, EMPTY, forkJoin, Subject, takeUntil} from 'rxjs';
+import {catchError, EMPTY, forkJoin} from 'rxjs';
 import { AppState } from '../../../manage-data/models/app-state.model';
 import {MatGridListModule} from '@angular/material/grid-list';
 import {MatFormFieldModule} from '@angular/material/form-field';
@@ -18,7 +18,6 @@ import {NgIf} from '@angular/common';
 
 @Component({
   selector: 'app-track-form',
-  standalone: true,
   imports: [
     MatGridListModule,
     MatFormFieldModule,
@@ -31,14 +30,13 @@ import {NgIf} from '@angular/common';
   templateUrl: './track-form.component.html',
   styleUrl: './track-form.component.scss'
 })
-export class TrackFormComponent implements OnInit, OnDestroy {
+export class TrackFormComponent implements OnInit {
   private readonly projectService = inject(ProjectService);
   private readonly stateService = inject(StateService);
   private readonly phaseService = inject(PhaseService);
   private readonly route = inject(ActivatedRoute);
-  private readonly router = inject(Router);
-  private readonly fb: FormBuilder = inject(FormBuilder);
-  private readonly destroy$ = new Subject<void>();
+  private router = inject(Router);
+  private fb: FormBuilder = inject(FormBuilder);
 
   protected readonly AppState = AppState;
   projectForm!: FormGroup;
@@ -51,12 +49,7 @@ export class TrackFormComponent implements OnInit, OnDestroy {
   states: State[] = [];
   phases: Phase[] = [];
 
-  /**
-   * Initializes the component.
-   * Sets up the form based on whether it's an edit/view or add scenario.
-   * Loads necessary data.
-   */
-  ngOnInit(): void {
+  ngOnInit() {
     this.appState = AppState.Loading;
 
     const projectIdParam = this.route.snapshot.paramMap.get('id');
@@ -73,133 +66,76 @@ export class TrackFormComponent implements OnInit, OnDestroy {
     }
   }
 
-  /**
-   * Cleans up subscriptions when the component is destroyed.
-   */
-  ngOnDestroy(): void {
-    this.destroy$.next();
-    this.destroy$.complete();
-  }
-
-  /**
-   * Loads project data for editing or viewing.
-   * @param id The ID of the project to load.
-   */
-  private loadProject(id: number): void {
-    this.projectService.getProject(id)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe({
-        next: (project: Project) => {
-          this.initializeForm(project);
-          this.loadReferenceData();
-        },
-        error: (err) => this.handleLoadingError(err, 'project')
-      });
-  }
-
-  /**
-   * Initializes the form with optional project data.
-   * Disables fields if in view mode.
-   * @param project Optional project data to populate the form.
-   */
-  private initializeForm(project?: Project): void {
-    this.projectForm = this.fb.group({
-      name: [{ value: project?.name ?? '', disabled: true }, Validators.required],
-      progress: [{ value: project?.progress ?? 0, disabled: this.isViewMode }, [Validators.required, Validators.min(0), Validators.max(100)]],
-      state: [{ value: project?.state?.idState ?? null, disabled: this.isViewMode }, Validators.required],
-      phase: [{ value: project?.phase?.idPhase ?? null, disabled: this.isViewMode }, Validators.required],
+  private loadProject(id: number) {
+    this.projectService.getProject(id).subscribe({
+      next: (project: Project) => {
+        this.initializeForm(project);
+        this.loadReferenceData();
+      },
+      error: error => {
+        console.error('Error loading project', error);
+        this.appState = AppState.Error;
+      }
     });
-
-    if (this.isViewMode) {
-      this.projectForm.disable();
-    }
   }
 
-  /**
-   * Loads reference data (states, phases) for the form dropdowns.
-   */
-  private loadReferenceData(): void {
+  private initializeForm(project?: Project) {
+    this.projectForm = this.fb.group({
+      idProject: [{ value: project?.idProject || null, disabled: this.isViewMode }],
+      name: [{ value: project?.name || '', disabled: true }, Validators.required],
+      progress: [{ value: project?.progress || 0, disabled: this.isViewMode }],
+      state: [{ value: project?.state?.idState || null, disabled: this.isViewMode }, Validators.required],
+      phase: [{ value: project?.phase?.idPhase || null, disabled: this.isViewMode }, Validators.required],
+    });
+  }
+
+  private loadReferenceData() {
     forkJoin({
       states: this.stateService.getStates(),
       phases: this.phaseService.getPhases(),
-    })
-    .pipe(
-      takeUntil(this.destroy$),
+    }).pipe(
       catchError(error => {
-        this.handleLoadingError(error, 'reference data');
+        this.handleError(error);
         return EMPTY;
       })
-    )
-    .subscribe(results => {
+    ).subscribe(results => {
       this.states = results.states;
       this.phases = results.phases;
       this.appState = AppState.Ready;
     });
   }
 
-  /**
-   * Centralized error handler for data loading operations.
-   * @param error The error object.
-   * @param dataType Description of the data type being loaded (e.g., 'project', 'reference data').
-   */
-  private handleLoadingError(error: unknown, dataType: string): void {
-    console.error(`Error loading ${dataType}:`, error);
+  private handleError = (error: unknown) => {
+    console.error('Error loading data', error);
     this.appState = AppState.Error;
   }
 
-  /**
-   * Handles form submission for updating project progress.
-   * Constructs the payload and calls the service.
-   */
-  onSubmit(): void {
-    if (this.projectForm.invalid || !this.projectId) {
-      return;
-    }
 
-    const formValues = this.projectForm.getRawValue();
+  onSubmit() {
+    if (this.projectForm.valid) {
+      const projectData: Project = this.projectForm.value;
 
-    const selectedState = this.states.find(s => s.idState === formValues.state);
-    const selectedPhase = this.phases.find(p => p.idPhase === formValues.phase);
+      projectData.state = this.states[this.projectForm.get('state')?.value - 1] ?? this.states[0];
+      projectData.phase = this.phases[this.projectForm.get('phase')?.value - 1] ?? this.phases[0];
 
-    if (!selectedState || !selectedPhase) {
-      console.error('Selected state or phase not found. Cannot submit.');
-      this.appState = AppState.Error;
-      return;
-    }
-
-    const projectUpdatePayload: Partial<Project> = {
-      idProject: this.projectId,
-      progress: formValues.progress,
-      state: selectedState,
-      phase: selectedPhase,
-    };
-
-    this.projectService.updateProgress(projectUpdatePayload as Project)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe({
-        next: updatedProject => {
-          console.log('Project progress updated successfully', updatedProject);
+      this.projectService.updateProgress(projectData).subscribe({
+        next: project => {
+          console.log('Project updated successfully', project);
           this.router.navigate(['/track-progress']);
         },
-        error: err => {
-          console.error('Error updating project progress', err);
-          this.appState = AppState.Error;
+        error: error => {
+          console.error('Error updating project', error);
         }
       });
+    }
   }
 
-  /**
-   * Handles Escape key press for form cancellation.
-   */
   @HostListener('document:keydown.escape', ['$event'])
-  onEscapePressed(): void {
+  onEscapePressed() {
     this.onCancel();
   }
 
-  /**
-   * Navigates back to the track progress overview page.
-   */
-  onCancel(): void {
+  onCancel() {
     this.router.navigate(['/track-progress']);
   }
 }

@@ -1,11 +1,11 @@
 @if (appState === AppState.Ready && workItemForm) {
-  <div class="work-item-form-container">
+  <div class="list-container">
     <div class="toolbar">
       <h2>{{ formTitle }}</h2>
     </div>
 
     <div class="form-container">
-      <form [formGroup]="workItemForm" (ngSubmit)="onSubmit()">
+      <form [formGroup]="workItemForm" (ngSubmit)="onSubmit()" class="form-container">
 
         <div class="form-section">
           <div class="form-section-title">Work Item Information</div>
@@ -45,36 +45,12 @@
               </div>
             </mat-grid-tile>
 
-            <!-- Category -->
-            <mat-grid-tile>
-              <div class="custom-tile-content">
-                <mat-form-field appearance="outline" class="full-width">
-                  <mat-label>Category</mat-label>
-                  <mat-select formControlName="category">
-                    @for (category of categories; track category) {
-                      <mat-option [value]="category.idCategory">{{ category.name }}</mat-option>
-                    }
-                  </mat-select>
-                </mat-form-field>
-              </div>
-            </mat-grid-tile>
-
             <!-- Owner -->
             <mat-grid-tile>
               <div class="custom-tile-content">
                 <mat-form-field appearance="outline" class="full-width">
                   <mat-label>Owner</mat-label>
                   <input matInput formControlName="owner" placeholder="Owner name">
-                </mat-form-field>
-              </div>
-            </mat-grid-tile>
-
-            <!-- Description -->
-            <mat-grid-tile [colspan]="3" [rowspan]="2">
-              <div class="custom-tile-content">
-                <mat-form-field appearance="outline" class="full-width">
-                  <mat-label>Description</mat-label>
-                  <textarea matInput formControlName="description" placeholder="Enter work item description" rows="4"></textarea>
                 </mat-form-field>
               </div>
             </mat-grid-tile>

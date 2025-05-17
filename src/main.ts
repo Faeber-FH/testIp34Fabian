@@ -5,16 +5,10 @@ import {provideHttpClient} from '@angular/common/http';
 import {routes} from './app/app.routes';
 import {provideRouter} from '@angular/router';
 
-/**
- * Bootstraps the Angular application.
- *
- * This function initializes the Angular application with the root component `AppComponent`
- * and sets up the necessary providers for routing, HTTP client, and animations.
- */
 bootstrapApplication(AppComponent, {
   providers: [
-    provideRouter(routes), // Configures the application's routes.
-    provideHttpClient(),   // Provides the HttpClient for making HTTP requests.
-    provideAnimations()    // Enables animations for Angular Material components.
+    provideRouter(routes),
+    provideHttpClient(),
+    provideAnimations()
   ]
-}).catch(err => console.error(err)); // Logs any errors that occur during bootstrapping to the console.
+}).catch(console.error);
