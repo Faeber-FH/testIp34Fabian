@@ -7,6 +7,11 @@
     </div>
     <p>Double click on a project to get to a detail view.</p>
     
+    <div class="search-wrapper">
+      <label for="data-search" class="search-label">Search</label>
+      <input id="data-search" class="search-input" (keyup)="applyFilter($event)" placeholder="Search by name, type or parent" #input>
+    </div>
+
     <table mat-table [dataSource]="allData" class="mat-elevation-z1">
 
       <ng-container matColumnDef="name">
@@ -38,6 +43,10 @@
 
       <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
       <tr mat-row *matRowDef="let row; columns: displayedColumns;" (dblclick)="viewData(row)"></tr>
+
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell" colspan="4">No data matching the filter "{{input.value}}"</td>
+      </tr>
     </table>
   </div>
 }

@@ -16,11 +16,14 @@ import { FocusTopicService } from '../../services/focus-topic.service';
 import { ProgramService } from '../../services/program.service';
 import { WorkItemService } from '../../services/work-item.service';
 import { MatIconModule } from '@angular/material/icon';
+import { MatTableDataSource } from '@angular/material/table';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
 
 @Component({
   selector: 'app-project-list',
   standalone: true,
-  imports: [MatTableModule, MatRadioModule, MatButtonModule, MatIconModule],
+  imports: [MatTableModule, MatRadioModule, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule],
   templateUrl: './project-list.component.html',
   styleUrls: ['./project-list.component.scss']
 })
@@ -34,7 +37,7 @@ export class ProjectListComponent implements OnInit {
   protected readonly AppState = AppState;
 
   private router = inject(Router);
-  allData: GenericData[] = [];
+  allData = new MatTableDataSource<GenericData>([]);
   displayedColumns = ['name', 'type', 'parent', 'actions'];
   appState = AppState.Initializing;
   @Output() updateEvent = new EventEmitter<Project>();
@@ -53,7 +56,7 @@ export class ProjectListComponent implements OnInit {
       workItems: this.workItemService.getWorkItems(),
     }).subscribe({
       next: (result) => {
-        this.allData = [
+        const combinedData = [
           ...result.projects.map(item => ({
             id: item.idProject,
             name: item.name,
@@ -90,6 +93,14 @@ export class ProjectListComponent implements OnInit {
             originalData: item
           })),
         ];
+        
+        this.allData.data = combinedData;
+        this.allData.filterPredicate = (data: GenericData, filter: string) => {
+          const f = filter.trim().toLowerCase();
+          return data.name.toLowerCase().includes(f) || 
+                 data.type.toLowerCase().includes(f) || 
+                 (!!data.parentName && data.parentName.toLowerCase().includes(f));
+        };
 
         this.appState = AppState.Ready;
       },
@@ -98,6 +109,11 @@ export class ProjectListComponent implements OnInit {
         throw error;
       }
     });
+  }
+
+  applyFilter(event: Event) {
+    const filterValue = (event.target as HTMLInputElement).value;
+    this.allData.filter = filterValue.trim().toLowerCase();
   }
 
   addData() {
