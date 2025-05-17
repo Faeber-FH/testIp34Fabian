@@ -1,9 +1,13 @@
-.list-container {
+.work-item-form-container {
   display: flex;
   flex-direction: column;
   gap: 24px;
   padding: 24px;
   max-width: 1400px;
+
+  textarea[formControlName="description"] {
+    resize: none;
+  }
 }
 
 .toolbar {

@@ -1,1 +1,54 @@
-<app-track-list/>
+@if (appState === AppState.Ready) {
+  <div class="list-container">
+
+    <div class="toolbar">
+      <h2>Track Progress</h2>
+    </div>
+    <p>Double click on a project to get to a detail view.</p>
+
+    <div class="search-wrapper">
+      <label for="project-search" class="search-label">Search by Name, Parent, or Points</label>
+      <input id="project-search" class="search-input" matInput (keyup)="applyFilter($event)" placeholder="Ex. Workplace Concept" #input>
+    </div>
+
+    <table mat-table [dataSource]="projects" class="mat-elevation-z1">
+
+      <ng-container matColumnDef="select">
+        <th mat-header-cell *matHeaderCellDef></th>
+        <td mat-cell *matCellDef="let proj">
+          <mat-radio-button
+            name="project"
+            [checked]="isSelectedProject(proj)"
+            (change)="select(proj)">
+          </mat-radio-button>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef>Project&nbsp;Name</th>
+        <td mat-cell *matCellDef="let proj">{{ proj.name }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="parentName">
+        <th mat-header-cell *matHeaderCellDef>Parent Focus Topic</th>
+        <td mat-cell *matCellDef="let proj">{{ proj.focusTopic?.name }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="points">
+        <th mat-header-cell *matHeaderCellDef>Points for relevance</th>
+        <td mat-cell *matCellDef="let proj">{{ proj.points }}</td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row  *matRowDef="let row; columns: displayedColumns;" (click)="select(row)" [class.selected]="isSelectedProject(row)" (dblclick)="viewData(row?.idProject)" tabindex="0"></tr>
+
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell" [attr.colspan]="displayedColumns.length">No data matching the filter "{{input.value}}"</td>
+      </tr>
+    </table>
+
+    <div class="actions">
+      <button mat-raised-button color="accent" [disabled]="!selectedProject" (click)="updateData(selectedProject?.idProject)">Edit Progress</button>
+    </div>
+  </div>
+}

@@ -1,11 +1,11 @@
 @if (appState === AppState.Ready && projectForm) {
-<div class="list-container">
+<div class="project-form-container">
     <div class="toolbar">
         <h2>{{ formTitle }}</h2>
     </div>
 
     <div class="form-container">
-        <form [formGroup]="projectForm" (ngSubmit)="onSubmit()" class="project-form">
+        <form [formGroup]="projectForm" (ngSubmit)="onSubmit()">
 
             <div class="form-section">
                 <div class="form-section-title">Project Information</div>

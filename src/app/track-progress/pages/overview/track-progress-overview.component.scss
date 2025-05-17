@@ -27,23 +27,16 @@ table {
   }
 
   @include mat.table-overrides((background-color: #f5f5f5,
-  ));
-}
-
-.empty {
-  text-align: center;
-  font-style: italic;
+    ));
 }
 
 .actions {
   display: flex;
   gap: 1rem;
+  margin-top: 16px;
 }
 
-.mat-mdc-header-cell {
-  background: #e0e0e0;
-}
-
+// Wrapper for the search input field and its label (specific to track-progress)
 .search-wrapper {
   display: flex;
   flex-direction: column;
@@ -52,7 +45,7 @@ table {
 }
 
 .search-label {
-  font-size: 1.2rem;
+  font-size: 0.9rem;
   margin-bottom: 0.25rem;
   margin-left: 0.5rem;
   color: #333;
@@ -63,10 +56,10 @@ table {
   padding: 0 16px;
   font-size: 1rem;
   color: #222;
-  border: 2px solid #000;
+  border: 1px solid #ccc;
   border-radius: 20px;
   outline: none;
-  transition: box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
   &::placeholder {
     color: #aaa;
@@ -74,12 +67,16 @@ table {
   }
 
   &:focus {
-    box-shadow: 0 0 0 2px rgba(110,20,220,0.5);
-    border-color: #D7BEFF;
+    border-color: #3f51b5; /* Indigo 500 equivalent */
+    box-shadow: 0 0 0 2px rgba(63, 81, 181, 0.3);
   }
 
-  &:hover {
-    transition-delay: 0.1s;
-    border-color: #D7BEFF;
+  &:hover:not(:focus) {
+    border-color: #9e9e9e; /* Grey 500 equivalent */
   }
+}
+
+// Ensure mat-row has pointer cursor for clickability indication
+.mat-mdc-row {
+  cursor: pointer;
 }

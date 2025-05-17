@@ -20,13 +20,15 @@ mat-nav-list {
   margin-left: 10px;
 }
 
+// Styles for individual navigation items
 .mdc-list-item {
-  border-bottom: black solid 1px !important;
-  border-radius: 0 !important;
-  height: 64px !important;
+  border-bottom: black solid 1px !important; // !important used to override default Material styles
+  border-radius: 0 !important;                // !important used to override default Material styles
+  height: 64px !important;                    // !important used to override default Material styles
 }
 
+// Styles for the currently active navigation link
 .active-link {
-  font-weight: bold !important;
-  background-color: lightgray !important;
+  font-weight: bold !important;             // !important used to ensure style priority
+  background-color: lightgray !important;   // !important used to ensure style priority
 }
