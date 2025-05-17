@@ -7,10 +7,6 @@ import {MatButtonModule} from '@angular/material/button';
 import {MatGridListModule} from '@angular/material/grid-list';
 import {MatSelectModule} from '@angular/material/select';
 
-/**
- * The root component of the application.
- * This component hosts the main router outlet and imports necessary Angular Material modules.
- */
 @Component({
   selector: 'app-root',
   standalone: true,

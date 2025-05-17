@@ -1,15 +1,13 @@
-import {Component, OnInit, inject, HostListener, OnDestroy} from '@angular/core';
+import {Component, OnInit, inject, HostListener} from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { AppState } from '../../models/app-state.model';
 import {ActivatedRoute, Router} from '@angular/router';
-import {ActionFieldService} from '../../../services/action-field.service';
+import {ActionFieldService} from '../../services/action-field.service';
 import {ActionField} from '../../models/action-field.model';
 import {NgIf} from '@angular/common';
-import { Subject } from 'rxjs';
-import { takeUntil } from 'rxjs/operators';
 
 @Component({
   selector: 'app-action-field-form',
@@ -25,12 +23,11 @@ import { takeUntil } from 'rxjs/operators';
   standalone: true
 })
 
-export class ActionFieldFormComponent implements OnInit, OnDestroy {
+export class ActionFieldFormComponent implements OnInit {
   private readonly actionFieldService = inject(ActionFieldService)
   private readonly route = inject(ActivatedRoute);
-  private readonly fb = inject(FormBuilder);
-  private readonly router = inject(Router);
-  private readonly destroy$ = new Subject<void>();
+  private fb = inject(FormBuilder);
+  private router = inject(Router);
 
   protected readonly AppState = AppState;
   actionFieldForm!: FormGroup;
@@ -40,10 +37,7 @@ export class ActionFieldFormComponent implements OnInit, OnDestroy {
   actionFieldId: number | null = null;
   formTitle = 'Add Action Field'
 
-  /**
-   * Initializes the component, determines the mode (add, edit, view),
-   * and loads data or initializes the form accordingly.
-   */
+
   ngOnInit(): void {
     this.appState = AppState.Ready;
 
@@ -51,107 +45,71 @@ export class ActionFieldFormComponent implements OnInit, OnDestroy {
     this.isViewMode = this.route.snapshot.url.toString().includes("view");
     this.isEditMode = !!actionFieldIdParam;
 
-    if (this.isEditMode && actionFieldIdParam) {
+    if (this.isEditMode) {
       this.actionFieldId = Number(actionFieldIdParam);
       this.formTitle = this.isViewMode ? 'View Action Field' : 'Update Action Field';
       this.loadActionField(this.actionFieldId);
     } else {
-      this.formTitle = 'Add Action Field'; // Ensure title is set for add mode
       this.initializeForm();
     }
   }
 
-  /**
-   * Cleans up subscriptions when the component is destroyed.
-   */
-  ngOnDestroy(): void {
-    this.destroy$.next();
-    this.destroy$.complete();
-  }
-
-  /**
-   * Loads an action field's data from the service and initializes the form with it.
-   * @param id The ID of the action field to load.
-   */
-  private loadActionField(id: number): void {
-    this.actionFieldService.getActionField(id)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe({
-        next: (actionField: ActionField) => {
-          this.initializeForm(actionField);
-        },
-        error: error => {
-          console.error('Error loading Action Field', error);
-          this.appState = AppState.Error;
-        }
-      });
-  }
-
-  /**
-   * Initializes the action field form with optional initial data.
-   * Disables form controls if in view mode.
-   * @param actionField Optional ActionField data to populate the form.
-   */
-  private initializeForm(actionField?: ActionField): void {
-    this.actionFieldForm = this.fb.group({
-      idActionField: [{value: actionField?.idActionField ?? null, disabled: this.isViewMode || this.isEditMode}],
-      name: [{value: actionField?.name ?? '', disabled: this.isViewMode}, Validators.required],
-      goal: [{value: actionField?.goal ?? '', disabled: this.isViewMode}, Validators.required]
+  private loadActionField(id: number) {
+    this.actionFieldService.getActionField(id).subscribe({
+      next: (actionField: ActionField) => {
+        this.initializeForm(actionField);
+      },
+      error: error => {
+        console.error('Error loading Action Field', error);
+        this.appState = AppState.Error;
+      }
     });
   }
 
-  /**
-   * Handles form submission.
-   * If the form is valid, it either adds a new action field or updates an existing one.
-   */
-  onSubmit(): void {
-    if (this.actionFieldForm.valid) {
-      const actionFieldData: ActionField = this.actionFieldForm.getRawValue();
+  private initializeForm(actionField?: ActionField) {
+    this.actionFieldForm = this.fb.group({
+      idActionField: [{value: actionField?.idActionField || null, disabled: this.isViewMode}],
+      name: [{value: actionField?.name || '', disabled: this.isViewMode}, Validators.required],
+      goal: [{value: actionField?.goal || '', disabled: this.isViewMode}, Validators.required]
+    });
+  }
 
-      if (this.isEditMode && this.actionFieldId !== null) {
-        // Ensure idActionField from the form is used if it's part of the update payload structure
-        const payload = { ...actionFieldData, idActionField: this.actionFieldId };
-        this.actionFieldService.updateActionField(payload)
-          .pipe(takeUntil(this.destroy$))
-          .subscribe({
-            next: updatedActionField => {
-              console.log('Action field updated successfully', updatedActionField);
-              this.router.navigate(['/manage-data']);
-            },
-            error: error => {
-              console.error('Error updating action field', error);
-            }
-          });
+  onSubmit() {
+    if (this.actionFieldForm.valid) {
+      const actionFieldData: ActionField = this.actionFieldForm.value;
+
+      if (this.isEditMode) {
+        this.actionFieldService.updateActionField(actionFieldData).subscribe({
+          next: actionField => {
+            console.log('Action field updated successfully', actionField);
+            this.router.navigate(['/manage-data'])
+          },
+          error: error => {
+            console.error('Error updating action field', error);
+          }
+        });
       } else {
-        this.actionFieldService.addActionField(actionFieldData)
-          .pipe(takeUntil(this.destroy$))
-          .subscribe({
-            next: newActionField => {
-              console.log('Action field created successfully', newActionField);
-              this.actionFieldForm.reset();
-              this.router.navigate(['/manage-data']);
-            },
-            error: error => {
-              console.error('Error creating action field', error);
-            }
-          });
+        this.actionFieldService.addActionField(actionFieldData).subscribe({
+          next: project => {
+            console.log('Action field created successfully', project);
+            this.actionFieldForm.reset();
+            this.router.navigate(['/manage-data'])
+          },
+          error: error => {
+            console.error('Error creating action field', error);
+          }
+        });
       }
     }
   }
 
-  /**
-   * Handles the Escape key press to navigate back or cancel.
-   */
   @HostListener('document:keydown.escape', ['$event'])
-  onEscapePressed(): void {
+  onEscapePressed() {
     this.onCancel();
   }
 
-  /**
-   * Navigates away from the form, typically to the overview page or the add selection page.
-   */
-  onCancel(): void {
-    if (this.isEditMode || this.isViewMode) { // also consider viewMode for cancel navigation
+  onCancel() {
+    if (this.isEditMode) {
       this.router.navigate(['/manage-data']);
     } else {
       this.router.navigate(['/manage-data/add']);

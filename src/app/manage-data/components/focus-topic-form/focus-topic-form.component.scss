@@ -1,4 +1,4 @@
-.focus-topic-form-container {
+.list-container {
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -16,6 +16,12 @@
   h2 {
     margin: 0;
   }
+}
+
+.custom-tile-content {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
 }
 
 .full-width {

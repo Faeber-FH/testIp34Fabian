@@ -1,11 +1,11 @@
 @if (appState === AppState.Ready && actionFieldForm) {
-  <div class="action-field-form-container">
+  <div class="list-container">
     <div class="toolbar">
       <h2>{{ formTitle }}</h2>
     </div>
 
     <div class="form-container">
-      <form [formGroup]="actionFieldForm" (ngSubmit)="onSubmit()">
+      <form [formGroup]="actionFieldForm" (ngSubmit)="onSubmit()" class="form-container">
 
         <div class="form-section">
           <div class="form-section-title">Action Field Information</div>
