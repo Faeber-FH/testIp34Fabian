@@ -19,11 +19,12 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatTableDataSource } from '@angular/material/table';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { NgIf } from '@angular/common';
 
 @Component({
   selector: 'app-project-list',
   standalone: true,
-  imports: [MatTableModule, MatRadioModule, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule],
+  imports: [MatTableModule, MatRadioModule, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, NgIf],
   templateUrl: './project-list.component.html',
   styleUrls: ['./project-list.component.scss']
 })
@@ -93,13 +94,13 @@ export class ProjectListComponent implements OnInit {
             originalData: item
           })),
         ];
-        
+
         this.allData.data = combinedData;
         this.allData.filterPredicate = (data: GenericData, filter: string) => {
           const f = filter.trim().toLowerCase();
-          return data.name.toLowerCase().includes(f) || 
-                 data.type.toLowerCase().includes(f) || 
-                 (!!data.parentName && data.parentName.toLowerCase().includes(f));
+          return data.name.toLowerCase().includes(f) ||
+            data.type.toLowerCase().includes(f) ||
+            (!!data.parentName && data.parentName.toLowerCase().includes(f));
         };
 
         this.appState = AppState.Ready;

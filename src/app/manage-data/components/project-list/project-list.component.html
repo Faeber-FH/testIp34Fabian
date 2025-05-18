@@ -1,52 +1,55 @@
 @if (appState === AppState.Ready) {
-  <div class="list-container">
+<div class="list-container">
 
-    <div class="toolbar">
-      <h2>Manage Data</h2>
-      <button mat-raised-button color="primary" (click)="addData()">+ Add Data</button>
-    </div>
-    <p>Double click on a project to get to a detail view.</p>
-    
-    <div class="search-wrapper">
-      <label for="data-search" class="search-label">Search</label>
-      <input id="data-search" class="search-input" (keyup)="applyFilter($event)" placeholder="Search by name, type or parent" #input>
-    </div>
-
-    <table mat-table [dataSource]="allData" class="mat-elevation-z1">
-
-      <ng-container matColumnDef="name">
-        <th mat-header-cell *matHeaderCellDef >Name</th>
-        <td mat-cell *matCellDef="let proj">{{ proj.name }}</td>
-      </ng-container>
-
-      <ng-container matColumnDef="type">
-        <th mat-header-cell *matHeaderCellDef>Type</th>
-        <td mat-cell *matCellDef="let item">{{ item.type }}</td>
-      </ng-container>
-
-      <ng-container matColumnDef="parent">
-        <th mat-header-cell *matHeaderCellDef>Parent</th>
-        <td mat-cell *matCellDef="let item">{{ item.parentName || '-' }}</td>
-      </ng-container>
-
-      <ng-container matColumnDef="actions">
-        <th mat-header-cell *matHeaderCellDef>Actions</th>
-        <td mat-cell *matCellDef="let item">
-          <button mat-icon-button color="primary" (click)="updateData(item); $event.stopPropagation()">
-            <mat-icon>edit</mat-icon>
-          </button>
-          <button mat-icon-button color="warn" (click)="deleteData(item); $event.stopPropagation()">
-            <mat-icon>delete</mat-icon>
-          </button>
-        </td>
-      </ng-container>
-
-      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-      <tr mat-row *matRowDef="let row; columns: displayedColumns;" (dblclick)="viewData(row)"></tr>
-
-      <tr class="mat-row" *matNoDataRow>
-        <td class="mat-cell" colspan="4">No data matching the filter "{{input.value}}"</td>
-      </tr>
-    </table>
+  <div class="toolbar">
+    <h2>Manage Data</h2>
+    <button mat-raised-button color="primary" (click)="addData()">+ Add Data</button>
   </div>
+  <p>Double click on a project to get to a detail view.</p>
+
+  <div class="search-wrapper">
+    <label for="data-search" class="search-label">Search</label>
+    <input id="data-search" class="search-input" (keyup)="applyFilter($event)"
+      placeholder="Search by name, type or parent" #input>
+  </div>
+
+  <table mat-table [dataSource]="allData" class="mat-elevation-z1">
+
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef>Name</th>
+      <td mat-cell *matCellDef="let proj">{{ proj.name }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="type">
+      <th mat-header-cell *matHeaderCellDef>Type</th>
+      <td mat-cell *matCellDef="let item">{{ item.type }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="parent">
+      <th mat-header-cell *matHeaderCellDef>Parent</th>
+      <td mat-cell *matCellDef="let item">{{ item.parentName || '-' }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef>Actions</th>
+      <td mat-cell *matCellDef="let item">
+        <button mat-icon-button color="primary" (click)="updateData(item); $event.stopPropagation()">
+          <mat-icon>edit</mat-icon>
+        </button>
+          <!-- the *ngIf is a workaround until we have fixed the issue with deleting objects which are still used as a foreign key in another table -->
+        <button *ngIf="item.type === 'Project'" mat-icon-button color="warn" 
+          (click)="deleteData(item); $event.stopPropagation()">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;" (dblclick)="viewData(row)"></tr>
+
+    <tr class="mat-row" *matNoDataRow>
+      <td class="mat-cell" colspan="4">No data matching the filter "{{input.value}}"</td>
+    </tr>
+  </table>
+</div>
 }
