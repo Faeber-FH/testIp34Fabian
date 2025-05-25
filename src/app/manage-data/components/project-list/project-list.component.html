@@ -49,6 +49,9 @@
     <ng-container matColumnDef="actions">
       <th mat-header-cell *matHeaderCellDef>Actions</th>
       <td mat-cell *matCellDef="let item">
+        <button mat-icon-button color="primary" (click)="viewData(item); $event.stopPropagation()">
+          <mat-icon>visibility</mat-icon>
+        </button>
         <button mat-icon-button color="primary" (click)="updateData(item); $event.stopPropagation()">
           <mat-icon>edit</mat-icon>
         </button>
