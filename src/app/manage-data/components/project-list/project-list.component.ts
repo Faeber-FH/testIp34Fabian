@@ -19,12 +19,13 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatTableDataSource } from '@angular/material/table';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { NgIf } from '@angular/common';
+import { CommonModule } from '@angular/common';
+import { MatSelectModule } from '@angular/material/select';
 
 @Component({
   selector: 'app-project-list',
   standalone: true,
-  imports: [MatTableModule, MatRadioModule, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, NgIf],
+  imports: [MatTableModule, MatRadioModule, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, CommonModule, MatSelectModule],
   templateUrl: './project-list.component.html',
   styleUrls: ['./project-list.component.scss']
 })
@@ -42,6 +43,9 @@ export class ProjectListComponent implements OnInit {
   displayedColumns = ['name', 'type', 'parent', 'actions'];
   appState = AppState.Initializing;
   @Output() updateEvent = new EventEmitter<Project>();
+  typeFilter: GenericDataType | '' = ''; //value of default option in dropdown
+  searchFilter = '';
+  GenericDataType = GenericDataType; // so that the html can acess it
 
   ngOnInit() {
     this.appState = AppState.Loading;
@@ -62,45 +66,48 @@ export class ProjectListComponent implements OnInit {
             id: item.idProject,
             name: item.name,
             parentName: item.program?.name ?? '',
-            type: 'Project' as const,
+            type: GenericDataType.Project,
             originalData: item
           })),
           ...result.actionFields.map(item => ({
             id: item.idActionField,
             name: item.name,
             parentName: "None",
-            type: 'ActionField' as const,
+            type: GenericDataType.ActionField,
             originalData: item
           })),
           ...result.focusTopics.map(item => ({
             id: item.idFocusTopic,
             name: item.name,
             parentName: item.actionField?.name ?? '',
-            type: 'FocusTopic' as const,
+            type: GenericDataType.FocusTopic,
             originalData: item
           })),
           ...result.programs.map(item => ({
             id: item.idProgram,
             name: item.name,
             parentName: "None",
-            type: 'Program' as const,
+            type: GenericDataType.Program,
             originalData: item
           })),
           ...result.workItems.map(item => ({
             id: item.idWorkItem,
             name: item.name,
             parentName: item.focusTopic?.name ?? '',
-            type: 'WorkItem' as const,
+            type: GenericDataType.WorkItem,
             originalData: item
           })),
         ];
 
         this.allData.data = combinedData;
         this.allData.filterPredicate = (data: GenericData, filter: string) => {
-          const f = filter.trim().toLowerCase();
-          return data.name.toLowerCase().includes(f) ||
-            data.type.toLowerCase().includes(f) ||
-            (!!data.parentName && data.parentName.toLowerCase().includes(f));
+          const [search, type] = filter.split('¬');
+          const matchesSearch =
+            data.name.toLowerCase().includes(search) ||
+            data.type.toLowerCase().includes(search) ||
+            (!!data.parentName && data.parentName.toLowerCase().includes(search));
+          const matchesType = !type || data.type === type;
+          return matchesSearch && matchesType;
         };
 
         this.appState = AppState.Ready;
@@ -112,9 +119,19 @@ export class ProjectListComponent implements OnInit {
     });
   }
 
-  applyFilter(event: Event) {
-    const filterValue = (event.target as HTMLInputElement).value;
-    this.allData.filter = filterValue.trim().toLowerCase();
+  onSearchFilterChange(event: Event) {
+    const filterValue = (event.target as HTMLInputElement).value.trim().toLowerCase();
+    this.searchFilter = filterValue;
+    this.setCombinedFilter(filterValue, this.typeFilter);
+  }
+
+  onTypeFilterChange(type: GenericDataType | '') {
+    this.typeFilter = type;
+    this.setCombinedFilter(this.searchFilter, type);
+  }
+
+  private setCombinedFilter(search: string, type: GenericDataType | '') {
+    this.allData.filter = `${search}¬${type}`; //the "¬" is an arbitrary, not much used sign to separte the two values
   }
 
   addData() {
@@ -127,7 +144,7 @@ export class ProjectListComponent implements OnInit {
       return;
     }
     switch (item.type) {
-      case 'ActionField':
+      case GenericDataType.ActionField:
         this.actionFieldService.deleteActionField(item.id).subscribe({
           next: () => {
             this.ngOnInit(); // Load the updated list again
@@ -138,7 +155,7 @@ export class ProjectListComponent implements OnInit {
           }
         });
         break;
-      case 'FocusTopic':
+      case GenericDataType.FocusTopic:
         this.focusTopicService.deleteFocusTopic(item.id).subscribe({
           next: () => {
             this.ngOnInit(); // Load the updated list again
@@ -149,7 +166,7 @@ export class ProjectListComponent implements OnInit {
           }
         });
         break;
-      case 'Program':
+      case GenericDataType.Program:
         this.programService.deleteProgram(item.id).subscribe({
           next: () => {
             this.ngOnInit(); // Load the updated list again
@@ -160,7 +177,7 @@ export class ProjectListComponent implements OnInit {
           }
         });
         break;
-      case 'WorkItem':
+      case GenericDataType.WorkItem:
         this.workItemService.deleteWorkItem(item.id).subscribe({
           next: () => {
             this.ngOnInit(); // Load the updated list again
@@ -171,7 +188,7 @@ export class ProjectListComponent implements OnInit {
           }
         });
         break;
-      case 'Project':
+      case GenericDataType.Project:
         this.projectService.deleteProject(item.id).subscribe({
           next: () => {
             this.ngOnInit(); // Load the updated list again
@@ -194,19 +211,19 @@ export class ProjectListComponent implements OnInit {
       return;
     }
     switch (item.type) {
-      case 'ActionField':
+      case GenericDataType.ActionField:
         this.router.navigate(['manage-data/action-field/update/', item.id]);
         break;
-      case 'FocusTopic':
+      case GenericDataType.FocusTopic:
         this.router.navigate(['manage-data/focus-topic/update/', item.id]);
         break;
-      case 'Program':
+      case GenericDataType.Program:
         this.router.navigate(['manage-data/program/update/', item.id]);
         break;
-      case 'WorkItem':
+      case GenericDataType.WorkItem:
         this.router.navigate(['manage-data/work-item/update/', item.id]);
         break;
-      case 'Project':
+      case GenericDataType.Project:
         this.router.navigate(['manage-data/project/update/', item.id]);
         break;
       default:
@@ -217,19 +234,19 @@ export class ProjectListComponent implements OnInit {
 
   viewData(item: GenericData) {
     switch (item.type) {
-      case 'ActionField':
+      case GenericDataType.ActionField:
         this.router.navigate(['manage-data/action-field/view/', item.id]);
         break;
-      case 'FocusTopic':
+      case GenericDataType.FocusTopic:
         this.router.navigate(['manage-data/focus-topic/view/', item.id]);
         break;
-      case 'Program':
+      case GenericDataType.Program:
         this.router.navigate(['manage-data/program/view/', item.id]);
         break;
-      case 'WorkItem':
+      case GenericDataType.WorkItem:
         this.router.navigate(['manage-data/work-item/view/', item.id]);
         break;
-      case 'Project':
+      case GenericDataType.Project:
         this.router.navigate(['manage-data/project/view/', item.id]);
         break;
       default:
@@ -243,6 +260,14 @@ export interface GenericData {
   id: number;
   name: string;
   parentName?: string;
-  type: 'ActionField' | 'FocusTopic' | 'Program' | 'Project' | 'WorkItem';
+  type: GenericDataType;
   originalData: ActionField | FocusTopic | Program | Project | WorkItem;
+}
+
+export enum GenericDataType {
+  ActionField = 'ActionField',
+  FocusTopic = 'FocusTopic',
+  Program = 'Program',
+  Project = 'Project',
+  WorkItem = 'WorkItem'
 }
