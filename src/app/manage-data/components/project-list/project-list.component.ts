@@ -126,6 +126,9 @@ export class ProjectListComponent implements OnInit {
       console.error('No item selected for deletion');
       return;
     }
+    if (!confirm("Are you sure you want to delete the " + item.type + " called '" + item.name + "'")) {
+      return;
+    }
     switch (item.type) {
       case 'ActionField':
         this.actionFieldService.deleteActionField(item.id).subscribe({
