@@ -16,17 +16,21 @@ import {MatGridListModule} from '@angular/material/grid-list';
 })
 export class ChooseDataScreenComponent {
   cards = [
-    { icon: 'rocket_launch', title: 'Action Field',    route: 'manage-data/action-field/add' },
-    { icon: 'visibility',    title: 'Focus Topic',     route: 'manage-data/focus-topic/add'  },
-    { icon: 'settings',      title: 'Project',         route: 'manage-data/project/add'      },
-    { icon: 'receipt_long',  title: 'Program',        route: 'manage-data/program/add'      },
-    { icon: 'work',          title: 'Work Item',       route: 'manage-data/work-item/add'    },
+    { icon: 'rocket_launch', title: 'Action Field',    type: "action-field"   },
+    { icon: 'visibility',    title: 'Focus Topic',     type: "focus-topic"    },
+    { icon: 'settings',      title: 'Project',         type: "project"        },
+    { icon: 'receipt_long',  title: 'Program',         type: "program"        },
+    { icon: 'lightbulb',     title: 'Initiative',      type: "initiative"     },
+    { icon: 'flag',          title: 'Tasks',           type: "tasks"          },
+    { icon: 'alarm',         title: 'Deferred Topic',  type: "deferred-topic" },
   ];
 
-  constructor(private router: Router) {}
+  constructor(
+    private router: Router,
+  ) {}
 
-  goTo(route: string) {
-    this.router.navigate([route]);
+  goTo(card: { type: string }) {
+    this.router.navigate(['/manage-data', card.type, 'add']);
   }
 
   @HostListener('document:keydown.escape', ['$event'])

@@ -4,6 +4,8 @@ import {environment} from '../../../environments/environment';
 import {Observable} from 'rxjs';
 import {WorkItem} from '../models/work-item.model';
 
+export type WorkItemType = 'initiative' | 'tasks' | 'deferred-topic';
+
 @Injectable({
   providedIn: 'root'
 })
