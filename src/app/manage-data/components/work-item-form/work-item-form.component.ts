@@ -60,14 +60,18 @@ export class WorkItemFormComponent implements OnInit {
   categories: Category[] = [];
 
   private readTypeFromUrl(url: string) {
-    if (url.includes('tasks')) {
-      return 'tasks' as WorkItemType;
-    } else if (url.includes('initiative')) {
-      return 'initiative' as WorkItemType;
+    if (url.includes('task')) {
+      this.formType = 'Task';
+      return 'task' as WorkItemType;
     } else if (url.includes('deferred-topics')) {
+      this.formType = 'Deferred Topic';
       return 'deferred-topics' as WorkItemType;
+    } else if (url.includes('initiative')) {
+      this.formType = 'Initiative';
+      return 'initiative' as WorkItemType;
     } else {
-      return 'tasks' as WorkItemType;
+      this.formType = 'Task';
+      return 'task' as WorkItemType;
     }
   }
 
