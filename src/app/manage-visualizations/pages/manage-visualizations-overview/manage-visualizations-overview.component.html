@@ -1,0 +1,108 @@
+<div class="overview-container">
+  <h2>Manage Visualizations Overview - Configure Visualization</h2>
+
+  <div *ngIf="appState === AppState.Loading && focusTopics.length === 0" class="loading-indicator">
+    <p>Loading configuration options...</p>
+  </div>
+
+  <div *ngIf="appState === AppState.Error" class="error-message">
+    <p>Failed to load focus topics. Please try again later.</p>
+    <button (click)="loadFocusTopics()">Try Again</button>
+  </div>
+
+  <div *ngIf="appState !== AppState.Error" class="form-and-chart-area">
+    <div *ngIf="appState === AppState.Ready || (appState === AppState.Loading && focusTopics.length > 0)" class="form-container">
+      <form [formGroup]="visualizationForm" class="visualization-configuration-form">
+        <div class="dropdown-row">
+          <mat-form-field appearance="fill" class="dropdown-field">
+            <mat-label>1. Select Focus Topic</mat-label>
+            <mat-select formControlName="selectedFocusTopic" required>
+              <mat-option *ngFor="let topic of focusTopics" [value]="topic.idFocusTopic">
+                {{ topic.name }}
+              </mat-option>
+            </mat-select>
+            <mat-error *ngIf="visualizationForm.get('selectedFocusTopic')?.hasError('required')">
+              Focus Topic is required.
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="fill" class="dropdown-field">
+            <mat-label>2. Select Project Attribute</mat-label>
+            <mat-select formControlName="selectedProjectAttribute" required>
+              <mat-option *ngFor="let attribute of projectAttributes" [value]="attribute">
+                {{ attribute }}
+              </mat-option>
+            </mat-select>
+            <mat-error *ngIf="visualizationForm.get('selectedProjectAttribute')?.hasError('required')">
+              Project Attribute is required.
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="fill" class="dropdown-field">
+            <mat-label>3. Select Chart Type</mat-label>
+            <mat-select formControlName="selectedChartType" required>
+              <mat-option *ngFor="let chartType of chartTypes" [value]="chartType">
+                {{ chartType }}
+              </mat-option>
+            </mat-select>
+            <mat-error *ngIf="visualizationForm.get('selectedChartType')?.hasError('required')">
+              Chart Type is required.
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="action-buttons">
+          <button mat-raised-button color="primary" 
+                  (click)="onGenerateChart()" 
+                  [disabled]="!visualizationForm.valid || isLoadingChartData" 
+                  class="generate-button">
+            <span *ngIf="!isLoadingChartData">Generate Chart</span>
+            <span *ngIf="isLoadingChartData">Loading Chart...</span>
+          </button>
+        </div>
+      </form>
+
+      <div *ngIf="visualizationForm.valid && visualizationForm.get('selectedChartType')?.value && !isLoadingChartData" class="selection-summary">
+        <h4>Current Selection:</h4>
+        <p><strong>Focus Topic:</strong> {{ getSelectedFocusTopicName() || 'N/A' }}</p>
+        <p><strong>Project Attribute:</strong> {{ visualizationForm.get('selectedProjectAttribute')?.value || 'N/A' }}</p>
+        <p><strong>Chart Type:</strong> {{ visualizationForm.get('selectedChartType')?.value || 'N/A' }}</p>
+      </div>
+    </div>
+
+    <div class="chart-display-area">
+      <div *ngIf="isLoadingChartData" class="loading-indicator">
+        <p>Loading visualization data...</p>
+      </div>
+      <div *ngIf="!isLoadingChartData && showPieChart && chartLabels.length > 0 && chartValues.length > 0" class="chart-container">
+        <app-pie-chart [data]="chartValues" [labels]="chartLabels"></app-pie-chart>
+      </div>
+      <div *ngIf="!isLoadingChartData && showPieChart && chartLabels.length === 0">
+        <p class="no-data-message">No data available to display the Pie Chart for the current selection.</p>
+      </div>
+
+      <div *ngIf="!isLoadingChartData && showList && listItems.length > 0" class="visualization-item-container list-visualization-container">
+        <app-string-list [items]="listItems" [listTitle]="'Project Names'"></app-string-list>
+      </div>
+      <div *ngIf="!isLoadingChartData && showList && listItems.length === 0" class="visualization-item-container no-data-message">
+        <p>No project names to display in the list for the current selection.</p>
+      </div>
+
+      <div *ngIf="!isLoadingChartData && showBarChart && barChartLabels.length > 0 && barChartValues.length > 0" class="chart-container">
+        <app-bar-chart
+            [data]="barChartValues"
+            [labels]="barChartLabels"
+            [xAxisLabel]="barChartXAxisLabel"
+            [yAxisLabel]="barChartYAxisLabel">
+        </app-bar-chart>
+      </div>
+      <div *ngIf="!isLoadingChartData && showBarChart && (barChartLabels.length === 0 || barChartValues.length === 0)">
+        <p class="no-data-message">No data available to display the Bar Chart for the current selection.</p>
+      </div>
+
+      <div *ngIf="!isLoadingChartData && !showPieChart && !showList && !showBarChart && visualizationForm.get('selectedChartType')?.value && visualizationForm.valid" class="no-data-message">
+        <p>The selected visualization type ({{ visualizationForm.get('selectedChartType')?.value }}) for the attribute ({{ visualizationForm.get('selectedProjectAttribute')?.value }}) is not yet implemented or no data was generated.</p>
+      </div>
+    </div>
+  </div>
+</div> 

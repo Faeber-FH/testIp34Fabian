@@ -6,6 +6,7 @@ import {MatCheckboxModule} from '@angular/material/checkbox';
 import {MatButtonModule} from '@angular/material/button';
 import {MatGridListModule} from '@angular/material/grid-list';
 import {MatSelectModule} from '@angular/material/select';
+import { NgxChartsModule } from '@swimlane/ngx-charts';
 
 /**
  * The root component of the application.
@@ -22,6 +23,7 @@ import {MatSelectModule} from '@angular/material/select';
     MatButtonModule,
     MatGridListModule,
     MatSelectModule,
+    NgxChartsModule,
   ],
   templateUrl: './app.component.html',
 })

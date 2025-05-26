@@ -1,0 +1,11 @@
+<div class="string-list-container">
+  <h4 *ngIf="listTitle" class="list-title">{{ listTitle }}</h4>
+  <ul *ngIf="items && items.length > 0" class="string-list mat-elevation-z2">
+    <li *ngFor="let item of items; let i = index" class="string-list-item">
+      <span class="item-index">{{ i + 1 }}.</span> {{ item }}
+    </li>
+  </ul>
+  <p *ngIf="!items || items.length === 0" class="empty-list-message">
+    No items to display.
+  </p>
+</div> 

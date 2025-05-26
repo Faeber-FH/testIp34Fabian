@@ -1,0 +1,47 @@
+.string-list-container {
+  font-family: Arial, sans-serif;
+  padding: 15px;
+  background-color: #f9f9f9;
+  border-radius: 4px;
+  margin-top: 20px;
+
+  .list-title {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 1.2em;
+    color: #333;
+    font-weight: bold;
+  }
+
+  .string-list {
+    list-style-type: none;
+    padding-left: 0;
+    margin: 0;
+    background-color: #fff;
+    border-radius: 4px;
+  }
+
+  .string-list-item {
+    padding: 10px 15px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: center;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .item-index {
+      margin-right: 10px;
+      font-weight: bold;
+      color: #555;
+    }
+  }
+
+  .empty-list-message {
+    color: #777;
+    font-style: italic;
+    padding: 15px;
+    text-align: center;
+  }
+} 

@@ -1,0 +1,107 @@
+/* Styles for ManageVisualizationsOverviewComponent */
+.overview-container {
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.loading-indicator,
+.error-message {
+  text-align: center;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.error-message {
+  color: red;
+  border: 1px solid red;
+  background-color: #ffe0e0;
+  border-radius: 4px;
+
+  button {
+    margin-top: 10px;
+    padding: 8px 15px;
+    cursor: pointer;
+  }
+}
+
+.form-container {
+  margin-top: 20px;
+}
+
+.visualization-configuration-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dropdown-row {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.dropdown-field {
+  flex: 1;
+  min-width: 250px;
+  margin-bottom: 10px;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 10px;
+}
+
+.generate-button {
+  padding: 10px 20px;
+  font-size: 1em;
+}
+
+.selection-summary {
+  margin-top: 30px;
+  padding: 15px;
+  border: 1px dashed #ccc;
+  border-radius: 4px;
+  background-color: #f9f9f9;
+
+  h4 {
+    margin-top: 0;
+    color: #333;
+  }
+
+  p {
+    margin-bottom: 5px;
+    color: #555;
+  }
+}
+
+/* Container for any displayed visualization (chart or list) */
+.chart-display-area {
+  margin-top: 20px;
+}
+
+.visualization-item-container {
+  margin-top: 25px; // General top margin for any visualization item
+  padding: 10px;
+  border-radius: 4px;
+}
+
+.list-visualization-container {
+  // Specific styles for list container if different from generic .visualization-item-container
+  // For now, relying on string-list.component.scss for internal list styling.
+  // We can add background or border here if needed for the overview page context.
+  background-color: #ffffff; // Example: give it a white background on the overview page
+  border: 1px solid #e0e0e0;
+}
+
+.no-data-message {
+  padding: 15px;
+  text-align: center;
+  color: #555;
+  font-style: italic;
+  background-color: #f9f9f9;
+  border: 1px dashed #ddd;
+  border-radius: 4px;
+  margin-top: 20px;
+} 
