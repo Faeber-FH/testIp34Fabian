@@ -52,17 +52,29 @@ export class WorkItemFormComponent implements OnInit {
   isEditMode = false;
   isViewMode = false;
   workItemId: number | null = null;
-  formTitle = 'Add Work Item';
+  formType = 'Work Item'
+  formTitle = `Add ${this.formType}`;
 
   focusTopics: FocusTopic[] = [];
   states: State[] = [];
   categories: Category[] = [];
 
+  private readTypeFromUrl(url: string) {
+    if (url.includes('tasks')) {
+      return 'tasks' as WorkItemType;
+    } else if (url.includes('initiative')) {
+      return 'initiative' as WorkItemType;
+    } else if (url.includes('deferred-topics')) {
+      return 'deferred-topics' as WorkItemType;
+    } else {
+      return 'tasks' as WorkItemType;
+    }
+  }
+
   ngOnInit() {
     this.appState = AppState.Loading;
 
-    const parts = this.router.url.split('/').filter(p => p);
-    this.selectedType = parts[1] as WorkItemType;
+    this.selectedType = this.readTypeFromUrl(this.router.url);
 
     const workItemIdParam = this.route.snapshot.paramMap.get('id');
     this.isViewMode = this.route.snapshot.url.toString().includes("view");
@@ -70,7 +82,7 @@ export class WorkItemFormComponent implements OnInit {
 
     if (this.isEditMode) {
       this.workItemId = Number(workItemIdParam);
-      this.formTitle = this.isViewMode ? 'View Work Item' : 'Update Work Item';
+      this.formTitle = this.isViewMode ? `View ${this.formType}` : `Update ${this.formType}`;
       this.loadProject(this.workItemId);
     } else {
       this.initializeForm();
@@ -141,7 +153,7 @@ export class WorkItemFormComponent implements OnInit {
 
       workItemData.focusTopic = this.focusTopics[this.workItemForm.get('focusTopic')?.value - 1] ?? this.focusTopics[0];
       workItemData.state = this.states[this.workItemForm.get('state')?.value - 1] ?? this.states[0];
-      workItemData.category = this.categories[this.workItemForm.get('category')!.value - 1] ?? this.categories[0];
+      workItemData.category = this.categories[this.workItemForm.get('category')?.value - 1] ?? this.categories[0];
 
       if (this.isEditMode) {
         this.workItemService.updateWorkItem(workItemData).subscribe({
