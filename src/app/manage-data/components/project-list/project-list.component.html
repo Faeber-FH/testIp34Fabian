@@ -5,11 +5,28 @@
     <h2>Manage Data</h2>
     <button mat-raised-button color="primary" (click)="addData()">+ Add Data</button>
   </div>
-  
-  <div class="search-wrapper">
-    <label for="data-search" class="search-label">Search</label>
-    <input id="data-search" class="search-input" (keyup)="applyFilter($event)"
-      placeholder="Search by name, type or parent" #input>
+  <p>Double click on a project to get to a detail view.</p>
+
+  <div>
+    <div class="search-wrapper">
+      <mat-form-field appearance="outline">
+        <mat-label>Filter by Type</mat-label>
+        <mat-select [(value)]="typeFilter" (selectionChange)="onTypeFilterChange($event.value)">
+          <mat-option value="">All Types</mat-option>
+          <mat-option *ngFor="let type of (GenericDataType | keyvalue)" [value]="type.value">
+            {{ type.value }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="search-wrapper">
+      <mat-form-field appearance="outline">
+        <mat-label>Filter by Search</mat-label>
+        <input matInput id="data-search" (keyup)="onSearchFilterChange($event)"
+          placeholder="Search by name, type or parent">
+      </mat-form-field>
+    </div>
   </div>
 
   <table mat-table [dataSource]="allData" class="mat-elevation-z1">
@@ -50,7 +67,7 @@
     <tr mat-row *matRowDef="let row; columns: displayedColumns;" (dblclick)="viewData(row)"></tr>
 
     <tr class="mat-row" *matNoDataRow>
-      <td class="mat-cell" colspan="4">No data matching the filter "{{input.value}}"</td>
+      <td class="mat-cell" colspan="4">No data matching the filter "{{searchFilter}}" and the type "{{typeFilter || "All Types"}}"</td>
     </tr>
   </table>
 </div>
