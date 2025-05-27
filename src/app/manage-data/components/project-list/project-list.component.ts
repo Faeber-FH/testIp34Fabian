@@ -285,6 +285,6 @@ export enum GenericDataType {
   Program = 'Program',
   Project = 'Project',
   Task = 'Task',
-  DeferredTopic = 'DeferredTopic',
+  DeferredTopic = 'Deferred Topic',
   Initiative = 'Initiative'
 }

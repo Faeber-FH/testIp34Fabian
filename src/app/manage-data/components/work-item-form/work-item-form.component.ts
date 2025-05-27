@@ -52,8 +52,8 @@ export class WorkItemFormComponent implements OnInit {
   isEditMode = false;
   isViewMode = false;
   workItemId: number | null = null;
-  formType = 'Work Item'
-  formTitle = `Add ${this.formType}`;
+  formType!: string;
+  formTitle!: string;
 
   focusTopics: FocusTopic[] = [];
   states: State[] = [];
@@ -63,15 +63,14 @@ export class WorkItemFormComponent implements OnInit {
     if (url.includes('task')) {
       this.formType = 'Task';
       return 'task' as WorkItemType;
-    } else if (url.includes('deferred-topics')) {
+    } else if (url.includes('deferred-topic')) {
       this.formType = 'Deferred Topic';
-      return 'deferred-topics' as WorkItemType;
+      return 'deferred-topic' as WorkItemType;
     } else if (url.includes('initiative')) {
       this.formType = 'Initiative';
       return 'initiative' as WorkItemType;
     } else {
-      this.formType = 'Task';
-      return 'task' as WorkItemType;
+      throw new Error(`Unrecognized Work Item Type in URL: "${url}"`);
     }
   }
 
@@ -89,6 +88,7 @@ export class WorkItemFormComponent implements OnInit {
       this.formTitle = this.isViewMode ? `View ${this.formType}` : `Update ${this.formType}`;
       this.loadProject(this.workItemId);
     } else {
+      this.formTitle = `Add ${this.formType}`;
       this.initializeForm();
       this.loadReferenceData();
     }
@@ -138,10 +138,8 @@ export class WorkItemFormComponent implements OnInit {
       this.appState = AppState.Ready;
 
       if (!this.isEditMode) {
-        const idx = this.categories.findIndex(cat =>
-          cat.name.trim().toLowerCase() === this.selectedType
-        );
-        this.workItemForm.get('category')!.setValue(idx + 1);
+        const type = this.categories.find(cat => cat.name.toLowerCase().replace(" ", "-") == this.selectedType.toLowerCase())
+        this.workItemForm.get('category')!.setValue(type?.idCategory);
       }
     });
   }
