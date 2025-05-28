@@ -138,7 +138,7 @@ export class WorkItemFormComponent implements OnInit {
       this.appState = AppState.Ready;
 
       if (!this.isEditMode) {
-        const type = this.categories.find(cat => cat.name.toLowerCase().replace(" ", "-") == this.selectedType.toLowerCase())
+        const type = this.categories.find(cat => cat.name.toLowerCase().replace(" ", "-") === this.selectedType);
         this.workItemForm.get('category')!.setValue(type?.idCategory);
       }
     });
