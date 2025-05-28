@@ -94,7 +94,7 @@ export class ProjectListComponent implements OnInit {
             id: item.idWorkItem,
             name: item.name,
             parentName: item.focusTopic?.name ?? '',
-            type: GenericDataType.WorkItem,
+            type: item.category.name as GenericDataType,
             originalData: item
           })),
         ];
@@ -180,7 +180,7 @@ export class ProjectListComponent implements OnInit {
           }
         });
         break;
-      case GenericDataType.WorkItem:
+      case GenericDataType.Task || GenericDataType.DeferredTopic || GenericDataType.Initiative:
         this.workItemService.deleteWorkItem(item.id).subscribe({
           next: () => {
             this.ngOnInit(); // Load the updated list again
@@ -223,8 +223,14 @@ export class ProjectListComponent implements OnInit {
       case GenericDataType.Program:
         this.router.navigate(['manage-data/program/update/', item.id]);
         break;
-      case GenericDataType.WorkItem:
-        this.router.navigate(['manage-data/work-item/update/', item.id]);
+      case GenericDataType.Task:
+        this.router.navigate(['manage-data/task/update/', item.id]);
+        break;
+      case GenericDataType.DeferredTopic:
+        this.router.navigate(['manage-data/deferred-topic/update/', item.id]);
+        break;
+      case GenericDataType.Initiative:
+        this.router.navigate(['manage-data/initiative/update/', item.id]);
         break;
       case GenericDataType.Project:
         this.router.navigate(['manage-data/project/update/', item.id]);
@@ -246,8 +252,14 @@ export class ProjectListComponent implements OnInit {
       case GenericDataType.Program:
         this.router.navigate(['manage-data/program/view/', item.id]);
         break;
-      case GenericDataType.WorkItem:
-        this.router.navigate(['manage-data/work-item/view/', item.id]);
+      case GenericDataType.Task:
+        this.router.navigate(['manage-data/task/view/', item.id]);
+        break;
+      case GenericDataType.DeferredTopic:
+        this.router.navigate(['manage-data/deferred-topic/view/', item.id]);
+        break;
+      case GenericDataType.Initiative:
+        this.router.navigate(['manage-data/initiative/view/', item.id]);
         break;
       case GenericDataType.Project:
         this.router.navigate(['manage-data/project/view/', item.id]);
@@ -272,5 +284,7 @@ export enum GenericDataType {
   FocusTopic = 'FocusTopic',
   Program = 'Program',
   Project = 'Project',
-  WorkItem = 'WorkItem'
+  Task = 'Task',
+  DeferredTopic = 'Deferred Topic',
+  Initiative = 'Initiative'
 }
