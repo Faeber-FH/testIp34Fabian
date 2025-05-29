@@ -17,20 +17,18 @@ export class ProgramService {
   }
 
   getProgram(id: number): Observable<Program> {
-    return this.http.get<Program>(this.baseUrl + '/get/' + id);
+    return this.http.get<Program>(this.baseUrl + '/' + id);
   }
 
   addProgram(program: Program): Observable<Program> {
-    return this.http.post<Program>(this.baseUrl + '/add', program);
+    return this.http.post<Program>(this.baseUrl , program);
   }
 
   deleteProgram(idProgram: number): Observable<void> {
-    return this.http.delete<void>(this.baseUrl + '/delete', {
-      body: idProgram
-    });
+    return this.http.delete<void>(this.baseUrl + '/' + idProgram);
   }
 
   updateProgram(program: Program): Observable<Program> {
-    return this.http.post<Program>(this.baseUrl + '/update', program);
+    return this.http.put<Program>(this.baseUrl + '/' + program.idProgram, program);
   }
 }

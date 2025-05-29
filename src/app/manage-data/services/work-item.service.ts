@@ -19,20 +19,18 @@ export class WorkItemService {
   }
 
   getWorkItem(id: number): Observable<WorkItem> {
-    return this.http.get<WorkItem>(this.baseUrl + '/get/' + id);
+    return this.http.get<WorkItem>(this.baseUrl + '/' + id);
   }
 
   addWorkItem(workItem: WorkItem): Observable<WorkItem> {
-    return this.http.post<WorkItem>(this.baseUrl + '/add', workItem);
+    return this.http.post<WorkItem>(this.baseUrl, workItem);
   }
 
   deleteWorkItem(idWorkItem: number): Observable<void> {
-    return this.http.delete<void>(this.baseUrl + '/delete', {
-      body: idWorkItem
-    });
+    return this.http.delete<void>(this.baseUrl + '/' + idWorkItem);
   }
 
   updateWorkItem(workItem: WorkItem): Observable<WorkItem> {
-    return this.http.post<WorkItem>(this.baseUrl + '/update', workItem);
+    return this.http.put<WorkItem>(this.baseUrl + '/' + workItem.idWorkItem, workItem);
   }
 }
