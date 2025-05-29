@@ -166,7 +166,7 @@ export class WorkItemFormComponent implements OnInit, OnDestroy {
       idWorkItem: [{ value: workItem?.idWorkItem ?? null, disabled: true }],
       identifier: [{ value: workItem?.identifier ?? '', disabled: isDisabled }, Validators.required],
       name: [{ value: workItem?.name ?? '', disabled: isDisabled }, Validators.required],
-      description: [{ value: workItem?.description ?? '', disabled: isDisabled }, Validators.required],
+      description: [{ value: workItem?.description ?? '', disabled: isDisabled }],
       owner: [{ value: workItem?.owner ?? '', disabled: isDisabled }, Validators.required],
       progress: [{ value: workItem?.progress ?? 0, disabled: isDisabled }, [Validators.min(0), Validators.max(100)]],
       points: [{ value: workItem?.points ?? 0, disabled: isDisabled }, [Validators.min(0), Validators.max(30)]],
@@ -277,7 +277,7 @@ export class WorkItemFormComponent implements OnInit, OnDestroy {
     return {
       identifier: formValues.identifier,
       name: formValues.name,
-      description: formValues.description,
+      description: formValues.description || '',
       owner: formValues.owner,
       progress: formValues.progress,
       points: formValues.points,

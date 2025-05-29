@@ -122,7 +122,24 @@ export class ManageDataOverviewComponent implements OnInit {
           })),
         ];
 
-        this.allData.data = combinedData;
+        // Sort work items by category (Task, Deferred Topic, Initiative)
+        const sortedData = [...combinedData].sort((a: GenericData, b: GenericData) => {
+          // Check if both are work items
+          const workItemTypes = [GenericDataType.Task, GenericDataType.DeferredTopic, GenericDataType.Initiative];
+          const aIsWorkItem = workItemTypes.includes(a.type);
+          const bIsWorkItem = workItemTypes.includes(b.type);
+
+          // If both are work items, sort by type
+          if (aIsWorkItem && bIsWorkItem) {
+            const typeOrder = workItemTypes.indexOf(a.type) - workItemTypes.indexOf(b.type);
+            if (typeOrder !== 0) return typeOrder;
+          }
+
+          // Otherwise keep original order
+          return 0;
+        });
+
+        this.allData.data = sortedData;
         this.allData.filterPredicate = (data: GenericData, filter: string) => {
           const [search, type] = filter.split('¬');
           const matchesSearch =
