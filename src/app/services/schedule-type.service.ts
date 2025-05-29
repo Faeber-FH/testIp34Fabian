@@ -4,6 +4,10 @@ import {environment} from '../../environments/environment';
 import {Observable} from 'rxjs';
 import {ScheduleType} from '../models/schedule-type.model';
 
+/**
+ * Service for managing schedule types.
+ * Provides methods to retrieve all schedule types.
+ */
 @Injectable({
   providedIn: 'root'
 })

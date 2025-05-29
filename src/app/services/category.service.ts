@@ -4,6 +4,10 @@ import {environment} from '../../environments/environment';
 import {Observable} from 'rxjs';
 import {Category} from '../models/category.model';
 
+/**
+ * Service for managing categories.
+ * Provides methods to retrieve all categories.
+ */
 @Injectable({
   providedIn: 'root'
 })

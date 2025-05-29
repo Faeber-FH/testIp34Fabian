@@ -6,11 +6,14 @@ import { MatRadioModule } from '@angular/material/radio';
 import { MatButtonModule } from '@angular/material/button';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
-
 import { ProjectService } from '../../../services/project.service';
 import { Project } from '../../../models/project.model';
 import { AppState } from '../../../models/app-state.model';
+import { ErrorDisplayComponent } from '../../../shared/components/error-display/error-display.component';
 
+/**
+ * Component for displaying data.
+ */
 @Component({
   selector: 'app-manage-data-overview',
   standalone: true,
@@ -19,7 +22,8 @@ import { AppState } from '../../../models/app-state.model';
     MatTableModule,
     MatRadioModule,
     MatButtonModule,
-    DatePipe
+    DatePipe,
+    ErrorDisplayComponent
   ],
   templateUrl: './manage-data-overview.component.html',
   styleUrls: ['./manage-data-overview.component.scss']
@@ -30,11 +34,11 @@ export class ManageDataOverviewComponent implements OnInit, OnDestroy {
   private readonly destroy$ = new Subject<void>();
 
   protected readonly AppState = AppState;
-
   projects: Project[] = [];
   displayedColumns: string[] = ['select', 'name', 'owner', 'created'];
   appState: AppState = AppState.Initializing;
   selectedProject: Project | null = null;
+  errorMessage = 'Error loading projects';
 
   /**
    * Initializes the component by loading the project data.

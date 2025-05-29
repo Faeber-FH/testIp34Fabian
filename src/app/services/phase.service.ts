@@ -4,6 +4,10 @@ import {environment} from '../../environments/environment';
 import {Observable} from 'rxjs';
 import {Phase} from '../models/phase.model';
 
+/**
+ * Service for managing phases.
+ * Provides methods to retrieve all phases.
+ */
 @Injectable({
   providedIn: 'root'
 })

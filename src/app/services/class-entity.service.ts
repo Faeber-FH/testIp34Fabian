@@ -4,6 +4,10 @@ import {environment} from '../../environments/environment';
 import {Observable} from 'rxjs';
 import {ClassEntity} from '../models/class-entity.model';
 
+/**
+ * Service for managing class entities.
+ * Provides methods to retrieve all class entities.
+ */
 @Injectable({
   providedIn: 'root'
 })

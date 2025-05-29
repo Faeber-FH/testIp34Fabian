@@ -4,6 +4,10 @@ import {environment} from '../../environments/environment';
 import {Observable} from 'rxjs';
 import {FocusTopic} from '../models/focus-topic.model';
 
+/**
+ * Service for managing focus topics.
+ * Provides methods to retrieve, add, delete, and update focus topics.
+ */
 @Injectable({
   providedIn: 'root'
 })
@@ -40,8 +44,6 @@ export class FocusTopicService {
 
   /**
    * Deletes a focus topic by its ID.
-   * Note: This implementation sends the ID in the request body,
-   * which is preserved to maintain existing functionality.
    * @param idFocusTopic The ID of the focus topic to delete.
    * @returns An Observable emitting void upon successful deletion.
    */

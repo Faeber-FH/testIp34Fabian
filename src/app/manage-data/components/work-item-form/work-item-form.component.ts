@@ -1,28 +1,32 @@
-import {Component, HostListener, inject, OnInit, OnDestroy} from '@angular/core';
-import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
-import {FocusTopicService} from '../../../services/focus-topic.service';
-import {MatFormFieldModule} from "@angular/material/form-field";
-import {MatSelectModule} from "@angular/material/select";
-import {MatInputModule} from "@angular/material/input";
-import {MatCheckboxModule} from "@angular/material/checkbox";
-import {MatButtonModule} from "@angular/material/button";
-import {MatGridListModule} from "@angular/material/grid-list";
-import {AppState} from '../../../models/app-state.model';
-import {ActivatedRoute, Router} from '@angular/router';
-import {WorkItem} from '../../../models/work-item.model';
-import {WorkItemService} from '../../../services/work-item.service';
-import {FocusTopic} from '../../../models/focus-topic.model';
-import {State} from '../../../models/state.model';
-import {StateService} from '../../../services/state.service';
-import {Category} from '../../../models/category.model';
-import {CategoryService} from '../../../services/category.service';
-import {CommonModule} from '@angular/common';
-import {catchError, EMPTY, forkJoin, Subject, takeUntil} from 'rxjs';
+import { Component, HostListener, inject, OnInit, OnDestroy } from '@angular/core';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FocusTopicService } from '../../../services/focus-topic.service';
+import { MatFormFieldModule } from "@angular/material/form-field";
+import { MatSelectModule } from "@angular/material/select";
+import { MatInputModule } from "@angular/material/input";
+import { MatCheckboxModule } from "@angular/material/checkbox";
+import { MatButtonModule } from "@angular/material/button";
+import { MatGridListModule } from "@angular/material/grid-list";
+import { AppState } from '../../../models/app-state.model';
+import { ActivatedRoute, Router } from '@angular/router';
+import { WorkItem } from '../../../models/work-item.model';
+import { WorkItemService } from '../../../services/work-item.service';
+import { FocusTopic } from '../../../models/focus-topic.model';
+import { State } from '../../../models/state.model';
+import { StateService } from '../../../services/state.service';
+import { Category } from '../../../models/category.model';
+import { CategoryService } from '../../../services/category.service';
+import { CommonModule, NgIf } from '@angular/common';
+import { catchError, EMPTY, forkJoin, Subject, takeUntil } from 'rxjs';
+import { ErrorDisplayComponent } from '../../../shared/components/error-display/error-display.component';
 
+/**
+ * Component for managing work items.
+ * Displays a form for adding, editing, or viewing work items.
+ */
 @Component({
   selector: 'app-work-item-form',
-  templateUrl: './work-item-form.component.html',
-  styleUrls: ['./work-item-form.component.scss'],
+  standalone: true,
   imports: [
     ReactiveFormsModule,
     MatFormFieldModule,
@@ -32,8 +36,11 @@ import {catchError, EMPTY, forkJoin, Subject, takeUntil} from 'rxjs';
     MatGridListModule,
     MatSelectModule,
     CommonModule,
+    NgIf,
+    ErrorDisplayComponent
   ],
-  standalone: true,
+  templateUrl: './work-item-form.component.html',
+  styleUrls: ['./work-item-form.component.scss']
 })
 export class WorkItemFormComponent implements OnInit, OnDestroy {
   private readonly workItemService = inject(WorkItemService);
@@ -52,6 +59,7 @@ export class WorkItemFormComponent implements OnInit, OnDestroy {
   isViewMode = false;
   workItemId: number | null = null;
   formTitle = 'Add Work Item';
+  errorMessage = 'Error loading work item';
 
   focusTopics: FocusTopic[] = [];
   states: State[] = [];
@@ -68,15 +76,13 @@ export class WorkItemFormComponent implements OnInit, OnDestroy {
     this.isViewMode = this.route.snapshot.url.toString().includes("view");
     this.isEditMode = !!workItemIdParam;
 
-    this.initializeForm();
-
-    if (this.isEditMode && workItemIdParam) {
+    if (this.isEditMode) {
       this.workItemId = Number(workItemIdParam);
       this.formTitle = this.isViewMode ? 'View Work Item' : 'Update Work Item';
-      this.loadWorkItem(this.workItemId); // This will patch the form and then load reference data
+      this.loadWorkItem(this.workItemId);
     } else {
-      this.formTitle = 'Add Work Item';
-      this.loadReferenceData(); // Load reference data for a new item form
+      this.initializeForm();
+      this.loadReferenceData();
     }
   }
 
@@ -89,7 +95,7 @@ export class WorkItemFormComponent implements OnInit, OnDestroy {
   }
 
   /**
-   * Loads an existing work item's data, patches the form, and loads reference data.
+   * Loads an existing work item's data, initializes the form values, and loads reference data.
    * @param id The ID of the work item to load.
    */
   private loadWorkItem(id: number): void {
@@ -97,42 +103,30 @@ export class WorkItemFormComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (workItem: WorkItem) => {
-          this.workItemForm.patchValue({
-            idWorkItem: workItem.idWorkItem,
-            identifier: workItem.identifier,
-            name: workItem.name,
-            description: workItem.description,
-            owner: workItem.owner,
-            progress: workItem.progress,
-            points: workItem.points,
-            state: workItem.state?.idState ?? null,
-            focusTopic: workItem.focusTopic?.idFocusTopic ?? null,
-            category: workItem.category?.idCategory ?? null
-          });
-          if (this.isViewMode) {
-            this.workItemForm.disable();
-          }
+          this.initializeForm(workItem);
           this.loadReferenceData();
         },
-        error: (error) => this.handleLoadingError(error, 'work item')
+        error: (error) => {
+          this.handleLoadingError(error, 'work item');
+        }
       });
   }
 
   /**
    * Initializes the work item form.
    */
-  private initializeForm(): void {
+  private initializeForm(workItem?: WorkItem): void {
     this.workItemForm = this.fb.group({
-      idWorkItem: [{ value: null, disabled: this.isViewMode || this.isEditMode }],
-      identifier: [{ value: '', disabled: this.isViewMode }, Validators.required],
-      name: [{ value: '', disabled: this.isViewMode }, Validators.required],
-      description: [{ value: '', disabled: this.isViewMode }, Validators.required],
-      owner: [{ value: '', disabled: this.isViewMode }, Validators.required],
-      progress: [{ value: 0, disabled: this.isViewMode }, [Validators.min(0), Validators.max(100)]],
-      points: [{ value: 0, disabled: this.isViewMode }, [Validators.min(0), Validators.max(30)]],
-      state: [{ value: null, disabled: this.isViewMode }, Validators.required],
-      focusTopic: [{ value: null, disabled: this.isViewMode }, Validators.required],
-      category: [{ value: null, disabled: this.isViewMode }, Validators.required]
+      idWorkItem: [{ value: workItem?.idWorkItem ?? null, disabled: this.isViewMode || this.isEditMode }],
+      identifier: [{ value: workItem?.identifier ?? '', disabled: this.isViewMode }, Validators.required],
+      name: [{ value: workItem?.name ?? '', disabled: this.isViewMode }, Validators.required],
+      description: [{ value: workItem?.description ?? '', disabled: this.isViewMode }, Validators.required],
+      owner: [{ value: workItem?.owner ?? '', disabled: this.isViewMode }, Validators.required],
+      progress: [{ value: workItem?.progress ?? 0, disabled: this.isViewMode }, [Validators.min(0), Validators.max(100)]],
+      points: [{ value: workItem?.points ?? 0, disabled: this.isViewMode }, [Validators.min(0), Validators.max(30)]],
+      state: [{ value: workItem?.state?.idState ?? null, disabled: this.isViewMode }, Validators.required],
+      focusTopic: [{ value: workItem?.focusTopic?.idFocusTopic ?? null, disabled: this.isViewMode }, Validators.required],
+      category: [{ value: workItem?.category?.idCategory ?? null, disabled: this.isViewMode }, Validators.required]
     });
     if (this.isViewMode) {
       this.workItemForm.disable();
@@ -143,7 +137,6 @@ export class WorkItemFormComponent implements OnInit, OnDestroy {
    * Loads reference data (focus topics, states, categories) for form selectors.
    */
   private loadReferenceData(): void {
-    this.appState = AppState.Loading;
     forkJoin({
       focusTopics: this.focusTopicService.getFocusTopics(),
       states: this.stateService.getStates(),
@@ -170,7 +163,8 @@ export class WorkItemFormComponent implements OnInit, OnDestroy {
    * @param dataType Description of data that failed to load.
    */
   private handleLoadingError(error: unknown, dataType: string): void {
-    console.error(`Error loading ${dataType}`, error);
+    this.errorMessage = `Error loading ${dataType}`;
+    console.error(this.errorMessage, error);
     this.appState = AppState.Error;
   }
 
@@ -188,7 +182,8 @@ export class WorkItemFormComponent implements OnInit, OnDestroy {
     const selectedCategory = this.categories.find(c => c.idCategory === formValues.category);
 
     if (!selectedFocusTopic || !selectedState || !selectedCategory) {
-      console.error('Selected Focus Topic, State, or Category not found. Issue with reference data or form values.');
+      this.errorMessage = 'Selected Focus Topic, State, or Category not found. Issue with reference data or form values.';
+      console.error(this.errorMessage);
       this.appState = AppState.Error;
       return;
     }
@@ -205,30 +200,42 @@ export class WorkItemFormComponent implements OnInit, OnDestroy {
       category: selectedCategory
     };
 
-    if (this.isEditMode && this.workItemId !== null) {
+    if (this.isEditMode && this.workItemId) {
       const payload: WorkItem = {
         ...workItemData,
         idWorkItem: this.workItemId,
       };
+
+      // update work item
       this.workItemService.updateWorkItem(payload)
         .pipe(takeUntil(this.destroy$))
         .subscribe({
-          next: updatedWorkItem => {
+          next: (updatedWorkItem: WorkItem) => {
             console.log('Work item updated successfully', updatedWorkItem);
             this.router.navigate(['/manage-data']);
           },
-          error: error => console.error('Error updating work item', error)
+          error: (error) => {
+            this.errorMessage = 'Error updating work item';
+            console.error(this.errorMessage, error);
+            this.appState = AppState.Error;
+          }
         });
     } else {
+
+      // create work item
       this.workItemService.addWorkItem(workItemData as WorkItem)
         .pipe(takeUntil(this.destroy$))
         .subscribe({
-          next: newWorkItem => {
+          next: (newWorkItem: WorkItem) => {
             console.log('Work item created successfully', newWorkItem);
             this.workItemForm.reset();
             this.router.navigate(['/manage-data']);
           },
-          error: error => console.error('Error creating work item', error)
+          error: (error) => {
+            this.errorMessage = 'Error creating work item';
+            console.error(this.errorMessage, error);
+            this.appState = AppState.Error;
+          }
         });
     }
   }
@@ -245,7 +252,7 @@ export class WorkItemFormComponent implements OnInit, OnDestroy {
    * Handles cancel action, navigates based on mode.
    */
   onCancel(): void {
-    if (this.isEditMode || this.isViewMode) {
+    if (this.isEditMode) {
       this.router.navigate(['/manage-data']);
     } else {
       this.router.navigate(['/manage-data/add']);

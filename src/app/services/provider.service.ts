@@ -4,6 +4,10 @@ import {environment} from '../../environments/environment';
 import {Observable} from 'rxjs';
 import {Provider} from '../models/provider.model';
 
+/**
+ * Service for managing providers.
+ * Provides methods to retrieve all providers.
+ */
 @Injectable({
   providedIn: 'root'
 })

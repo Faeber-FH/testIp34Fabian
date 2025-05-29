@@ -12,6 +12,7 @@ import { takeUntil } from 'rxjs/operators';
 import { ProjectService } from '../../../services/project.service';
 import { Project } from '../../../models/project.model';
 import { AppState } from '../../../models/app-state.model';
+import { ErrorDisplayComponent } from '../../../shared/components/error-display/error-display.component';
 
 /**
  * TrackProgressOverviewComponent displays a list of projects to track their progress.
@@ -26,7 +27,8 @@ import { AppState } from '../../../models/app-state.model';
     MatFormFieldModule,
     MatInputModule,
     MatRadioModule,
-    MatButtonModule
+    MatButtonModule,
+    ErrorDisplayComponent
   ],
   templateUrl: './track-progress-overview.component.html',
   styleUrls: ['./track-progress-overview.component.scss']
@@ -42,6 +44,7 @@ export class TrackProgressOverviewComponent implements OnInit, OnDestroy {
   displayedColumns: string[] = ['select', 'name', 'parentName', 'points'];
   appState: AppState = AppState.Initializing;
   selectedProject: Project | null = null;
+  errorMessage = 'Error loading projects';
 
   /**
    * Initializes the component by loading the project data.
@@ -69,7 +72,7 @@ export class TrackProgressOverviewComponent implements OnInit, OnDestroy {
         next: (data: Project[]) => {
           this.projects.data = data;
 
-          // Ensure focusTopic is available for filtering, provide a default if not
+          // project filtering
           this.projects.filterPredicate = (row: Project, filter: string) => {
             const f = filter.trim().toLowerCase();
             const focusTopicName = row.focusTopic?.name?.toLowerCase() || '';
@@ -77,10 +80,12 @@ export class TrackProgressOverviewComponent implements OnInit, OnDestroy {
               || focusTopicName.includes(f)
               || row.points.toString().includes(f);
           };
+
           this.appState = AppState.Ready;
         },
         error: (error) => {
-          console.error('Error loading projects:', error);
+          this.errorMessage = 'Error loading projects';
+          console.error(this.errorMessage, error);
           this.appState = AppState.Error;
         }
       });

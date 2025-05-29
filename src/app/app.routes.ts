@@ -12,7 +12,7 @@ import {TrackFormComponent} from './track-progress/components/track-form/track-f
 
 /**
  * Defines the application's routes.
- * These routes are used by the Angular Router to navigate between different views.
+ * These routes are used to navigate between different views.
  */
 export const routes: Routes = [
   { path: '',
@@ -41,4 +41,4 @@ export const routes: Routes = [
       { path: 'track-progress/view/:id', component: TrackFormComponent },
   ]},
   { path: '**', redirectTo: '/manage-data' }
-] as const;
+];

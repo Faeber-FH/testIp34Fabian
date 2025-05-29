@@ -4,6 +4,10 @@ import {environment} from '../../environments/environment';
 import {Observable} from 'rxjs';
 import {ActionField} from '../models/action-field.model';
 
+/**
+ * Service for managing action fields.
+ * Provides methods to retrieve, add, delete, and update action fields.
+ */
 @Injectable({
   providedIn: 'root'
 })
@@ -40,9 +44,6 @@ export class ActionFieldService {
 
   /**
    * Deletes an action field by its ID.
-   * Note: This implementation sends the ID in the request body,
-   * which is preserved to maintain existing functionality.
-   * Conventionally, DELETE request identifiers are often in the URL path.
    * @param idActionField The ID of the action field to delete.
    * @returns An Observable emitting void upon successful deletion.
    */

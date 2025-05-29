@@ -4,6 +4,10 @@ import {environment} from '../../environments/environment';
 import {Observable} from 'rxjs';
 import {Color} from '../models/color.model';
 
+/**
+ * Service for managing colors.
+ * Provides methods to retrieve all colors.
+ */
 @Injectable({
   providedIn: 'root'
 })

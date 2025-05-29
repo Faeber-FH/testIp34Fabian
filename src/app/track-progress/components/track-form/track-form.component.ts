@@ -15,6 +15,7 @@ import {MatInputModule} from '@angular/material/input';
 import {MatSelectModule} from '@angular/material/select';
 import {MatButtonModule} from '@angular/material/button';
 import {NgIf} from '@angular/common';
+import { ErrorDisplayComponent } from '../../../shared/components/error-display/error-display.component';
 
 @Component({
   selector: 'app-track-form',
@@ -26,7 +27,8 @@ import {NgIf} from '@angular/common';
     MatInputModule,
     MatSelectModule,
     MatButtonModule,
-    NgIf
+    NgIf,
+    ErrorDisplayComponent
   ],
   templateUrl: './track-form.component.html',
   styleUrl: './track-form.component.scss'
@@ -47,6 +49,7 @@ export class TrackFormComponent implements OnInit, OnDestroy {
   isViewMode = false;
   projectId: number | null = null;
   formTitle = '';
+  errorMessage = 'Error loading project data';
 
   states: State[] = [];
   phases: Phase[] = [];
@@ -68,8 +71,7 @@ export class TrackFormComponent implements OnInit, OnDestroy {
       this.formTitle = this.isViewMode ? 'View Progress' : 'Update Progress';
       this.loadProject(this.projectId);
     } else {
-      this.initializeForm();
-      this.loadReferenceData();
+      this.handleLoadingError(new Error('No project ID provided'), 'project ID');
     }
   }
 
@@ -93,7 +95,9 @@ export class TrackFormComponent implements OnInit, OnDestroy {
           this.initializeForm(project);
           this.loadReferenceData();
         },
-        error: (err) => this.handleLoadingError(err, 'project')
+        error: (error) => {
+          this.handleLoadingError(error, 'project');
+        }
       });
   }
 
@@ -140,10 +144,11 @@ export class TrackFormComponent implements OnInit, OnDestroy {
   /**
    * Centralized error handler for data loading operations.
    * @param error The error object.
-   * @param dataType Description of the data type being loaded (e.g., 'project', 'reference data').
+   * @param dataType Description of the data type being loaded.
    */
   private handleLoadingError(error: unknown, dataType: string): void {
-    console.error(`Error loading ${dataType}:`, error);
+    this.errorMessage = `Error loading ${dataType}`;
+    console.error(this.errorMessage, error);
     this.appState = AppState.Error;
   }
 
@@ -162,7 +167,8 @@ export class TrackFormComponent implements OnInit, OnDestroy {
     const selectedPhase = this.phases.find(p => p.idPhase === formValues.phase);
 
     if (!selectedState || !selectedPhase) {
-      console.error('Selected state or phase not found. Cannot submit.');
+      this.errorMessage = 'Selected state or phase not found. Cannot submit.';
+      console.error(this.errorMessage);
       this.appState = AppState.Error;
       return;
     }
@@ -177,12 +183,13 @@ export class TrackFormComponent implements OnInit, OnDestroy {
     this.projectService.updateProgress(projectUpdatePayload as Project)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
-        next: updatedProject => {
+        next: (updatedProject: Project) => {
           console.log('Project progress updated successfully', updatedProject);
           this.router.navigate(['/track-progress']);
         },
-        error: err => {
-          console.error('Error updating project progress', err);
+        error: (error) => {
+          this.errorMessage = 'Error updating project progress';
+          console.error(this.errorMessage, error);
           this.appState = AppState.Error;
         }
       });

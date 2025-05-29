@@ -18,13 +18,16 @@ yarn-error.log
 *.launch
 .settings/
 *.sublime-workspace
+.cursor/
+.cursorrules
+CLAUDE.md
+
 
 # Visual Studio Code
-../../itstrategycontrolling-frontend/.vscode/*
-!../../itstrategycontrolling-frontend/.vscode/settings.json
-!../../itstrategycontrolling-frontend/.vscode/tasks.json
-!../../itstrategycontrolling-frontend/.vscode/launch.json
-!../../itstrategycontrolling-frontend/.vscode/extensions.json
+.vscode/*
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
 .history/*
 
 # Miscellaneous
@@ -40,5 +43,8 @@ testem.log
 .DS_Store
 Thumbs.db
 
-### Environment Variables ###
+# Environment Variables
 .env
+
+# Nx Cache
+.nx/

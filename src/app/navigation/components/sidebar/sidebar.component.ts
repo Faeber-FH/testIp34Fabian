@@ -13,6 +13,10 @@ export interface Route {
   name: string;
 }
 
+/**
+ * Component for the sidebar navigation.
+ * Displays a list of navigation links in the sidebar.
+ */
 @Component({
   selector: 'app-sidebar',
   standalone: true,
@@ -40,6 +44,5 @@ export class SidebarComponent {
     { routePath: '/track-progress', name: 'Track Progress' },
     { routePath: '/permissions', name: 'Permissions' },
   ]
-
 }
 

@@ -1,24 +1,31 @@
-import {Component, HostListener, inject, OnInit, OnDestroy} from '@angular/core';
-import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
-import {FocusTopicService} from '../../../services/focus-topic.service';
-import {ActionField} from '../../../models/action-field.model';
-import {ActionFieldService} from '../../../services/action-field.service';
-import {MatFormFieldModule} from "@angular/material/form-field";
-import {MatSelectModule} from "@angular/material/select";
-import {MatInputModule} from "@angular/material/input";
-import {MatCheckboxModule} from "@angular/material/checkbox";
-import {MatButtonModule} from "@angular/material/button";
-import {MatGridListModule} from "@angular/material/grid-list";
-import {AppState} from '../../../models/app-state.model';
-import {ActivatedRoute, Router} from '@angular/router';
-import {FocusTopic} from '../../../models/focus-topic.model';
-import {Subject, takeUntil} from 'rxjs';
-import {CommonModule} from '@angular/common';
+import { Component, HostListener, inject, OnInit, OnDestroy } from '@angular/core';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FocusTopicService } from '../../../services/focus-topic.service';
+import { ActionField } from '../../../models/action-field.model';
+import { ActionFieldService } from '../../../services/action-field.service';
+import { MatFormFieldModule } from "@angular/material/form-field";
+import { MatSelectModule } from "@angular/material/select";
+import { MatInputModule } from "@angular/material/input";
+import { MatCheckboxModule } from "@angular/material/checkbox";
+import { MatButtonModule } from "@angular/material/button";
+import { MatGridListModule } from "@angular/material/grid-list";
+import { AppState } from '../../../models/app-state.model';
+import { ActivatedRoute, Router } from '@angular/router';
+import { FocusTopic } from '../../../models/focus-topic.model';
+import { Subject, takeUntil } from 'rxjs';
+import { CommonModule, NgIf } from '@angular/common';
+import { ErrorDisplayComponent } from '../../../shared/components/error-display/error-display.component';
 
+/**
+ * Focus Topic Form Component
+ *
+ * This component provides a form for managing focus topics.
+ * It allows users to add new focus topics, view existing ones,
+ * and update existing focus topics.
+ */
 @Component({
   selector: 'app-focus-topic-form',
-  templateUrl: './focus-topic-form.component.html',
-  styleUrls: ['./focus-topic-form.component.scss'],
+  standalone: true,
   imports: [
     ReactiveFormsModule,
     MatFormFieldModule,
@@ -27,9 +34,12 @@ import {CommonModule} from '@angular/common';
     MatButtonModule,
     MatGridListModule,
     MatSelectModule,
-    CommonModule
+    CommonModule,
+    NgIf,
+    ErrorDisplayComponent
   ],
-  standalone: true,
+  templateUrl: './focus-topic-form.component.html',
+  styleUrls: ['./focus-topic-form.component.scss'],
 })
 export class FocusTopicFormComponent implements OnInit, OnDestroy {
   private readonly focusTopicService = inject(FocusTopicService);
@@ -46,12 +56,15 @@ export class FocusTopicFormComponent implements OnInit, OnDestroy {
   isViewMode = false;
   focusTopicId: number | null = null;
   formTitle = 'Add Focus Topic';
+  errorMessage = 'Error loading Focus Topic';
+
   actionFields: ActionField[] = [];
 
   /**
    * Initializes the component.
+   * Loads referenced (action fields).
    * Sets up mode (add/edit/view), loads existing focus topic data if in edit/view mode,
-   * or initializes an empty form for add mode. Loads reference data (action fields).
+   * or initializes an empty form for add mode.
    */
   ngOnInit(): void {
     this.appState = AppState.Loading;
@@ -59,16 +72,45 @@ export class FocusTopicFormComponent implements OnInit, OnDestroy {
     this.isViewMode = this.route.snapshot.url.toString().includes("view");
     this.isEditMode = !!focusTopicIdParam;
 
-    if (this.isEditMode && focusTopicIdParam) {
-      this.focusTopicId = Number(focusTopicIdParam);
-      this.formTitle = this.isViewMode ? 'View Focus Topic' : 'Update Focus Topic';
-      this.initializeForm();
-      this.loadFocusTopicAndReferenceData(this.focusTopicId);
-    } else {
-      this.formTitle = 'Add Focus Topic';
-      this.initializeForm();
-      this.loadReferenceData();
-    }
+    // Load referenced (action fields)
+    this.actionFieldService.getActionFields()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (actionFields: ActionField[]) => {
+          this.actionFields = actionFields;
+
+          // Load focus topic data
+          if (this.isEditMode) {
+            this.focusTopicId = Number(focusTopicIdParam);
+            this.formTitle = this.isViewMode ? 'View Focus Topic' : 'Update Focus Topic';
+            this.loadFocusTopic(this.focusTopicId);
+          } else {
+            this.initializeForm();
+          }
+
+          this.appState = AppState.Ready;
+        },
+        error: (error) => {
+          this.handleLoadingError(error, 'reference data');
+        }
+      });
+  }
+
+  /**
+   * Loads the focus topic data and initializes the form.
+   * @param id The ID of the focus topic to load.
+   */
+  private loadFocusTopic(id: number) {
+    this.focusTopicService.getFocusTopic(id).subscribe({
+      next: (focusTopic: FocusTopic) => {
+        this.initializeForm(focusTopic);
+      },
+      error: (error) => {
+        this.errorMessage = 'Error loading focus topic';
+        console.error(this.errorMessage, error);
+        this.appState = AppState.Error;
+      }
+    });
   }
 
   /**
@@ -77,30 +119,6 @@ export class FocusTopicFormComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
-  }
-
-  /**
-   * Loads the focus topic data and then loads reference data.
-   * Used in edit/view mode.
-   * @param id The ID of the focus topic to load.
-   */
-  private loadFocusTopicAndReferenceData(id: number): void {
-    this.focusTopicService.getFocusTopic(id)
-      .pipe(takeUntil(this.destroy$))
-      .subscribe({
-        next: (focusTopic: FocusTopic) => {
-          this.focusTopicForm.patchValue({
-            idFocusTopic: focusTopic.idFocusTopic,
-            name: focusTopic.name,
-            actionField: focusTopic.actionField?.idActionField ?? null
-          });
-          if (this.isViewMode) {
-            this.focusTopicForm.disable();
-          }
-          this.loadReferenceData(); // Load reference data after focus topic is loaded
-        },
-        error: (error) => this.handleLoadingError(error, 'focus topic')
-      });
   }
 
   /**
@@ -120,27 +138,13 @@ export class FocusTopicFormComponent implements OnInit, OnDestroy {
   }
 
   /**
-   * Loads reference data required for the form (e.g., action fields).
-   */
-  private loadReferenceData(): void {
-    this.actionFieldService.getActionFields()
-      .pipe(takeUntil(this.destroy$))
-      .subscribe({
-        next: (actionFields) => {
-          this.actionFields = actionFields;
-          this.appState = AppState.Ready;
-        },
-        error: (error) => this.handleLoadingError(error, 'reference data')
-      });
-  }
-
-  /**
    * Handles errors that occur during data loading.
    * @param error The error object.
-   * @param dataType A string describing the type of data that failed to load (e.g., 'focus topic', 'reference data').
+   * @param dataType A string describing the type of data that failed to load.
    */
   private handleLoadingError(error: unknown, dataType: string): void {
-    console.error(`Error loading ${dataType}`, error);
+    this.errorMessage = `Error loading ${dataType}`;
+    console.error(this.errorMessage, error);
     this.appState = AppState.Error;
   }
 
@@ -168,11 +172,13 @@ export class FocusTopicFormComponent implements OnInit, OnDestroy {
       actionField: selectedActionField
     };
 
-    if (this.isEditMode && this.focusTopicId !== null) {
+    if (this.isEditMode && this.focusTopicId) {
       const focusTopicData: FocusTopic = {
         ...baseFocusTopicData,
         idFocusTopic: this.focusTopicId
       };
+
+      // Update focus topic
       this.focusTopicService.updateFocusTopic(focusTopicData)
         .pipe(takeUntil(this.destroy$))
         .subscribe({
@@ -180,25 +186,35 @@ export class FocusTopicFormComponent implements OnInit, OnDestroy {
             console.log('Focus topic updated successfully', updatedFocusTopic);
             this.router.navigate(['/manage-data']);
           },
-          error: error => console.error('Error updating focus topic', error)
+          error: (error) => {
+            this.errorMessage = 'Error updating focus topic';
+            console.error(this.errorMessage, error);
+            this.appState = AppState.Error;
+          }
         });
     } else {
       const focusTopicData: Omit<FocusTopic, 'idFocusTopic'> & { idFocusTopic?: number } = baseFocusTopicData;
+
+      // Create focus topic
       this.focusTopicService.addFocusTopic(focusTopicData as FocusTopic)
         .pipe(takeUntil(this.destroy$))
         .subscribe({
-          next: newFocusTopic => {
+          next: (newFocusTopic: FocusTopic) => {
             console.log('Focus topic created successfully', newFocusTopic);
             this.focusTopicForm.reset();
             this.router.navigate(['/manage-data']);
           },
-          error: error => console.error('Error creating focus topic', error)
+          error: (error) => {
+            this.errorMessage = 'Error creating focus topic';
+            console.error(this.errorMessage, error);
+            this.appState = AppState.Error;
+          }
         });
     }
   }
 
   /**
-   * Navigates back or cancels the form operation when the Escape key is pressed.
+   * Navigates back when the Escape key is pressed.
    */
   @HostListener('document:keydown.escape', ['$event'])
   onEscapePressed(): void {
@@ -210,7 +226,7 @@ export class FocusTopicFormComponent implements OnInit, OnDestroy {
    * Navigates to the appropriate page based on the current mode (edit, view, or add).
    */
   onCancel(): void {
-    if (this.isEditMode || this.isViewMode) {
+    if (this.isEditMode) {
       this.router.navigate(['/manage-data']);
     } else {
       this.router.navigate(['/manage-data/add']);

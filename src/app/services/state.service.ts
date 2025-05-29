@@ -4,6 +4,10 @@ import {environment} from '../../environments/environment';
 import {Observable} from 'rxjs';
 import {State} from '../models/state.model';
 
+/**
+ * Service for managing states.
+ * Provides methods to retrieve all states.
+ */
 @Injectable({
   providedIn: 'root'
 })

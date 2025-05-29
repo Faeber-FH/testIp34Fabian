@@ -4,6 +4,10 @@ import {environment} from '../../environments/environment';
 import {Observable} from 'rxjs';
 import {Program} from '../models/program.model';
 
+/**
+ * Service for managing programs.
+ * Provides methods to retrieve all programs.
+ */
 @Injectable({
   providedIn: 'root'
 })
@@ -40,8 +44,6 @@ export class ProgramService {
 
   /**
    * Deletes a program by its ID.
-   * Note: This implementation sends the ID in the request body,
-   * which is preserved to maintain existing functionality.
    * @param idProgram The ID of the program to delete.
    * @returns An Observable emitting void upon successful deletion.
    */

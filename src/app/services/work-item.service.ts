@@ -4,6 +4,10 @@ import {environment} from '../../environments/environment';
 import {Observable} from 'rxjs';
 import {WorkItem} from '../models/work-item.model';
 
+/**
+ * Service for managing work items.
+ * Provides methods to retrieve, add, delete, and update work items.
+ */
 @Injectable({
   providedIn: 'root'
 })
@@ -40,7 +44,6 @@ export class WorkItemService {
 
   /**
    * Deletes a work item by its ID.
-   * Note: This implementation sends the ID in the request body.
    * @param idWorkItem The ID of the work item to delete.
    * @returns An Observable emitting void upon successful deletion.
    */

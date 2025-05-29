@@ -4,6 +4,10 @@ import { Observable } from 'rxjs';
 import { Project } from '../models/project.model';
 import { environment } from '../../environments/environment';
 
+/**
+ * Service for managing projects.
+ * Provides methods to retrieve, add, delete, and update projects.
+ */
 @Injectable({ providedIn: 'root' })
 export class ProjectService {
   private readonly http = inject(HttpClient);
@@ -38,7 +42,6 @@ export class ProjectService {
 
   /**
    * Deletes a project by its ID.
-   * Note: This implementation sends the ID in the request body.
    * @param idProject The ID of the project to delete.
    * @returns An Observable emitting void upon successful deletion.
    */

@@ -4,6 +4,13 @@ import { MatIconModule } from '@angular/material/icon';
 import { CommonModule } from '@angular/common';
 import {MatGridListModule} from '@angular/material/grid-list';
 
+/**
+ * Choose Data Screen Component
+ *
+ * This component provides a screen for choosing different data types to manage.
+ * It displays a grid of cards, each representing a different data type,
+ * and allows navigation to the corresponding form for adding data.
+ */
 @Component({
   selector: 'app-manage-data-screen',
   standalone: true,
@@ -17,7 +24,7 @@ import {MatGridListModule} from '@angular/material/grid-list';
 })
 export class ChooseDataScreenComponent {
   private readonly router = inject(Router);
-  
+
   /**
    * Array of card objects representing different data types to choose from.
    * Each card has an icon, title, and a route for navigation.
