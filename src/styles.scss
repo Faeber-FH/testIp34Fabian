@@ -5,3 +5,8 @@ html, body {
 body {
   margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif;
 }
+
+// Set the text color of the currently selected link in the sidebar.
+.active-link .mdc-list-item__primary-text {
+  color: #0014E6 !important;
+}
