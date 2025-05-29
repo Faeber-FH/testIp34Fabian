@@ -14,3 +14,17 @@ export interface WorkItem {
   focusTopic: FocusTopic;
   category: Category;
 }
+
+export interface WorkItemFormValues {
+  identifier: string;
+  name: string;
+  description: string;
+  owner: string;
+  progress: number;
+  points: number;
+  state: number;
+  focusTopic: number;
+  category: number;
+}
+
+export type WorkItemType = 'task' | 'deferred-topic' | 'initiative';

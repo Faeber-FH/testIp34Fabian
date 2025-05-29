@@ -30,19 +30,21 @@ export class ChooseDataScreenComponent {
    * Each card has an icon, title, and a route for navigation.
    */
   cards = [
-    { icon: 'rocket_launch', title: 'Action Field',    route: 'manage-data/action-field/add' },
-    { icon: 'visibility',    title: 'Focus Topic',     route: 'manage-data/focus-topic/add'  },
-    { icon: 'settings',      title: 'Project',         route: 'manage-data/project/add'      },
-    { icon: 'receipt_long',  title: 'Program',        route: 'manage-data/program/add'      },
-    { icon: 'work',          title: 'Work Item',       route: 'manage-data/work-item/add'    },
+    { icon: 'rocket_launch', title: 'Action Field'    },
+    { icon: 'visibility',    title: 'Focus Topic'     },
+    { icon: 'settings',      title: 'Project'         },
+    { icon: 'receipt_long',  title: 'Program'         },
+    { icon: 'lightbulb',     title: 'Initiative'      },
+    { icon: 'flag',          title: 'Task'            },
+    { icon: 'alarm',         title: 'Deferred Topic'  },
   ];
 
   /**
    * Navigates to the specified route.
    * @param route The route string to navigate to.
    */
-  goTo(route: string) {
-    this.router.navigate([route]);
+  goTo(card: { title: string }) {
+    this.router.navigate(['/manage-data', card.title.toLowerCase().replace(" ", "-"), 'add']);
   }
 
   /**

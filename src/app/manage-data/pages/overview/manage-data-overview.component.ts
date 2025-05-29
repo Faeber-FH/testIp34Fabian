@@ -1,148 +1,362 @@
-import { Component, inject, OnInit, OnDestroy } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { CommonModule, DatePipe } from '@angular/common';
-import { MatTableModule } from '@angular/material/table';
-import { MatRadioModule } from '@angular/material/radio';
-import { MatButtonModule } from '@angular/material/button';
-import { Subject } from 'rxjs';
-import { takeUntil } from 'rxjs/operators';
 import { ProjectService } from '../../../services/project.service';
 import { Project } from '../../../models/project.model';
+import { MatTableModule, MatTableDataSource } from '@angular/material/table';
+import { MatRadioModule } from '@angular/material/radio';
+import { MatButtonModule } from '@angular/material/button';
 import { AppState } from '../../../models/app-state.model';
+import { ActionField } from '../../../models/action-field.model';
+import { FocusTopic } from '../../../models/focus-topic.model';
+import { Program } from '../../../models/program.model';
+import { WorkItem } from '../../../models/work-item.model';
+import { forkJoin } from 'rxjs';
+import { ActionFieldService } from '../../../services/action-field.service';
+import { FocusTopicService } from '../../../services/focus-topic.service';
+import { ProgramService } from '../../../services/program.service';
+import { WorkItemService } from '../../../services/work-item.service';
+import { MatIconModule } from '@angular/material/icon';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { CommonModule, KeyValuePipe } from '@angular/common';
+import { MatSelectModule } from '@angular/material/select';
 import { ErrorDisplayComponent } from '../../../shared/components/error-display/error-display.component';
 
 /**
- * Component for displaying data.
+ * Component for displaying and managing all data entities.
+ * Displays ActionFields, FocusTopics, Programs, Projects, and WorkItems.
  */
 @Component({
   selector: 'app-manage-data-overview',
   standalone: true,
   imports: [
-    CommonModule,
     MatTableModule,
     MatRadioModule,
     MatButtonModule,
-    DatePipe,
+    MatIconModule,
+    MatFormFieldModule,
+    MatInputModule,
+    CommonModule,
+    MatSelectModule,
+    KeyValuePipe,
     ErrorDisplayComponent
   ],
   templateUrl: './manage-data-overview.component.html',
   styleUrls: ['./manage-data-overview.component.scss']
 })
-export class ManageDataOverviewComponent implements OnInit, OnDestroy {
+export class ManageDataOverviewComponent implements OnInit {
   private readonly projectService = inject(ProjectService);
+  private readonly actionFieldService = inject(ActionFieldService);
+  private readonly focusTopicService = inject(FocusTopicService);
+  private readonly programService = inject(ProgramService);
+  private readonly workItemService = inject(WorkItemService);
   private readonly router = inject(Router);
-  private readonly destroy$ = new Subject<void>();
 
   protected readonly AppState = AppState;
-  projects: Project[] = [];
-  displayedColumns: string[] = ['select', 'name', 'owner', 'created'];
-  appState: AppState = AppState.Initializing;
-  selectedProject: Project | null = null;
-  errorMessage = 'Error loading projects';
+
+  allData = new MatTableDataSource<GenericData>([]);
+  displayedColumns = ['name', 'type', 'parent', 'actions'];
+  appState = AppState.Initializing;
+  typeFilter: GenericDataType | '' = '';
+  searchFilter = '';
+  GenericDataType = GenericDataType;
+  errorMessage = 'Error loading data';
 
   /**
-   * Initializes the component by loading the project data.
+   * Initializes the component.
+   * Sets the loading state and loads all data from various services.
    */
-  ngOnInit(): void {
-    this.loadProjects();
-  }
-
-  /**
-   * Cleans up subscriptions when the component is destroyed.
-   */
-  ngOnDestroy(): void {
-    this.destroy$.next();
-    this.destroy$.complete();
-  }
-
-  /**
-   * Loads all projects from the service.
-   */
-  private loadProjects(): void {
+  ngOnInit() {
     this.appState = AppState.Loading;
-    this.projectService.getProjects()
-      .pipe(takeUntil(this.destroy$))
-      .subscribe({
-        next: (data: Project[]) => {
-          this.projects = data;
-          this.appState = AppState.Ready;
-        },
-        error: (error) => {
-          console.error('Error loading projects:', error);
-          this.appState = AppState.Error;
-        }
-      });
+    this.loadAllData();
   }
 
   /**
-   * Selects or deselects a project.
-   * If the given project is already selected, it deselects it. Otherwise, it selects the given project.
-   * @param project The project to select or deselect.
+   * Loads all data entities from their respective services.
+   * Combines the data into a unified structure for display in the table.
    */
-  select(project: Project): void {
-    if (this.selectedProject?.idProject === project.idProject) {
-      this.selectedProject = null;
-    } else {
-      this.selectedProject = project;
+  loadAllData() {
+    forkJoin({
+      projects: this.projectService.getProjects(),
+      actionFields: this.actionFieldService.getActionFields(),
+      focusTopics: this.focusTopicService.getFocusTopics(),
+      programs: this.programService.getPrograms(),
+      workItems: this.workItemService.getWorkItems(),
+    }).subscribe({
+      next: (result) => {
+        const combinedData = [
+          ...result.projects.map(item => ({
+            id: item.idProject,
+            name: item.name,
+            parentName: item.program?.name ?? '',
+            type: GenericDataType.Project,
+            originalData: item
+          })),
+          ...result.actionFields.map(item => ({
+            id: item.idActionField,
+            name: item.name,
+            parentName: "None",
+            type: GenericDataType.ActionField,
+            originalData: item
+          })),
+          ...result.focusTopics.map(item => ({
+            id: item.idFocusTopic,
+            name: item.name,
+            parentName: item.actionField?.name ?? '',
+            type: GenericDataType.FocusTopic,
+            originalData: item
+          })),
+          ...result.programs.map(item => ({
+            id: item.idProgram,
+            name: item.name,
+            parentName: "None",
+            type: GenericDataType.Program,
+            originalData: item
+          })),
+          ...result.workItems.map(item => ({
+            id: item.idWorkItem,
+            name: item.name,
+            parentName: item.focusTopic?.name ?? '',
+            type: item.category.name as GenericDataType,
+            originalData: item
+          })),
+        ];
+
+        this.allData.data = combinedData;
+        this.allData.filterPredicate = (data: GenericData, filter: string) => {
+          const [search, type] = filter.split('¬');
+          const matchesSearch =
+            data.name.toLowerCase().includes(search) ||
+            data.type.toLowerCase().includes(search) ||
+            (!!data.parentName && data.parentName.toLowerCase().includes(search));
+          const matchesType = !type || data.type === type;
+          return matchesSearch && matchesType;
+        };
+
+        this.appState = AppState.Ready;
+      },
+      error: (error) => {
+        this.errorMessage = 'Error loading data';
+        console.error(this.errorMessage, error);
+        this.appState = AppState.Error;
+      }
+    });
+  }
+
+  /**
+   * Handles search filter changes.
+   * Updates the table filter based on the search input.
+   * @param event The input event containing the search value.
+   */
+  onSearchFilterChange(event: Event) {
+    const filterValue = (event.target as HTMLInputElement).value.trim().toLowerCase();
+    this.searchFilter = filterValue;
+    this.setCombinedFilter(filterValue, this.typeFilter);
+  }
+
+  /**
+   * Handles type filter changes.
+   * Updates the table filter based on the selected type.
+   * @param type The selected data type or empty string for all types.
+   */
+  onTypeFilterChange(type: GenericDataType | '') {
+    this.typeFilter = type;
+    this.setCombinedFilter(this.searchFilter, type);
+  }
+
+  /**
+   * Sets the combined filter for the data table.
+   * Uses '¬' as a separator to combine search and type filters.
+   * @param search The search text filter.
+   * @param type The type filter.
+   */
+  private setCombinedFilter(search: string, type: GenericDataType | '') {
+    this.allData.filter = `${search}¬${type}`;
+  }
+
+  /**
+   * Navigates to the add data screen.
+   * Allows users to choose which type of data to add.
+   */
+  addData() {
+    this.router.navigate(['manage-data/add/']);
+  }
+
+  /**
+   * Deletes the selected data item.
+   * Shows a confirmation dialog before deletion.
+   * @param item The data item to delete.
+   */
+  deleteData(item: GenericData) {
+    if (!item) {
+      console.error('No item selected for deletion');
+      return;
     }
-  }
-
-  /**
-   * Checks if a given project is currently selected.
-   * @param project The project to check.
-   * @returns True if the project is selected, false otherwise.
-   */
-  isSelectedProject(project: Project): boolean {
-    return this.selectedProject ? this.selectedProject.idProject === project.idProject : false;
-  }
-
-  /**
-   * Navigates to the page for adding new data.
-   * This corresponds to the 'choose data screen'.
-   */
-  addData(): void {
-    this.router.navigate(['manage-data/add']);
-  }
-
-  /**
-   * Deletes the selected project.
-   * Requires a project to be selected.
-   * @param idProject The ID of the project to delete.
-   */
-  deleteData(idProject: number | undefined): void {
-    if (idProject) {
-      this.projectService.deleteProject(idProject)
-        .pipe(takeUntil(this.destroy$))
-        .subscribe({
+    if (!confirm("Are you sure you want to delete the " + item.type + " called '" + item.name + "'")) {
+      return;
+    }
+    switch (item.type) {
+      case GenericDataType.ActionField:
+        this.actionFieldService.deleteActionField(item.id).subscribe({
           next: () => {
-            this.loadProjects();
-            this.selectedProject = null; // Deselect after deletion
+            this.ngOnInit();
           },
           error: (error) => {
-            console.error('Error deleting project:', error);
+            this.errorMessage = 'Error deleting action field';
+            console.error(this.errorMessage, error);
             this.appState = AppState.Error;
           }
         });
+        break;
+      case GenericDataType.FocusTopic:
+        this.focusTopicService.deleteFocusTopic(item.id).subscribe({
+          next: () => {
+            this.ngOnInit();
+          },
+          error: (error) => {
+            this.errorMessage = 'Error deleting focus topic';
+            console.error(this.errorMessage, error);
+            this.appState = AppState.Error;
+          }
+        });
+        break;
+      case GenericDataType.Program:
+        this.programService.deleteProgram(item.id).subscribe({
+          next: () => {
+            this.ngOnInit();
+          },
+          error: (error) => {
+            this.errorMessage = 'Error deleting program';
+            console.error(this.errorMessage, error);
+            this.appState = AppState.Error;
+          }
+        });
+        break;
+      case GenericDataType.Task:
+      case GenericDataType.DeferredTopic:
+      case GenericDataType.Initiative:
+        this.workItemService.deleteWorkItem(item.id).subscribe({
+          next: () => {
+            this.ngOnInit();
+          },
+          error: (error) => {
+            this.errorMessage = 'Error deleting work item';
+            console.error(this.errorMessage, error);
+            this.appState = AppState.Error;
+          }
+        });
+        break;
+      case GenericDataType.Project:
+        this.projectService.deleteProject(item.id).subscribe({
+          next: () => {
+            this.ngOnInit();
+          },
+          error: (error) => {
+            this.errorMessage = 'Error deleting project';
+            console.error(this.errorMessage, error);
+            this.appState = AppState.Error;
+          }
+        });
+        break;
+      default:
+        console.error(`Delete not implemented for type: ${item.type}`);
+        break;
     }
   }
 
   /**
-   * Navigates to the update page for the given project.
-   * @param idProject The ID of the project to update.
+   * Navigates to the update form for the selected data item.
+   * Routes to the appropriate form based on the item type.
+   * @param item The data item to update.
    */
-  updateData(idProject: number | undefined): void {
-    if (idProject) {
-      this.router.navigate(['manage-data/project/update/', idProject]);
+  updateData(item: GenericData) {
+    if (!item) {
+      console.error('No item selected for update');
+      return;
+    }
+    switch (item.type) {
+      case GenericDataType.ActionField:
+        this.router.navigate(['manage-data/action-field/update/', item.id]);
+        break;
+      case GenericDataType.FocusTopic:
+        this.router.navigate(['manage-data/focus-topic/update/', item.id]);
+        break;
+      case GenericDataType.Program:
+        this.router.navigate(['manage-data/program/update/', item.id]);
+        break;
+      case GenericDataType.Task:
+        this.router.navigate(['manage-data/task/update/', item.id]);
+        break;
+      case GenericDataType.DeferredTopic:
+        this.router.navigate(['manage-data/deferred-topic/update/', item.id]);
+        break;
+      case GenericDataType.Initiative:
+        this.router.navigate(['manage-data/initiative/update/', item.id]);
+        break;
+      case GenericDataType.Project:
+        this.router.navigate(['manage-data/project/update/', item.id]);
+        break;
+      default:
+        console.error(`Update not implemented for type: ${item.type}`);
+        break;
     }
   }
 
   /**
-   * Navigates to the view page for the given project.
-   * @param idProject The ID of the project to view.
+   * Navigates to the view form for the selected data item.
+   * Routes to the appropriate form in view-only mode based on the item type.
+   * @param item The data item to view.
    */
-  viewData(idProject: number | undefined): void {
-    if (idProject) {
-      this.router.navigate(['manage-data/project/view/', idProject]);
+  viewData(item: GenericData) {
+    switch (item.type) {
+      case GenericDataType.ActionField:
+        this.router.navigate(['manage-data/action-field/view/', item.id]);
+        break;
+      case GenericDataType.FocusTopic:
+        this.router.navigate(['manage-data/focus-topic/view/', item.id]);
+        break;
+      case GenericDataType.Program:
+        this.router.navigate(['manage-data/program/view/', item.id]);
+        break;
+      case GenericDataType.Task:
+        this.router.navigate(['manage-data/task/view/', item.id]);
+        break;
+      case GenericDataType.DeferredTopic:
+        this.router.navigate(['manage-data/deferred-topic/view/', item.id]);
+        break;
+      case GenericDataType.Initiative:
+        this.router.navigate(['manage-data/initiative/view/', item.id]);
+        break;
+      case GenericDataType.Project:
+        this.router.navigate(['manage-data/project/view/', item.id]);
+        break;
+      default:
+        console.error(`View not implemented for type: ${item.type}`);
+        break;
     }
   }
+}
+
+/**
+ * Generic data interface for unified display of different entity types.
+ */
+export interface GenericData {
+  id: number;
+  name: string;
+  parentName?: string;
+  type: GenericDataType;
+  originalData: ActionField | FocusTopic | Program | Project | WorkItem;
+}
+
+/**
+ * Enumeration of all data types that can be managed in this view.
+ */
+export enum GenericDataType {
+  ActionField = 'ActionField',
+  FocusTopic = 'FocusTopic',
+  Program = 'Program',
+  Project = 'Project',
+  Task = 'Task',
+  DeferredTopic = 'Deferred Topic',
+  Initiative = 'Initiative'
 }
