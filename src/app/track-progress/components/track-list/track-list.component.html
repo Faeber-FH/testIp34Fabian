@@ -1,0 +1,51 @@
+@if (appState === AppState.Ready) {
+  <div class="list-container">
+
+    <div class="toolbar">
+      <h2>Track Progress</h2>
+    </div>
+    <p>Double click on a project to get to a detail view.</p>
+
+    <div class="search-wrapper">
+      <label for="project-search" class="search-label">Search by Name</label>
+      <input id="project-search" class="search-input" matInput (keyup)="applyFilter($event)" placeholder="Ex. Workplace Concept" #input>
+    </div>
+
+    <table mat-table [dataSource]="projects" class="mat-elevation-z1">
+
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef>Project&nbsp;Name</th>
+        <td mat-cell *matCellDef="let proj">{{ proj.name }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="parentName">
+        <th mat-header-cell *matHeaderCellDef>Parent Name</th>
+        <td mat-cell *matCellDef="let proj">{{ proj.focusTopic.name }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="points">
+        <th mat-header-cell *matHeaderCellDef>Points for relevance</th>
+        <td mat-cell *matCellDef="let proj">{{ proj.points }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+        <td mat-cell *matCellDef="let item">
+          <button mat-icon-button color="primary" (click)="viewData(item); $event.stopPropagation()">
+            <mat-icon>visibility</mat-icon>
+          </button>
+          <button mat-icon-button color="primary" (click)="updateData(item); $event.stopPropagation()">
+            <mat-icon>edit</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row  *matRowDef="let row; columns: displayedColumns;" (dblclick)="viewData(row)"></tr>
+
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell" colspan="4">No data matching the filter "{{input.value}}"</td>
+      </tr>
+    </table>
+  </div>
+}
