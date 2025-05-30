@@ -113,10 +113,6 @@ export class TrackFormComponent implements OnInit, OnDestroy {
       state: [{ value: project?.state?.idState ?? null, disabled: this.isViewMode }, Validators.required],
       phase: [{ value: project?.phase?.idPhase ?? null, disabled: this.isViewMode }, Validators.required],
     });
-
-    if (this.isViewMode) {
-      this.projectForm.disable();
-    }
   }
 
   /**

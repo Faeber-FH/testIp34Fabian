@@ -107,7 +107,7 @@ export class ActionFieldFormComponent implements OnInit, OnDestroy {
    */
   private initializeForm(actionField?: ActionField): void {
     this.actionFieldForm = this.fb.group({
-      idActionField: [{value: actionField?.idActionField ?? null, disabled: this.isViewMode || this.isEditMode}],
+      idActionField: [{value: actionField?.idActionField ?? null, disabled: true}],
       name: [{value: actionField?.name ?? '', disabled: this.isViewMode}, Validators.required],
       goal: [{value: actionField?.goal ?? '', disabled: this.isViewMode}, Validators.required]
     });
@@ -122,7 +122,7 @@ export class ActionFieldFormComponent implements OnInit, OnDestroy {
     if (this.actionFieldForm.valid) {
       const actionFieldData: ActionField = this.actionFieldForm.value;
 
-      if (this.isEditMode && this.actionFieldId !== null) {
+      if (this.isEditMode && this.actionFieldId) {
         actionFieldData.idActionField = this.actionFieldId;
         this.actionFieldService.updateActionField(actionFieldData)
           .pipe(takeUntil(this.destroy$))

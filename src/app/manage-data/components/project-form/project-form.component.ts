@@ -171,8 +171,8 @@ export class ProjectFormComponent implements OnInit, OnDestroy {
    */
   private initializeForm(project?: Project): void {
     this.projectForm = this.fb.group({
-      idProject: [{ value: project?.idProject ?? null, disabled: this.isViewMode || this.isEditMode }],
-      created: [{ value: project?.created ?? null, disabled: this.isViewMode || this.isEditMode }],
+      idProject: [{ value: project?.idProject ?? null, disabled: true }],
+      created: [{ value: project?.created ?? null, disabled: true }],
       id: [{ value: project?.id ?? '', disabled: this.isViewMode }, Validators.required],
       name: [{ value: project?.name ?? '', disabled: this.isViewMode }, Validators.required],
       owner: [{ value: project?.owner ?? '', disabled: this.isViewMode }, Validators.required],
@@ -194,17 +194,12 @@ export class ProjectFormComponent implements OnInit, OnDestroy {
       color: [{ value: project?.color?.idColor ?? null, disabled: this.isViewMode }],
       scheduleType: [{ value: project?.scheduleType?.idScheduleType ?? null, disabled: this.isViewMode }],
     });
-
-    if (this.isViewMode) {
-      this.projectForm.disable();
-    }
   }
 
   /**
    * Loads all reference data (dropdown values) needed for the form.
    */
   private loadReferenceData(): void {
-    this.appState = AppState.Loading;
     forkJoin({
       states: this.stateService.getStates(),
       phases: this.phaseService.getPhases(),

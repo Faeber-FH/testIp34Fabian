@@ -119,6 +119,7 @@ export class WorkItemFormComponent implements OnInit, OnDestroy {
 
       if (!workItemTypeSegment) {
         this.setErrorState('work item type', new Error(`Unrecognized Work Item Type in URL: "${url}"`));
+        throw new Error(`Unrecognized Work Item Type in URL: "${url}"`);
       }
 
       const type = workItemTypeSegment as WorkItemType;
@@ -160,19 +161,17 @@ export class WorkItemFormComponent implements OnInit, OnDestroy {
    * @param workItem Optional work item to pre-populate the form.
    */
   private initializeForm(workItem?: WorkItem): void {
-    const isDisabled = this.isViewMode;
-
     this.workItemForm = this.fb.group({
       idWorkItem: [{ value: workItem?.idWorkItem ?? null, disabled: true }],
-      identifier: [{ value: workItem?.identifier ?? '', disabled: isDisabled }, Validators.required],
-      name: [{ value: workItem?.name ?? '', disabled: isDisabled }, Validators.required],
-      description: [{ value: workItem?.description ?? '', disabled: isDisabled }],
-      owner: [{ value: workItem?.owner ?? '', disabled: isDisabled }, Validators.required],
-      progress: [{ value: workItem?.progress ?? 0, disabled: isDisabled }, [Validators.min(0), Validators.max(100)]],
-      points: [{ value: workItem?.points ?? 0, disabled: isDisabled }, [Validators.min(0), Validators.max(30)]],
-      state: [{ value: workItem?.state?.idState ?? null, disabled: isDisabled }, Validators.required],
-      focusTopic: [{ value: workItem?.focusTopic?.idFocusTopic ?? null, disabled: isDisabled }, Validators.required],
-      category: [{ value: workItem?.category?.idCategory ?? null, disabled: isDisabled }, Validators.required]
+      identifier: [{ value: workItem?.identifier ?? '', disabled: this.isViewMode }, Validators.required],
+      name: [{ value: workItem?.name ?? '', disabled: this.isViewMode }, Validators.required],
+      description: [{ value: workItem?.description ?? '', disabled: this.isViewMode }],
+      owner: [{ value: workItem?.owner ?? '', disabled: this.isViewMode }, Validators.required],
+      progress: [{ value: workItem?.progress ?? 0, disabled: this.isViewMode }, [Validators.min(0), Validators.max(100)]],
+      points: [{ value: workItem?.points ?? 0, disabled: this.isViewMode }, [Validators.min(0), Validators.max(30)]],
+      state: [{ value: workItem?.state?.idState ?? null, disabled: this.isViewMode }, Validators.required],
+      focusTopic: [{ value: workItem?.focusTopic?.idFocusTopic ?? null, disabled: this.isViewMode }, Validators.required],
+      category: [{ value: workItem?.category?.idCategory ?? null, disabled: this.isViewMode }, Validators.required]
     });
   }
 

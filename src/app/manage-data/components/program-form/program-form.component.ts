@@ -104,12 +104,9 @@ export class ProgramFormComponent implements OnInit, OnDestroy {
    */
   private initializeForm(program?: Program): void {
     this.programForm = this.fb.group({
-      idProgram: [{ value: program?.idProgram ?? null, disabled: this.isViewMode || this.isEditMode }],
+      idProgram: [{ value: program?.idProgram ?? null, disabled: true }],
       name: [{ value: program?.name ?? '', disabled: this.isViewMode }, Validators.required],
     });
-    if (this.isViewMode) {
-      this.programForm.disable();
-    }
   }
 
   /**

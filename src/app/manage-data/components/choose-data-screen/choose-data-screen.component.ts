@@ -27,7 +27,7 @@ export class ChooseDataScreenComponent {
 
   /**
    * Array of card objects representing different data types to choose from.
-   * Each card has an icon, title, and a route for navigation.
+   * Each card has an icon and a title.
    */
   cards = [
     { icon: 'rocket_launch', title: 'Action Field'    },

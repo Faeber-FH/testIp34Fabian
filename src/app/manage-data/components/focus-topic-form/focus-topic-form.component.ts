@@ -128,13 +128,10 @@ export class FocusTopicFormComponent implements OnInit, OnDestroy {
    */
   private initializeForm(focusTopic?: FocusTopic): void {
     this.focusTopicForm = this.fb.group({
-      idFocusTopic: [{ value: focusTopic?.idFocusTopic ?? null, disabled: this.isViewMode || this.isEditMode }],
+      idFocusTopic: [{ value: focusTopic?.idFocusTopic ?? null, disabled: true }],
       name: [{ value: focusTopic?.name ?? '', disabled: this.isViewMode }, Validators.required],
       actionField: [{ value: focusTopic?.actionField?.idActionField ?? null, disabled: this.isViewMode }, Validators.required],
     });
-    if (this.isViewMode) {
-      this.focusTopicForm.disable();
-    }
   }
 
   /**
