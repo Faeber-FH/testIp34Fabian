@@ -13,6 +13,6 @@ export class ScheduleTypeService {
   private baseUrl = `${environment.apiBase}/scheduleTypes`;
 
   getScheduleTypes(): Observable<ScheduleType[]> {
-    return this.http.get<ScheduleType[]>(this.baseUrl + '/all');
+    return this.http.get<ScheduleType[]>(this.baseUrl);
   }
 }

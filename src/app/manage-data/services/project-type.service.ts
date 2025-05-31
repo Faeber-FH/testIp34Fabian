@@ -13,6 +13,6 @@ export class ProjectTypeService {
   private baseUrl = `${environment.apiBase}/projectTypes`;
 
   getProjectTypes(): Observable<ProjectType[]> {
-    return this.http.get<ProjectType[]>(this.baseUrl + '/all');
+    return this.http.get<ProjectType[]>(this.baseUrl);
   }
 }

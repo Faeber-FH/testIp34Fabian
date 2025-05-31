@@ -13,6 +13,6 @@ export class CategoryService {
   private baseUrl = `${environment.apiBase}/categories`;
 
   getCategories(): Observable<Category[]> {
-    return this.http.get<Category[]>(this.baseUrl + '/all');
+    return this.http.get<Category[]>(this.baseUrl);
   }
 }

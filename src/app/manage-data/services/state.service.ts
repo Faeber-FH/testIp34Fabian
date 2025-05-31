@@ -13,6 +13,6 @@ export class StateService {
   private baseUrl = `${environment.apiBase}/states`;
 
   getStates(): Observable<State[]> {
-    return this.http.get<State[]>(this.baseUrl + '/all');
+    return this.http.get<State[]>(this.baseUrl);
   }
 }

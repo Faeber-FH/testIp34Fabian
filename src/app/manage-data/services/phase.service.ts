@@ -13,6 +13,6 @@ export class PhaseService {
   private baseUrl = `${environment.apiBase}/phases`;
 
   getPhases(): Observable<Phase[]> {
-    return this.http.get<Phase[]>(this.baseUrl + '/all');
+    return this.http.get<Phase[]>(this.baseUrl);
   }
 }

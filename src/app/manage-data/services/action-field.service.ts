@@ -13,7 +13,7 @@ export class ActionFieldService {
   private baseUrl = `${environment.apiBase}/actionFields`;
 
   getActionFields(): Observable<ActionField[]> {
-    return this.http.get<ActionField[]>(this.baseUrl + '/all');
+    return this.http.get<ActionField[]>(this.baseUrl);
   }
 
   getActionField(id: number): Observable<ActionField> {

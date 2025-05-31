@@ -13,6 +13,6 @@ export class ColorService {
   private baseUrl = `${environment.apiBase}/colors`;
 
   getColors(): Observable<Color[]> {
-    return this.http.get<Color[]>(this.baseUrl + '/all');
+    return this.http.get<Color[]>(this.baseUrl);
   }
 }

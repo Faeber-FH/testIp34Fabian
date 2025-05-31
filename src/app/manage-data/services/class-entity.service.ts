@@ -13,6 +13,6 @@ export class ClassEntityService {
   private baseUrl = `${environment.apiBase}/classEntities`;
 
   getClassEntities(): Observable<ClassEntity[]> {
-    return this.http.get<ClassEntity[]>(this.baseUrl + '/all');
+    return this.http.get<ClassEntity[]>(this.baseUrl);
   }
 }

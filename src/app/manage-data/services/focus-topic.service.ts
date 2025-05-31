@@ -13,7 +13,7 @@ export class FocusTopicService {
   private baseUrl = `${environment.apiBase}/focusTopics`;
 
   getFocusTopics(): Observable<FocusTopic[]> {
-    return this.http.get<FocusTopic[]>(this.baseUrl + '/all');
+    return this.http.get<FocusTopic[]>(this.baseUrl);
   }
 
   getFocusTopic(id: number): Observable<FocusTopic> {

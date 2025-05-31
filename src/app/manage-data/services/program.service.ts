@@ -13,7 +13,7 @@ export class ProgramService {
   private baseUrl = `${environment.apiBase}/programs`;
 
   getPrograms(): Observable<Program[]> {
-    return this.http.get<Program[]>(this.baseUrl + '/all');
+    return this.http.get<Program[]>(this.baseUrl);
   }
 
   getProgram(id: number): Observable<Program> {

@@ -15,7 +15,7 @@ export class WorkItemService {
   private baseUrl = `${environment.apiBase}/workItems`;
 
   getWorkItems(): Observable<WorkItem[]> {
-    return this.http.get<WorkItem[]>(this.baseUrl + '/all');
+    return this.http.get<WorkItem[]>(this.baseUrl);
   }
 
   getWorkItem(id: number): Observable<WorkItem> {

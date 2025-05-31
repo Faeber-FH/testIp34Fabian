@@ -13,6 +13,6 @@ export class ProviderService {
   private baseUrl = `${environment.apiBase}/providers`;
 
   getProviders(): Observable<Provider[]> {
-    return this.http.get<Provider[]>(this.baseUrl + '/all');
+    return this.http.get<Provider[]>(this.baseUrl);
   }
 }
