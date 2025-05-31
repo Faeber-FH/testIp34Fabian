@@ -1,15 +1,15 @@
 @if (appState === AppState.Ready && programForm) {
-  <div class="list-container">
+  <div class="program-form-container">
     <div class="toolbar">
       <h2>{{ formTitle }}</h2>
     </div>
 
     <div class="form-container">
-      <form [formGroup]="programForm" (ngSubmit)="onSubmit()" class="form-container">
+      <form [formGroup]="programForm" (ngSubmit)="onSubmit()">
 
         <div class="form-section">
           <div class="form-section-title">Program Information</div>
-          
+
             <!-- Name -->
             <mat-form-field appearance="outline" class="full-width">
               <mat-label>Name</mat-label>
@@ -26,4 +26,6 @@
       </form>
     </div>
   </div>
+} @else if (appState === AppState.Error) {
+  <app-error-display [errorMessage]="errorMessage" (backClicked)="onCancel()"></app-error-display>
 }

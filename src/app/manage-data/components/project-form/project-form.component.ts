@@ -1,38 +1,39 @@
-import {Component, HostListener, inject, OnInit} from '@angular/core';
+import { Component, HostListener, inject, OnInit, OnDestroy } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ProjectService } from '../../services/project.service';
-import { Project } from '../../models/project.model';
+import { ProjectService } from '../../../services/project.service';
+import { Project } from '../../../models/project.model';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatButtonModule } from '@angular/material/button';
 import { MatGridListModule } from '@angular/material/grid-list';
-import { State } from '../../models/state.model';
-import { AppState } from '../../models/app-state.model';
-import { StateService } from '../../services/state.service';
+import { State } from '../../../models/state.model';
+import { AppState } from '../../../models/app-state.model';
+import { StateService } from '../../../services/state.service';
 import { MatSelectModule } from '@angular/material/select';
-import { PhaseService } from '../../services/phase.service';
-import { Phase } from '../../models/phase.model';
-import { FocusTopicService } from '../../services/focus-topic.service';
-import { FocusTopic } from '../../models/focus-topic.model';
-import { ProgramService } from '../../services/program.service';
-import { Program } from '../../models/program.model';
-import { ClassEntityService } from '../../services/class-entity.service';
-import { ClassEntity } from '../../models/class-entity.model';
-import { ProviderService } from '../../services/provider.service';
-import { Provider } from '../../models/provider.model';
-import { ProjectTypeService } from '../../services/project-type.service';
-import { ProjectType } from '../../models/project-type.model';
-import { ColorService } from '../../services/color.service';
-import { Color } from '../../models/color.model';
-import { ScheduleTypeService } from '../../services/schedule-type.service';
-import { ScheduleType } from '../../models/schedule-type.model';
+import { PhaseService } from '../../../services/phase.service';
+import { Phase } from '../../../models/phase.model';
+import { FocusTopicService } from '../../../services/focus-topic.service';
+import { FocusTopic } from '../../../models/focus-topic.model';
+import { ProgramService } from '../../../services/program.service';
+import { Program } from '../../../models/program.model';
+import { ClassEntityService } from '../../../services/class-entity.service';
+import { ClassEntity } from '../../../models/class-entity.model';
+import { ProviderService } from '../../../services/provider.service';
+import { Provider } from '../../../models/provider.model';
+import { ProjectTypeService } from '../../../services/project-type.service';
+import { ProjectType } from '../../../models/project-type.model';
+import { ColorService } from '../../../services/color.service';
+import { Color } from '../../../models/color.model';
+import { ScheduleTypeService } from '../../../services/schedule-type.service';
+import { ScheduleType } from '../../../models/schedule-type.model';
 import { ActivatedRoute, Router } from '@angular/router';
-import { CommonModule } from '@angular/common';
+import { CommonModule, NgIf } from '@angular/common';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule, MAT_DATE_LOCALE, MAT_DATE_FORMATS, DateAdapter } from '@angular/material/core';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
-import { forkJoin, EMPTY, catchError } from 'rxjs';
+import { forkJoin, EMPTY, catchError, Subject, takeUntil } from 'rxjs';
+import { ErrorDisplayComponent } from '../../../shared/components/error-display/error-display.component';
 
 const MY_DATE_FORMAT = {
   parse: {
@@ -46,9 +47,16 @@ const MY_DATE_FORMAT = {
   }
 };
 
+/**
+ * Project Form Component
+ *
+ * This component provides a form for managing projects.
+ * It allows users to add new projects, view existing ones,
+ * and update existing projects.
+ */
 @Component({
   selector: 'app-project-form',
-  templateUrl: './project-form.component.html',
+  standalone: true,
   imports: [
     ReactiveFormsModule,
     MatFormFieldModule,
@@ -60,7 +68,10 @@ const MY_DATE_FORMAT = {
     MatDatepickerModule,
     MatNativeDateModule,
     MatSelectModule,
+    NgIf,
+    ErrorDisplayComponent
   ],
+  templateUrl: './project-form.component.html',
   styleUrls: ['./project-form.component.scss'],
   providers: [
     {
@@ -71,8 +82,7 @@ const MY_DATE_FORMAT = {
     { provide: MAT_DATE_FORMATS, useValue: MY_DATE_FORMAT },
   ]
 })
-
-export class ProjectFormComponent implements OnInit {
+export class ProjectFormComponent implements OnInit, OnDestroy {
   private readonly projectService = inject(ProjectService);
   private readonly stateService = inject(StateService);
   private readonly phaseService = inject(PhaseService);
@@ -84,8 +94,9 @@ export class ProjectFormComponent implements OnInit {
   private readonly colorService = inject(ColorService);
   private readonly scheduleTypeService = inject(ScheduleTypeService);
   private readonly route = inject(ActivatedRoute);
-  private router = inject(Router);
-  private fb: FormBuilder = inject(FormBuilder);
+  private readonly router = inject(Router);
+  private readonly fb: FormBuilder = inject(FormBuilder);
+  private readonly destroy$ = new Subject<void>();
 
   protected readonly AppState = AppState;
   projectForm!: FormGroup;
@@ -94,6 +105,7 @@ export class ProjectFormComponent implements OnInit {
   isViewMode = false;
   projectId: number | null = null;
   formTitle = 'Add Project';
+  errorMessage = 'Error loading project';
 
   states: State[] = [];
   phases: Phase[] = [];
@@ -105,9 +117,12 @@ export class ProjectFormComponent implements OnInit {
   colors: Color[] = [];
   scheduleTypes: ScheduleType[] = [];
 
-  ngOnInit() {
+  /**
+   * Initializes the component: sets up mode (add/edit/view),
+   * initializes the form, and loads data accordingly.
+   */
+  ngOnInit(): void {
     this.appState = AppState.Loading;
-
     const projectIdParam = this.route.snapshot.paramMap.get('id');
     this.isViewMode = this.route.snapshot.url.toString().includes("view");
     this.isEditMode = !!projectIdParam;
@@ -122,47 +137,68 @@ export class ProjectFormComponent implements OnInit {
     }
   }
 
-  private loadProject(id: number) {
-    this.projectService.getProject(id).subscribe({
-      next: (project: Project) => {
-        this.initializeForm(project);
-        this.loadReferenceData();
-      },
-      error: error => {
-        console.error('Error loading project', error);
-        this.appState = AppState.Error;
-      }
-    });
+  /**
+   * Cleans up subscriptions when the component is destroyed.
+   */
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
-  private initializeForm(project?: Project) {
+  /**
+   * Loads an existing project's data, initializes the form values,
+   * and then triggers loading of reference data.
+   * @param id The ID of the project to load.
+   */
+  private loadProject(id: number): void {
+    this.projectService.getProject(id)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (project: Project) => {
+          this.initializeForm(project);
+          this.loadReferenceData();
+        },
+        error: (error) => {
+          this.handleLoadingError(error, 'Error loading project');
+        }
+      });
+  }
+
+  /**
+   * Initializes the project form with structure and default values/validators.
+   * Disables fields based on current mode (edit/view).
+   */
+  private initializeForm(project?: Project): void {
     this.projectForm = this.fb.group({
-      idProject: [{ value: project?.idProject || null, disabled: this.isViewMode }],
-      created: [{ value: project?.created || null, disabled: this.isViewMode }],
-      id: [{ value: project?.id || '', disabled: this.isViewMode }, Validators.required],
-      name: [{ value: project?.name || '', disabled: this.isViewMode }, Validators.required],
-      owner: [{ value: project?.owner || '', disabled: this.isViewMode }, Validators.required],
-      startDate: [{ value: project?.startDate || '', disabled: this.isViewMode }, Validators.required],
-      endDate: [{ value: project?.endDate || '', disabled: this.isViewMode }, Validators.required],
-      strategic: [{ value: project?.strategic || false, disabled: this.isViewMode }],
-      effortDay: [{ value: project?.effortDay || 0, disabled: this.isViewMode }, Validators.required],
-      dayCost: [{ value: project?.dayCost || 0, disabled: this.isViewMode }, Validators.required],
-      budget: [{ value: project?.budget || 0, disabled: this.isViewMode }, Validators.required],
-      points: [{ value: project?.points || 0, disabled: this.isViewMode }],
-      progress: [{ value: project?.progress || 0, disabled: this.isViewMode }],
-      state: [{ value: project?.state?.idState || null, disabled: this.isViewMode }, Validators.required],
-      phase: [{ value: project?.phase?.idPhase || null, disabled: this.isViewMode }, Validators.required],
-      focusTopic: [{ value: project?.focusTopic?.idFocusTopic || null, disabled: this.isViewMode }, Validators.required],
-      program: [{ value: project?.program?.idProgram || null, disabled: this.isViewMode }],
-      projectClass: [{ value: project?.projectClass?.idClass || null, disabled: this.isViewMode }],
-      provider: [{ value: project?.provider?.idProvider || null, disabled: this.isViewMode }],
-      projectType: [{ value: project?.projectType?.idProjectType || null, disabled: this.isViewMode }],
-      color: [{ value: project?.color?.idColor || null, disabled: this.isViewMode }],
-      scheduleType: [{ value: project?.scheduleType?.idScheduleType || null, disabled: this.isViewMode }],
+      idProject: [{ value: project?.idProject ?? null, disabled: true }],
+      created: [{ value: project?.created ?? null, disabled: true }],
+      id: [{ value: project?.id ?? '', disabled: this.isViewMode }, Validators.required],
+      name: [{ value: project?.name ?? '', disabled: this.isViewMode }, Validators.required],
+      owner: [{ value: project?.owner ?? '', disabled: this.isViewMode }, Validators.required],
+      startDate: [{ value: project?.startDate ?? null, disabled: this.isViewMode }, Validators.required],
+      endDate: [{ value: project?.endDate ?? null, disabled: this.isViewMode }, Validators.required],
+      strategic: [{ value: project?.strategic ?? false, disabled: this.isViewMode }],
+      effortDay: [{ value: project?.effortDay ?? 0, disabled: this.isViewMode }, [Validators.required, Validators.min(0)]],
+      dayCost: [{ value: project?.dayCost ?? 0, disabled: this.isViewMode }, [Validators.required, Validators.min(0)]],
+      budget: [{ value: project?.budget ?? 0, disabled: this.isViewMode }, [Validators.required, Validators.min(0)]],
+      points: [{ value: project?.points ?? 0, disabled: this.isViewMode }, [Validators.min(0), Validators.max(30)]],
+      progress: [{ value: project?.progress ?? 0, disabled: this.isViewMode }, [Validators.min(0), Validators.max(100)]],
+      state: [{ value: project?.state?.idState ?? null, disabled: this.isViewMode }, Validators.required],
+      phase: [{ value: project?.phase?.idPhase ?? null, disabled: this.isViewMode }, Validators.required],
+      focusTopic: [{ value: project?.focusTopic?.idFocusTopic ?? null, disabled: this.isViewMode }, Validators.required],
+      program: [{ value: project?.program?.idProgram ?? null, disabled: this.isViewMode }],
+      projectClass: [{ value: project?.projectClass?.idClass ?? null, disabled: this.isViewMode }],
+      provider: [{ value: project?.provider?.idProvider ?? null, disabled: this.isViewMode }],
+      projectType: [{ value: project?.projectType?.idProjectType ?? null, disabled: this.isViewMode }],
+      color: [{ value: project?.color?.idColor ?? null, disabled: this.isViewMode }],
+      scheduleType: [{ value: project?.scheduleType?.idScheduleType ?? null, disabled: this.isViewMode }],
     });
   }
 
-  private loadReferenceData() {
+  /**
+   * Loads all reference data (dropdown values) needed for the form.
+   */
+  private loadReferenceData(): void {
     forkJoin({
       states: this.stateService.getStates(),
       phases: this.phaseService.getPhases(),
@@ -173,12 +209,15 @@ export class ProjectFormComponent implements OnInit {
       projectTypes: this.projectTypeService.getProjectTypes(),
       colors: this.colorService.getColors(),
       scheduleTypes: this.scheduleTypeService.getScheduleTypes()
-    }).pipe(
+    })
+    .pipe(
+      takeUntil(this.destroy$),
       catchError(error => {
-        this.handleError(error);
+        this.handleLoadingError(error, 'Error loading reference data');
         return EMPTY;
       })
-    ).subscribe(results => {
+    )
+    .subscribe(results => {
       this.states = results.states;
       this.phases = results.phases;
       this.focusTopics = results.focusTopics;
@@ -188,69 +227,100 @@ export class ProjectFormComponent implements OnInit {
       this.projectTypes = results.projectTypes;
       this.colors = results.colors;
       this.scheduleTypes = results.scheduleTypes;
+
       this.appState = AppState.Ready;
     });
   }
 
-  private handleError = (error: unknown) => {
-    console.error('Error loading data', error);
+  /**
+   * Handles errors that occur during data loading.
+   * @param error The error object.
+   * @param dataType A string describing the error.
+   */
+  private handleLoadingError(error: unknown, errorMessage: string): void {
+    this.errorMessage = errorMessage;
+    console.error(this.errorMessage, error);
     this.appState = AppState.Error;
   }
 
+  /**
+   * Handles form submission. Validates form, prepares data, and calls add or update service.
+   */
+  onSubmit(): void {
+    if (this.projectForm.invalid) {
+      return;
+    }
 
-  onSubmit() {
-    if (this.projectForm.valid) {
-      const projectData: Project = this.projectForm.value;
+    const formValues = this.projectForm.getRawValue();
 
-      projectData.color = this.colors[this.projectForm.get('color')?.value - 1];
-      projectData.scheduleType = this.scheduleTypes[this.projectForm.get('scheduleType')?.value - 1];
-      projectData.state = this.states[this.projectForm.get('state')?.value - 1] ?? this.states[0];
-      projectData.phase = this.phases[this.projectForm.get('phase')?.value - 1] ?? this.phases[0];
-      projectData.focusTopic = this.focusTopics[this.projectForm.get('focusTopic')?.value - 1] ?? this.focusTopics[0];
-      projectData.program = this.programs[this.projectForm.get('program')?.value - 1];
-      projectData.projectClass = this.classEntities[this.projectForm.get('projectClass')?.value - 1];
-      projectData.provider = this.providers[this.projectForm.get('provider')?.value - 1];
-      projectData.projectType = this.projectTypes[this.projectForm.get('projectType')?.value - 1];
+    const projectData: Partial<Project> = {
+      ...formValues,
+      state: this.states.find(s => s.idState === formValues.state) || null,
+      phase: this.phases.find(p => p.idPhase === formValues.phase) || null,
+      focusTopic: this.focusTopics.find(ft => ft.idFocusTopic === formValues.focusTopic) || null,
+      program: formValues.program ? this.programs.find(p => p.idProgram === formValues.program) : null,
+      projectClass: formValues.projectClass ? this.classEntities.find(c => c.idClass === formValues.projectClass) : null,
+      provider: formValues.provider ? this.providers.find(p => p.idProvider === formValues.provider) : null,
+      projectType: formValues.projectType ? this.projectTypes.find(pt => pt.idProjectType === formValues.projectType) : null,
+      color: formValues.color ? this.colors.find(c => c.idColor === formValues.color) : null,
+      scheduleType: formValues.scheduleType ? this.scheduleTypes.find(st => st.idScheduleType === formValues.scheduleType) : null,
+    };
 
-      const startDateLocal = new Date(projectData.startDate);
-      startDateLocal.setMinutes(startDateLocal.getMinutes() - startDateLocal.getTimezoneOffset());
-      projectData.startDate = startDateLocal.toISOString();
+    if (formValues.startDate) {
+      const startDate = new Date(formValues.startDate);
+      projectData.startDate = new Date(Date.UTC(startDate.getFullYear(), startDate.getMonth(), startDate.getDate())).toISOString();
+    }
+    if (formValues.endDate) {
+      const endDate = new Date(formValues.endDate);
+      projectData.endDate = new Date(Date.UTC(endDate.getFullYear(), endDate.getMonth(), endDate.getDate())).toISOString();
+    }
 
-      const endDateLocal = new Date(projectData.endDate);
-      endDateLocal.setMinutes(endDateLocal.getMinutes() - endDateLocal.getTimezoneOffset());
-      projectData.endDate = endDateLocal.toISOString();
+    if (this.isEditMode) {
 
-      if (this.isEditMode) {
-        this.projectService.updateProject(projectData).subscribe({
-          next: project => {
-            console.log('Project updated successfully', project);
-            this.router.navigate(['/manage-data'])
+      // update project
+      this.projectService.updateProject(projectData as Project)
+        .pipe(takeUntil(this.destroy$))
+        .subscribe({
+          next: (updatedProject: Project) => {
+            console.log('Project updated successfully', updatedProject);
+            this.router.navigate(['/manage-data']);
           },
-          error: error => {
-            console.error('Error updating project', error);
+          error: (error) => {
+            this.handleLoadingError(error, 'Error updating project');
           }
         });
-      } else {
-        this.projectService.addProject(projectData).subscribe({
-          next: project => {
-            console.log('Project created successfully', project);
+    } else {
+      delete projectData.idProject;
+      delete projectData.created;
+
+      // create project
+      this.projectService.addProject(projectData as Project)
+        .pipe(takeUntil(this.destroy$))
+        .subscribe({
+          next: (newProject: Project) => {
+            console.log('Project created successfully', newProject);
             this.projectForm.reset();
-            this.router.navigate(['/manage-data'])
+            this.router.navigate(['/manage-data']);
           },
-          error: error => {
-            console.error('Error creating project', error);
+          error: (error) => {
+            this.handleLoadingError(error, 'Error creating project');
           }
         });
-      }
     }
   }
 
+  /**
+   * Handles the Escape key press to navigate back from the form.
+   */
   @HostListener('document:keydown.escape', ['$event'])
-  onEscapePressed() {
+  onEscapePressed(): void {
     this.onCancel();
   }
 
-  onCancel() {
+  /**
+   * Navigates back from the form based on the current mode.
+   */
+  onCancel(): void {
     if (this.isEditMode) {
       this.router.navigate(['/manage-data']);
     } else {

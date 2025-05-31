@@ -1,0 +1,19 @@
+<div class="error-container">
+  <mat-card class="error-card">
+    <mat-card-content>
+      <div class="error-content">
+        <mat-icon class="error-icon" color="warn">error_outline</mat-icon>
+        <div class="error-details">
+          <h3 class="error-title">Something went wrong</h3>
+          <p class="error-message">{{ errorMessage }}</p>
+        </div>
+      </div>
+      <div class="error-actions" *ngIf="showBackButton">
+        <button mat-raised-button color="primary" (click)="onBackClick()">
+          <mat-icon>arrow_back</mat-icon>
+          Go Back
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

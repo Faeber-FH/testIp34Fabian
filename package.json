@@ -2,10 +2,12 @@
   "name": "itstrategycontrolling-frontend",
   "version": "0.0.0",
   "scripts": {
-    "start": "ng serve",
-    "build": "ng build --configuration=production --output-path=dist",
-    "build:dev": "ng build --configuration=development",
-    "lint": "ng lint"
+    "start": "nx serve",
+    "build": "nx build --configuration=production --output-path=dist",
+    "build:dev": "nx build --configuration=development",
+    "test": "nx test",
+    "test:watch": "nx test --watch",
+    "lint": "nx lint"
   },
   "private": true,
   "dependencies": {
@@ -16,7 +18,7 @@
     "@angular/core": "^19.2.0",
     "@angular/forms": "^19.2.0",
     "@angular/material": "^19.2.11",
-    "@angular/material-moment-adapter": "^19.2.14",
+    "@angular/material-moment-adapter": "^19.2.16",
     "@angular/platform-browser": "^19.2.0",
     "@angular/platform-browser-dynamic": "^19.2.0",
     "@angular/router": "^19.2.0",
@@ -26,8 +28,13 @@
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "^19.2.3",
+    "@angular-devkit/core": "^19.2.3",
+    "@angular-devkit/schematics": "^19.2.3",
     "@angular/cli": "^19.2.3",
     "@angular/compiler-cli": "^19.2.0",
+    "@nx/angular": "21.1.2",
+    "@nx/workspace": "21.1.2",
+    "@schematics/angular": "^19.2.3",
     "@types/jasmine": "~5.1.0",
     "angular-eslint": "19.3.0",
     "eslint": "^9.23.0",
@@ -37,6 +44,7 @@
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
+    "nx": "21.1.2",
     "typescript": "~5.7.2",
     "typescript-eslint": "8.27.0"
   }
