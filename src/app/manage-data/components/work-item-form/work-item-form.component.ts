@@ -118,8 +118,9 @@ export class WorkItemFormComponent implements OnInit, OnDestroy {
       );
 
       if (!workItemTypeSegment) {
-        this.setErrorState('work item type', new Error(`Unrecognized Work Item Type in URL: "${url}"`));
-        throw new Error(`Unrecognized Work Item Type in URL: "${url}"`);
+        const error = new Error(`Unrecognized Work Item Type in URL: "${url}"`);
+        this.setErrorState('work item type', error);
+        throw error;
       }
 
       const type = workItemTypeSegment as WorkItemType;
@@ -269,7 +270,7 @@ export class WorkItemFormComponent implements OnInit, OnDestroy {
     const selectedCategory = this.categories.find(c => c.idCategory === formValues.category);
 
     if (!selectedFocusTopic || !selectedState || !selectedCategory) {
-      this.setErrorState('preparing work item', new Error('Required reference data not found'));
+      this.setErrorState('work item preparation', new Error('Required reference data not found'));
       return null;
     }
 

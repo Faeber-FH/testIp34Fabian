@@ -71,7 +71,7 @@ export class TrackFormComponent implements OnInit, OnDestroy {
       this.formTitle = this.isViewMode ? 'View Progress' : 'Update Progress';
       this.loadProject(this.projectId);
     } else {
-      this.handleLoadingError(new Error('No project ID provided'), 'project ID');
+      this.handleLoadingError(new Error('No project ID provided'), 'Error loading project ID');
     }
   }
 
@@ -96,7 +96,7 @@ export class TrackFormComponent implements OnInit, OnDestroy {
           this.loadReferenceData();
         },
         error: (error) => {
-          this.handleLoadingError(error, 'project');
+          this.handleLoadingError(error, 'Error loading project');
         }
       });
   }
@@ -126,7 +126,7 @@ export class TrackFormComponent implements OnInit, OnDestroy {
     .pipe(
       takeUntil(this.destroy$),
       catchError(error => {
-        this.handleLoadingError(error, 'reference data');
+        this.handleLoadingError(error, 'Error loading reference data');
         return EMPTY;
       })
     )
@@ -138,12 +138,12 @@ export class TrackFormComponent implements OnInit, OnDestroy {
   }
 
   /**
-   * Centralized error handler for data loading operations.
+   * Handles errors that occur during data loading.
    * @param error The error object.
-   * @param dataType Description of the data type being loaded.
+   * @param dataType A string describing the error.
    */
-  private handleLoadingError(error: unknown, dataType: string): void {
-    this.errorMessage = `Error loading ${dataType}`;
+  private handleLoadingError(error: unknown, errorMessage: string): void {
+    this.errorMessage = errorMessage;
     console.error(this.errorMessage, error);
     this.appState = AppState.Error;
   }
@@ -163,9 +163,8 @@ export class TrackFormComponent implements OnInit, OnDestroy {
     const selectedPhase = this.phases.find(p => p.idPhase === formValues.phase);
 
     if (!selectedState || !selectedPhase) {
-      this.errorMessage = 'Selected state or phase not found. Cannot submit.';
-      console.error(this.errorMessage);
-      this.appState = AppState.Error;
+      this.handleLoadingError(new Error('Selected state or phase not found. Cannot submit.'),
+      'Error submitting project progress');
       return;
     }
 
@@ -184,9 +183,7 @@ export class TrackFormComponent implements OnInit, OnDestroy {
           this.router.navigate(['/track-progress']);
         },
         error: (error) => {
-          this.errorMessage = 'Error updating project progress';
-          console.error(this.errorMessage, error);
-          this.appState = AppState.Error;
+          this.handleLoadingError(error, 'Error updating project progress');
         }
       });
   }

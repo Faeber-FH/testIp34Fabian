@@ -93,9 +93,7 @@ export class ActionFieldFormComponent implements OnInit, OnDestroy {
           this.initializeForm(actionField);
         },
         error: (error) => {
-          this.errorMessage = 'Error loading Action Field';
-          console.error(this.errorMessage, error);
-          this.appState = AppState.Error;
+          this.handleLoadingError(error, 'Error loading Action Field');
         }
       });
   }
@@ -112,6 +110,17 @@ export class ActionFieldFormComponent implements OnInit, OnDestroy {
       goal: [{value: actionField?.goal ?? '', disabled: this.isViewMode}, Validators.required]
     });
     this.appState = AppState.Ready;
+  }
+
+  /**
+   * Handles errors that occur during data loading.
+   * @param error The error object.
+   * @param dataType A string describing the error.
+   */
+  private handleLoadingError(error: unknown, errorMessage: string): void {
+    this.errorMessage = errorMessage;
+    console.error(this.errorMessage, error);
+    this.appState = AppState.Error;
   }
 
   /**
@@ -132,9 +141,7 @@ export class ActionFieldFormComponent implements OnInit, OnDestroy {
               this.router.navigate(['/manage-data']);
             },
             error: error => {
-              this.errorMessage = 'Error updating action field';
-              console.error(this.errorMessage, error);
-              this.appState = AppState.Error;
+              this.handleLoadingError(error, 'Error updating action field');
             }
           });
       } else {
@@ -147,9 +154,7 @@ export class ActionFieldFormComponent implements OnInit, OnDestroy {
               this.router.navigate(['/manage-data']);
             },
             error: (error) => {
-              this.errorMessage = 'Error creating action field';
-              console.error(this.errorMessage, error);
-              this.appState = AppState.Error;
+              this.handleLoadingError(error, 'Error creating action field');
             }
           });
       }

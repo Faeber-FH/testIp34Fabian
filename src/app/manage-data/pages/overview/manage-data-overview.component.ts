@@ -153,9 +153,7 @@ export class ManageDataOverviewComponent implements OnInit {
         this.appState = AppState.Ready;
       },
       error: (error) => {
-        this.errorMessage = 'Error loading data';
-        console.error(this.errorMessage, error);
-        this.appState = AppState.Error;
+        this.handleLoadingError(error, 'Error loading data');
       }
     });
   }
@@ -219,9 +217,7 @@ export class ManageDataOverviewComponent implements OnInit {
             this.ngOnInit();
           },
           error: (error) => {
-            this.errorMessage = 'Error deleting action field';
-            console.error(this.errorMessage, error);
-            this.appState = AppState.Error;
+            this.handleLoadingError(error, 'Error deleting action field');
           }
         });
         break;
@@ -231,9 +227,7 @@ export class ManageDataOverviewComponent implements OnInit {
             this.ngOnInit();
           },
           error: (error) => {
-            this.errorMessage = 'Error deleting focus topic';
-            console.error(this.errorMessage, error);
-            this.appState = AppState.Error;
+            this.handleLoadingError(error, 'Error deleting focus topic');
           }
         });
         break;
@@ -243,9 +237,7 @@ export class ManageDataOverviewComponent implements OnInit {
             this.ngOnInit();
           },
           error: (error) => {
-            this.errorMessage = 'Error deleting program';
-            console.error(this.errorMessage, error);
-            this.appState = AppState.Error;
+            this.handleLoadingError(error, 'Error deleting program');
           }
         });
         break;
@@ -257,9 +249,7 @@ export class ManageDataOverviewComponent implements OnInit {
             this.ngOnInit();
           },
           error: (error) => {
-            this.errorMessage = 'Error deleting work item';
-            console.error(this.errorMessage, error);
-            this.appState = AppState.Error;
+            this.handleLoadingError(error, 'Error deleting work item');
           }
         });
         break;
@@ -269,9 +259,7 @@ export class ManageDataOverviewComponent implements OnInit {
             this.ngOnInit();
           },
           error: (error) => {
-            this.errorMessage = 'Error deleting project';
-            console.error(this.errorMessage, error);
-            this.appState = AppState.Error;
+            this.handleLoadingError(error, 'Error deleting project');
           }
         });
         break;
@@ -351,6 +339,17 @@ export class ManageDataOverviewComponent implements OnInit {
         console.error(`View not implemented for type: ${item.type}`);
         break;
     }
+  }
+
+  /**
+   * Handles errors that occur during data loading.
+   * @param error The error object.
+   * @param dataType A string describing the error.
+   */
+  private handleLoadingError(error: unknown, errorMessage: string): void {
+    this.errorMessage = errorMessage;
+    console.error(this.errorMessage, error);
+    this.appState = AppState.Error;
   }
 }
 

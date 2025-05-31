@@ -159,8 +159,7 @@ export class ProjectFormComponent implements OnInit, OnDestroy {
           this.loadReferenceData();
         },
         error: (error) => {
-          this.errorMessage = 'Error loading project';
-          this.handleLoadingError(error, 'project');
+          this.handleLoadingError(error, 'Error loading project');
         }
       });
   }
@@ -214,7 +213,7 @@ export class ProjectFormComponent implements OnInit, OnDestroy {
     .pipe(
       takeUntil(this.destroy$),
       catchError(error => {
-        this.handleLoadingError(error, 'reference data');
+        this.handleLoadingError(error, 'Error loading reference data');
         return EMPTY;
       })
     )
@@ -234,12 +233,12 @@ export class ProjectFormComponent implements OnInit, OnDestroy {
   }
 
   /**
-   * Centralized error handler for data loading operations.
-   * @param error The error object from the failed observable.
-   * @param dataType A string describing the type of data that failed to load.
+   * Handles errors that occur during data loading.
+   * @param error The error object.
+   * @param dataType A string describing the error.
    */
-  private handleLoadingError(error: unknown, dataType: string): void {
-    this.errorMessage = `Error loading ${dataType}`;
+  private handleLoadingError(error: unknown, errorMessage: string): void {
+    this.errorMessage = errorMessage;
     console.error(this.errorMessage, error);
     this.appState = AppState.Error;
   }
@@ -287,9 +286,7 @@ export class ProjectFormComponent implements OnInit, OnDestroy {
             this.router.navigate(['/manage-data']);
           },
           error: (error) => {
-            this.errorMessage = 'Error updating project';
-            console.error(this.errorMessage, error);
-            this.appState = AppState.Error;
+            this.handleLoadingError(error, 'Error updating project');
           }
         });
     } else {
@@ -306,9 +303,7 @@ export class ProjectFormComponent implements OnInit, OnDestroy {
             this.router.navigate(['/manage-data']);
           },
           error: (error) => {
-            this.errorMessage = 'Error creating project';
-            console.error(this.errorMessage, error);
-            this.appState = AppState.Error;
+            this.handleLoadingError(error, 'Error creating project');
           }
         });
     }

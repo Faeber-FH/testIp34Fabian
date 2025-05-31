@@ -91,7 +91,7 @@ export class FocusTopicFormComponent implements OnInit, OnDestroy {
           this.appState = AppState.Ready;
         },
         error: (error) => {
-          this.handleLoadingError(error, 'reference data');
+          this.handleLoadingError(error, 'Error loading reference data');
         }
       });
   }
@@ -106,9 +106,7 @@ export class FocusTopicFormComponent implements OnInit, OnDestroy {
         this.initializeForm(focusTopic);
       },
       error: (error) => {
-        this.errorMessage = 'Error loading focus topic';
-        console.error(this.errorMessage, error);
-        this.appState = AppState.Error;
+        this.handleLoadingError(error, 'Error loading focus topic');
       }
     });
   }
@@ -137,10 +135,10 @@ export class FocusTopicFormComponent implements OnInit, OnDestroy {
   /**
    * Handles errors that occur during data loading.
    * @param error The error object.
-   * @param dataType A string describing the type of data that failed to load.
+   * @param dataType A string describing the error.
    */
-  private handleLoadingError(error: unknown, dataType: string): void {
-    this.errorMessage = `Error loading ${dataType}`;
+  private handleLoadingError(error: unknown, errorMessage: string): void {
+    this.errorMessage = errorMessage;
     console.error(this.errorMessage, error);
     this.appState = AppState.Error;
   }
@@ -158,8 +156,7 @@ export class FocusTopicFormComponent implements OnInit, OnDestroy {
     const selectedActionField = this.actionFields.find(af => af.idActionField === formValues.actionField);
 
     if (!selectedActionField) {
-      console.error('Selected Action Field not found. This should not happen if data is loaded correctly.');
-      this.appState = AppState.Error;
+      this.handleLoadingError(new Error('Selected Action Field not found'), 'Selected Action Field not found');
       return;
     }
 
@@ -184,9 +181,7 @@ export class FocusTopicFormComponent implements OnInit, OnDestroy {
             this.router.navigate(['/manage-data']);
           },
           error: (error) => {
-            this.errorMessage = 'Error updating focus topic';
-            console.error(this.errorMessage, error);
-            this.appState = AppState.Error;
+            this.handleLoadingError(error, 'Error updating focus topic');
           }
         });
     } else {
@@ -202,9 +197,7 @@ export class FocusTopicFormComponent implements OnInit, OnDestroy {
             this.router.navigate(['/manage-data']);
           },
           error: (error) => {
-            this.errorMessage = 'Error creating focus topic';
-            console.error(this.errorMessage, error);
-            this.appState = AppState.Error;
+            this.handleLoadingError(error, 'Error creating focus topic');
           }
         });
     }
