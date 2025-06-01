@@ -47,7 +47,7 @@ export const routes: Routes = [
       { path: 'track-progress', component: TrackProgressOverviewComponent },
       { path: 'track-progress/update/:id', component: TrackFormComponent },
       { path: 'track-progress/view/:id', component: TrackFormComponent },
-      { path: 'manage-visualizations', component: ManageVisualizationsOverviewComponent }
+      { path: 'manage-dashboards', component: ManageVisualizationsOverviewComponent }
   ]},
   { path: '**', component: NotFoundComponent }
 ];

@@ -1,92 +1,105 @@
-<div class="add-visualization-container">
-  <!-- Header with Cancel Button -->
-  <div class="screen-header">
-    <button mat-raised-button color="primary" (click)="onCancel()" class="cancel-button">
-      <mat-icon>arrow_back</mat-icon>
-      Cancel
-    </button>
-  </div>
-  
-  <!-- Title -->
-  <div class="screen-title">
-    <h2>Visualization for {{ title }}</h2>
-  </div>
-
-  <!-- Show no projects message if no projects available -->
-  <div *ngIf="!hasProjects" class="no-projects-message">
-    <div class="message-content">
-      <h3>No Projects Available</h3>
-      <p>There are currently no projects available for the selected topic.</p>
-      <p class="hint">Please go back and select a different topic that contains projects.</p>
-    </div>
-  </div>
-
-  <!-- Show attribute selection only if projects are available -->
-  <div *ngIf="hasProjects" class="attribute-selection-section">
-    <div class="attribute-selection-label">
-      <span>Select Project Attribute:</span>
-    </div>
-    <form [formGroup]="visualizationForm" class="attribute-selection-container">
-      <mat-form-field appearance="outline" class="dropdown-field">
-        <mat-label>Project Attribute</mat-label>
-        <mat-select formControlName="selectedProjectAttribute">
-          <mat-option *ngFor="let attribute of projectAttributes" [value]="attribute">
-            {{ formatAttributeName(attribute) }}
-          </mat-option>
-        </mat-select>
-      </mat-form-field>
-    </form>
-  </div>
-
-  <!-- Chart Display Area -->
-  <div *ngIf="hasProjects" class="chart-display-area">
-    <div *ngIf="isLoadingChartData" class="loading-indicator">
-      <p>Loading visualization data...</p>
-    </div>
-
-    <!-- Pie Chart -->
-    <div *ngIf="!isLoadingChartData && showPieChart && chartLabels.length > 0 && chartValues.length > 0" class="chart-container">
-      <app-pie-chart [data]="chartValues" [labels]="chartLabels"></app-pie-chart>
-    </div>
-    <div *ngIf="!isLoadingChartData && showPieChart && chartLabels.length === 0">
-      <p class="no-data-message">No data available to display the Pie Chart for the current selection.</p>
-    </div>
-
-    <!-- String List -->
-    <div *ngIf="!isLoadingChartData && showList && listItems.length > 0" class="visualization-item-container list-visualization-container">
-      <app-string-list [items]="listItems" [listTitle]="formatAttributeName(visualizationForm.get('selectedProjectAttribute')?.value || '')"></app-string-list>
-    </div>
-    <div *ngIf="!isLoadingChartData && showList && listItems.length === 0" class="visualization-item-container no-data-message">
-      <p>No data to display in the list for the current selection.</p>
-    </div>
-
-    <!-- Bar Chart -->
-    <div *ngIf="!isLoadingChartData && showBarChart && barChartLabels.length > 0 && barChartValues.length > 0" class="chart-container">
-      <app-bar-chart
-          [data]="barChartValues"
-          [labels]="barChartLabels"
-          [xAxisLabel]="barChartXAxisLabel"
-          [yAxisLabel]="barChartYAxisLabel">
-      </app-bar-chart>
-    </div>
-    <div *ngIf="!isLoadingChartData && showBarChart && (barChartLabels.length === 0 || barChartValues.length === 0)">
-      <p class="no-data-message">No data available to display the Bar Chart for the current selection.</p>
-    </div>
-
-    <!-- No data message when no attribute is selected -->
-    <div *ngIf="!isLoadingChartData && !showPieChart && !showList && !showBarChart && !visualizationForm.get('selectedProjectAttribute')?.value" class="no-data-message ready-message">
-      <div class="message-content">
-        <h4>Ready to Visualize</h4>
-        <p>Please select a project attribute from the dropdown above to create a visualization.</p>
-      </div>
+<div class="visualization-container">
+  <div class="visualization-screen">
+    <!-- Header with Cancel Button -->
+    <div class="header-section">
+      <button mat-button (click)="onCancel()" class="back-button">
+        <mat-icon>arrow_back</mat-icon>
+        Back
+      </button>
     </div>
     
-    <!-- No data message when attribute is selected but no data available -->
-    <div *ngIf="!isLoadingChartData && !showPieChart && !showList && !showBarChart && visualizationForm.get('selectedProjectAttribute')?.value" class="no-data-message">
-      <div class="message-content">
-        <h4>No Data Available</h4>
+    <div class="content-wrapper">
+      <!-- Title -->
+      <h1 class="page-title">{{ title }}</h1>
+      <p class="page-subtitle">Create a visualization by selecting an attribute</p>
+
+      <!-- Show no data message if no data available -->
+      <div *ngIf="!hasData" class="no-data-card">
+        <mat-icon class="warning-icon">warning</mat-icon>
+        <h3>No {{ dataType === 'project' ? 'Projects' : getWorkItemLabel() }} Available</h3>
+        <p>There are currently no {{ dataType === 'project' ? 'projects' : getWorkItemLabel().toLowerCase() }} available for the selected topic.</p>
+        <p class="hint-text">Please go back and select a different topic that contains {{ dataType === 'project' ? 'projects' : getWorkItemLabel().toLowerCase() }}.</p>
+      </div>
+
+      <!-- Show attribute selection only if data is available -->
+      <div *ngIf="hasData" class="form-container">
+        <form [formGroup]="visualizationForm" class="visualization-form">
+          <div class="form-section">
+            <h3 class="section-title">Select Attribute to Visualize</h3>
+            <mat-form-field appearance="fill" class="dropdown-field">
+              <mat-label>Choose {{ dataType === 'project' ? 'Project' : getWorkItemLabel() }} Attribute</mat-label>
+              <mat-select formControlName="selectedProjectAttribute">
+                <mat-option *ngFor="let attribute of currentAttributes" [value]="attribute">
+                  {{ formatAttributeName(attribute) }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+        </form>
+      </div>
+
+      <!-- Chart Display Area -->
+      <div *ngIf="hasData && visualizationForm.get('selectedProjectAttribute')?.value" class="visualization-section">
+        <div *ngIf="isLoadingChartData" class="loading-container">
+          <mat-spinner diameter="40"></mat-spinner>
+          <p>Generating visualization...</p>
+        </div>
+
+        <!-- Pie Chart -->
+        <div *ngIf="!isLoadingChartData && showPieChart" class="chart-card">
+          <div *ngIf="chartLabels.length > 0 && chartValues.length > 0">
+            <h3 class="chart-title">Distribution by {{ formatAttributeName(visualizationForm.get('selectedProjectAttribute')?.value || '') }}</h3>
+            <app-pie-chart [data]="chartValues" [labels]="chartLabels"></app-pie-chart>
+          </div>
+          <div *ngIf="chartLabels.length === 0" class="empty-state">
+            <mat-icon>pie_chart</mat-icon>
+            <p>No data available for pie chart visualization</p>
+          </div>
+        </div>
+
+        <!-- String List -->
+        <div *ngIf="!isLoadingChartData && showList" class="chart-card">
+          <div *ngIf="listItems.length > 0">
+            <app-string-list [items]="listItems" [listTitle]="formatAttributeName(visualizationForm.get('selectedProjectAttribute')?.value || '')"></app-string-list>
+          </div>
+          <div *ngIf="listItems.length === 0" class="empty-state">
+            <mat-icon>list</mat-icon>
+            <p>No data available for list visualization</p>
+          </div>
+        </div>
+
+        <!-- Bar Chart -->
+        <div *ngIf="!isLoadingChartData && showBarChart" class="chart-card">
+          <div *ngIf="barChartLabels.length > 0 && barChartValues.length > 0">
+            <h3 class="chart-title">{{ formatAttributeName(visualizationForm.get('selectedProjectAttribute')?.value || '') }} Comparison</h3>
+            <app-bar-chart
+                [data]="barChartValues"
+                [labels]="barChartLabels"
+                [xAxisLabel]="barChartXAxisLabel"
+                [yAxisLabel]="barChartYAxisLabel">
+            </app-bar-chart>
+          </div>
+          <div *ngIf="barChartLabels.length === 0 || barChartValues.length === 0" class="empty-state">
+            <mat-icon>bar_chart</mat-icon>
+            <p>No data available for bar chart visualization</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Info message when no attribute is selected -->
+      <div *ngIf="hasData && !visualizationForm.get('selectedProjectAttribute')?.value" class="info-card">
+        <mat-icon>info</mat-icon>
+        <h3>Select an Attribute</h3>
+        <p>Choose {{ dataType === 'project' ? 'a project' : getWorkItemLabelIndefinite() }} attribute from the dropdown above to generate a visualization.</p>
+      </div>
+
+      <!-- No data message when attribute is selected but no visualization available -->
+      <div *ngIf="hasData && visualizationForm.get('selectedProjectAttribute')?.value && !isLoadingChartData && !showPieChart && !showList && !showBarChart" class="no-data-card">
+        <mat-icon>warning</mat-icon>
+        <h3>No Data Available</h3>
         <p>No data available for the selected attribute <strong>"{{ formatAttributeName(visualizationForm.get('selectedProjectAttribute')?.value || '') }}"</strong>.</p>
-        <p class="hint">Try selecting a different attribute or verify that projects contain data for this attribute.</p>
+        <p class="hint-text">Try selecting a different attribute or verify that {{ dataType === 'project' ? 'projects' : getWorkItemLabel().toLowerCase() }} contain data for this attribute.</p>
       </div>
     </div>
   </div>

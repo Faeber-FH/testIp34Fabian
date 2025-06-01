@@ -5,9 +5,11 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { Project } from '../../../models/project.model';
+import { WorkItem } from '../../../models/work-item.model';
 import { PieChartComponent } from '../pie-chart/pie-chart.component';
 import { StringListComponent } from '../string-list/string-list.component';
 import { BarChartComponent } from '../bar-chart/bar-chart.component';
@@ -24,6 +26,7 @@ import { BarChartComponent } from '../bar-chart/bar-chart.component';
     MatSelectModule,
     MatButtonModule,
     MatIconModule,
+    MatProgressSpinnerModule,
     PieChartComponent,
     StringListComponent,
     BarChartComponent
@@ -34,7 +37,10 @@ export class AddVisualizationComponent implements OnInit, OnDestroy {
   private readonly destroy$ = new Subject<void>();
 
   @Input() projects: Project[] = [];
+  @Input() workItems: WorkItem[] = [];
+  @Input() dataType: 'project' | 'workItem' = 'project';
   @Input() title = '';
+  @Input() workItemCategory?: string;
   @Output() cancelVisualization = new EventEmitter<void>();
 
   visualizationForm!: FormGroup;
@@ -42,6 +48,10 @@ export class AddVisualizationComponent implements OnInit, OnDestroy {
     'name', 'description', 'owner', 'created', 'startDate', 'endDate', 'strategic',
     'effortDay', 'dayCost', 'budget', 'points', 'progress',
     'state', 'phase', 'focusTopic', 'program', 'projectClass', 'provider', 'projectType', 'color', 'scheduleType'
+  ];
+  workItemAttributes: string[] = [
+    'identifier', 'name', 'description', 'owner', 'progress', 'points',
+    'state', 'focusTopic', 'category'
   ];
 
   chartLabels: string[] = [];
@@ -78,7 +88,7 @@ export class AddVisualizationComponent implements OnInit, OnDestroy {
         takeUntil(this.destroy$)
       ).subscribe((selectedAttribute) => {
         // Generate visualization when an attribute is selected
-        if (selectedAttribute && this.projects.length > 0) {
+        if (selectedAttribute && this.hasData) {
           this.generateVisualization();
         } else if (!selectedAttribute) {
           // Clear visualizations when no attribute is selected
@@ -91,13 +101,13 @@ export class AddVisualizationComponent implements OnInit, OnDestroy {
   /**
    * Determines the appropriate visualization type based on the attribute type.
    * @param attribute - The attribute name.
-   * @param sampleProject - A sample project to check the attribute type.
+   * @param sampleItem - A sample item to check the attribute type.
    * @returns 'string' for string attributes, 'number' for numeric attributes, 'reference' for object references.
    */
-  private getAttributeType(attribute: string, sampleProject: Project | null): 'string' | 'number' | 'reference' | 'unknown' {
-    if (!sampleProject) return 'unknown';
+  private getAttributeType(attribute: string, sampleItem: Project | WorkItem | null): 'string' | 'number' | 'reference' | 'unknown' {
+    if (!sampleItem) return 'unknown';
 
-    const value = sampleProject[attribute as keyof Project];
+    const value = sampleItem[attribute as keyof (Project | WorkItem)];
 
     if (value === null || value === undefined) return 'unknown';
 
@@ -124,27 +134,27 @@ export class AddVisualizationComponent implements OnInit, OnDestroy {
    * Generates visualization based on selected attribute.
    */
   private generateVisualization(): void {
-    const selectedProjectAttribute = this.visualizationForm.get('selectedProjectAttribute')?.value;
-    if (!selectedProjectAttribute || this.projects.length === 0) {
+    const selectedAttribute = this.visualizationForm.get('selectedProjectAttribute')?.value;
+    if (!selectedAttribute || !this.hasData) {
       return;
     }
 
     this.resetAllVisualizations();
     this.isLoadingChartData = true;
 
-    // Use the provided projects directly instead of making API call
-    const sampleProject = this.projects[0];
-    const attributeType = this.getAttributeType(selectedProjectAttribute, sampleProject);
+    const data = this.getCurrentData();
+    const sampleItem = data[0];
+    const attributeType = this.getAttributeType(selectedAttribute, sampleItem);
 
     switch (attributeType) {
       case 'string':
-        this.visualizeStringAttribute(this.projects, selectedProjectAttribute);
+        this.visualizeStringAttribute(data, selectedAttribute);
         break;
       case 'number':
-        this.visualizeNumberAttribute(this.projects, selectedProjectAttribute);
+        this.visualizeNumberAttribute(data, selectedAttribute);
         break;
       case 'reference':
-        this.visualizeReferenceAttribute(this.projects, selectedProjectAttribute);
+        this.visualizeReferenceAttribute(data, selectedAttribute);
         break;
       default:
         this.isLoadingChartData = false;
@@ -168,21 +178,42 @@ export class AddVisualizationComponent implements OnInit, OnDestroy {
 
   /**
    * Visualizes string attributes using the string-list component.
-   * @param projects - The filtered projects.
+   * @param items - The filtered items.
    * @param attribute - The attribute name.
    */
-  private visualizeStringAttribute(projects: Project[], attribute: string): void {
-    this.listItems = projects.map(p => {
-      const value = p[attribute as keyof Project];
+  private visualizeStringAttribute(items: (Project | WorkItem)[], attribute: string): void {
+    this.listItems = items.map(item => {
+      const value = item[attribute as keyof (Project | WorkItem)];
+      
+      // Handle boolean values
       if (typeof value === 'boolean') {
         return value ? 'Yes' : 'No';
       }
+      
+      // Handle null/undefined
       if (value === null || value === undefined) {
         return 'N/A';
       }
-      if (typeof value === 'string' || typeof value === 'number') {
+      
+      // Handle date formatting
+      if (typeof value === 'string') {
+        // Format dates for startDate and endDate (YYYY-MM-DD)
+        if ((attribute === 'startDate' || attribute === 'endDate') && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
+          return this.formatDateEuropean(value);
+        }
+        
+        // Format datetime for created field (ISO format)
+        if (attribute === 'created' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/.test(value)) {
+          return this.formatDateTimeEuropean(value);
+        }
+        
+        return value;
+      }
+      
+      if (typeof value === 'number') {
         return value.toString();
       }
+      
       return 'N/A';
     });
 
@@ -194,21 +225,21 @@ export class AddVisualizationComponent implements OnInit, OnDestroy {
 
   /**
    * Visualizes number attributes using the bar-chart component.
-   * @param projects - The filtered projects.
+   * @param items - The filtered items.
    * @param attribute - The attribute name.
    */
-  private visualizeNumberAttribute(projects: Project[], attribute: string): void {
-    const projectsWithValue = projects.filter(p => {
-      const value = p[attribute as keyof Project];
-      return typeof value === 'number' && value !== undefined && p.name;
+  private visualizeNumberAttribute(items: (Project | WorkItem)[], attribute: string): void {
+    const itemsWithValue = items.filter(item => {
+      const value = item[attribute as keyof (Project | WorkItem)];
+      return typeof value === 'number' && value !== undefined && item.name;
     });
 
-    this.barChartLabels = projectsWithValue.map(p => p.name);
-    this.barChartValues = projectsWithValue.map(p => {
-      const value = p[attribute as keyof Project];
+    this.barChartLabels = itemsWithValue.map(item => item.name);
+    this.barChartValues = itemsWithValue.map(item => {
+      const value = item[attribute as keyof (Project | WorkItem)];
       return value as number;
     });
-    this.barChartXAxisLabel = 'Project Name';
+    this.barChartXAxisLabel = this.dataType === 'project' ? 'Project Name' : 'Work Item Name';
     this.barChartYAxisLabel = this.formatAttributeName(attribute);
 
     if (this.barChartLabels.length > 0) {
@@ -219,12 +250,12 @@ export class AddVisualizationComponent implements OnInit, OnDestroy {
 
   /**
    * Visualizes reference attributes using the pie-chart component.
-   * @param projects - The filtered projects.
+   * @param items - The filtered items.
    * @param attribute - The attribute name.
    */
-  private visualizeReferenceAttribute(projects: Project[], attribute: string): void {
-    const groupedData = projects.reduce((acc, project) => {
-      const value = project[attribute as keyof Project];
+  private visualizeReferenceAttribute(items: (Project | WorkItem)[], attribute: string): void {
+    const groupedData = items.reduce((acc, item) => {
+      const value = item[attribute as keyof (Project | WorkItem)];
       let groupName = 'Undefined';
 
       if (value && typeof value === 'object' && value !== null) {
@@ -282,9 +313,89 @@ export class AddVisualizationComponent implements OnInit, OnDestroy {
   }
 
   /**
+   * Gets the current data array based on dataType.
+   */
+  private getCurrentData(): (Project | WorkItem)[] {
+    return this.dataType === 'project' ? this.projects : this.workItems;
+  }
+
+  /**
+   * Gets the current attributes based on dataType.
+   */
+  get currentAttributes(): string[] {
+    return this.dataType === 'project' ? this.projectAttributes : this.workItemAttributes;
+  }
+
+  /**
+   * Checks if there is data available.
+   */
+  get hasData(): boolean {
+    const data = this.getCurrentData();
+    return data && data.length > 0;
+  }
+
+  /**
    * Checks if there are projects available.
    */
   get hasProjects(): boolean {
     return this.projects && this.projects.length > 0;
+  }
+
+  /**
+   * Gets the work item label based on the title.
+   */
+  getWorkItemLabel(): string {
+    if (this.title.includes('Task')) return 'Tasks';
+    if (this.title.includes('Deferred Topic')) return 'Deferred Topics';
+    if (this.title.includes('Initiative')) return 'Initiatives';
+    return 'Work Items';
+  }
+
+  /**
+   * Gets the work item label with indefinite article.
+   */
+  getWorkItemLabelIndefinite(): string {
+    if (this.title.includes('Task')) return 'a task';
+    if (this.title.includes('Deferred Topic')) return 'a deferred topic';
+    if (this.title.includes('Initiative')) return 'an initiative';
+    return 'a work item';
+  }
+
+  /**
+   * Formats a date string (YYYY-MM-DD) to European format (DD.MM.YYYY).
+   * @param dateString - The date string to format.
+   * @returns The formatted date string.
+   */
+  private formatDateEuropean(dateString: string): string {
+    const parts = dateString.split('-');
+    if (parts.length === 3) {
+      return `${parts[2]}.${parts[1]}.${parts[0]}`;
+    }
+    return dateString;
+  }
+
+  /**
+   * Formats a datetime string (ISO format) to European format with time (DD.MM.YYYY HH:mm MEZ).
+   * @param dateTimeString - The datetime string to format.
+   * @returns The formatted datetime string.
+   */
+  private formatDateTimeEuropean(dateTimeString: string): string {
+    try {
+      const date = new Date(dateTimeString);
+      
+      // Format date parts
+      const day = date.getDate().toString().padStart(2, '0');
+      const month = (date.getMonth() + 1).toString().padStart(2, '0');
+      const year = date.getFullYear();
+      
+      // Format time parts (convert to MEZ/CET timezone)
+      // Note: This is a simple conversion. For production, consider using a proper timezone library
+      const hours = date.getHours().toString().padStart(2, '0');
+      const minutes = date.getMinutes().toString().padStart(2, '0');
+      
+      return `${day}.${month}.${year} ${hours}:${minutes} MEZ`;
+    } catch {
+      return dateTimeString;
+    }
   }
 }

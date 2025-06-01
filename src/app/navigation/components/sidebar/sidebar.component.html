@@ -4,9 +4,9 @@
 <mat-nav-list>
   @for (route of routes; track route) {
     <a mat-list-item
-       [routerLink]="route.routePath"
-       routerLinkActive="active-link"
-       class="nav-item">
+      [routerLink]="route.routePath"
+      routerLinkActive="active-link"
+      class="nav-item">
       <mat-icon *ngIf="route.icon" class="nav-icon">{{ route.icon }}</mat-icon>
       <span class="nav-text">{{ route.name }}</span>
     </a>
