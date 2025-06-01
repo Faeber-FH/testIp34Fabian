@@ -5,6 +5,7 @@
     "types": ["jasmine", "node"]
   },
   "files": [
+    "src/test.ts"
   ],
   "include": [
     "src/**/*.spec.ts",

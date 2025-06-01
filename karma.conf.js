@@ -10,7 +10,13 @@ module.exports = function (config) {
       require('@angular-devkit/build-angular/plugins/karma'),
     ],
     reporters: ['progress', 'kjhtml'],
+    browsers: [],
     singleRun: false,
     restartOnFileChange: true,
+    autoWatch: true,
+    captureTimeout: 120000,
+    browserDisconnectTimeout: 10000,
+    browserDisconnectTolerance: 3,
+    browserNoActivityTimeout: 60000,
   });
 };
