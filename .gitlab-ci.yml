@@ -23,7 +23,17 @@ build-frontend-job:
       - dist/browser
   only: [merge_requests, main, dev]
 
-# Testing with Karma and Playwright
+# Linting
+lint-frontend-job:
+  stage: lint
+  image: node:18
+  script:
+    - npm ci
+    - npm run lint
+  needs: [build-frontend-job]
+  only: [merge_requests, main, dev]
+
+# Testing with Karma
 test-frontend-job:
   stage: test
   image: node:18-bullseye
@@ -37,16 +47,6 @@ test-frontend-job:
       junit: test-results/junit.xml
     paths:
       - coverage/
-  only: [merge_requests, main, dev]
-
-
-# Linting
-lint-frontend-job:
-  stage: lint
-  image: node:18
-  script:
-    - npm ci
-    - npm run lint
   needs: [build-frontend-job]
   only: [merge_requests, main, dev]
 
@@ -75,7 +75,7 @@ build-frontend-docker-job:
       docker build -t ${DOCKER_IMAGE_TAG} -f Dockerfile . &&
       docker push ${DOCKER_IMAGE_TAG}
       "
-  needs: [build-frontend-job, lint-frontend-job]
+  needs: [build-frontend-job, lint-frontend-job, test-frontend-job]
   only: [main, dev]
 
 # Deploy Docker container

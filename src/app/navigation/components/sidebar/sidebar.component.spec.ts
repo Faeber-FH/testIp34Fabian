@@ -58,13 +58,17 @@ describe('SidebarComponent', () => {
   });
 
   /**
-   * Tests that the title text is displayed correctly.
-   * Verifies both "IT Strategy" and "Controlling" text are present in the title.
+   * Tests that navigation icons are displayed for each route.
+   * Verifies mat-icon elements are present with correct icon names.
    */
-  it('should display the title text', () => {
-    const titleEl = fixture.debugElement.query(By.css('.title'));
-    expect(titleEl.nativeElement.textContent).toContain('IT Strategy');
-    expect(titleEl.nativeElement.textContent).toContain('Controlling');
+  it('should display icons for each route', () => {
+    const icons = fixture.debugElement.queryAll(By.css('mat-icon'));
+    const routes = (component as unknown as { routes: Route[] }).routes;
+    
+    expect(icons.length).toBe(routes.length);
+    icons.forEach((icon, index) => {
+      expect(icon.nativeElement.textContent.trim()).toBe(routes[index].icon);
+    });
   });
 
   /**
@@ -77,7 +81,7 @@ describe('SidebarComponent', () => {
     expect(items.length).toBe(routes.length);
 
     items.forEach((el, index) => {
-      expect(el.nativeElement.textContent.trim()).toBe(routes[index].name);
+      expect(el.nativeElement.textContent).toContain(routes[index].name);
     });
   });
 
@@ -95,11 +99,11 @@ describe('SidebarComponent', () => {
 
   /**
    * Tests that the routes array contains the expected number of items.
-   * Verifies the component has exactly 6 predefined routes.
+   * Verifies the component has exactly 5 predefined routes.
    */
-  it('should have 6 navigation routes', () => {
+  it('should have 5 navigation routes', () => {
     const routes = (component as unknown as { routes: Route[] }).routes;
-    expect(routes.length).toBe(6);
+    expect(routes.length).toBe(5);
   });
 
   /**
@@ -107,12 +111,27 @@ describe('SidebarComponent', () => {
    * Verifies all expected route names are present in the routes array.
    */
   it('should have all expected navigation routes', () => {
-    const expectedRoutes = ['Dashboard', 'IT Strategy', 'Manage Data', 'Manage Visualizations', 'Track Progress', 'Permissions'];
+    const expectedRoutes = ['Dashboard', 'Manage Data', 'Manage Visualizations', 'Track Progress', 'Permissions'];
     const routes = (component as unknown as { routes: Route[] }).routes;
     const actualRouteNames = routes.map((route: Route) => route.name);
     
     expectedRoutes.forEach(expectedRoute => {
       expect(actualRouteNames).toContain(expectedRoute);
+    });
+  });
+
+  /**
+   * Tests that each route item has the correct icon.
+   * Verifies that the icon name matches the expected route icon.
+   */
+  it('should display the correct icons for each route', () => {
+    const items = fixture.debugElement.queryAll(By.css('a.nav-item'));
+    const routes = (component as unknown as { routes: Route[] }).routes;
+    
+    items.forEach((el, index) => {
+      const iconEl = el.query(By.css('mat-icon.nav-icon'));
+      expect(iconEl).toBeTruthy();
+      expect(iconEl.nativeElement.textContent.trim()).toBe(routes[index].icon);
     });
   });
 });
