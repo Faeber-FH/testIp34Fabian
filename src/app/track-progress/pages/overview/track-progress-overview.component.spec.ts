@@ -138,31 +138,6 @@ describe('TrackProgressOverviewComponent', () => {
     expect(component.projects.filteredData[0].name).toBe('Project Alpha');
   }));
 
-  /**
-   * Tests that project selection and deselection works correctly.
-   * Verifies selecting a project sets it as selected, and selecting again deselects it.
-   */
-  it('should select and deselect a project', () => {
-    const proj = mockProjects[0];
-
-    component.select(proj);
-    expect(component.selectedProject).toBe(proj);
-
-    component.select(proj);
-    expect(component.selectedProject).toBeNull();
-  });
-
-  /**
-   * Tests that the component correctly detects which project is selected.
-   * Verifies the isSelectedProject method returns correct boolean values.
-   */
-  it('should detect selected project correctly', () => {
-    const proj = mockProjects[0];
-    component.selectedProject = proj;
-
-    expect(component.isSelectedProject(proj)).toBeTrue();
-    expect(component.isSelectedProject(mockProjects[1])).toBeFalse();
-  });
 
   /**
    * Tests that navigation to update page works correctly.
@@ -170,7 +145,7 @@ describe('TrackProgressOverviewComponent', () => {
    */
   it('should navigate to update page on updateData call', () => {
     const proj = mockProjects[0];
-    component.updateData(proj.idProject);
+    component.updateData(proj);
 
     expect(routerSpy.navigate).toHaveBeenCalledWith(['track-progress/update/', proj.idProject]);
   });
@@ -181,7 +156,7 @@ describe('TrackProgressOverviewComponent', () => {
    */
   it('should navigate to view page on viewData call', () => {
     const proj = mockProjects[0];
-    component.viewData(proj.idProject);
+    component.viewData(proj);
 
     expect(routerSpy.navigate).toHaveBeenCalledWith(['track-progress/view/', proj.idProject]);
   });
@@ -192,9 +167,8 @@ describe('TrackProgressOverviewComponent', () => {
    */
   it('should initialize with correct default values', () => {
     expect(component.appState).toBe(AppState.Initializing);
-    expect(component.selectedProject).toBeNull();
     expect(component.projects.data.length).toBe(0);
-    expect(component.displayedColumns).toEqual(['select', 'name', 'parentName', 'points']);
+    expect(component.displayedColumns).toEqual(['name', 'parentName', 'points', 'actions']);
     expect(component.errorMessage).toBe('Error loading projects');
   });
 
@@ -230,21 +204,4 @@ describe('TrackProgressOverviewComponent', () => {
     expect(component.projects.filteredData[0].points).toBe(5);
   }));
 
-  /**
-   * Tests that updateData does nothing when called with undefined ID.
-   * Verifies navigation is not triggered for invalid project IDs.
-   */
-  it('should not navigate when updateData called with undefined ID', () => {
-    component.updateData(undefined);
-    expect(routerSpy.navigate).not.toHaveBeenCalled();
-  });
-
-  /**
-   * Tests that viewData does nothing when called with undefined ID.
-   * Verifies navigation is not triggered for invalid project IDs.
-   */
-  it('should not navigate when viewData called with undefined ID', () => {
-    component.viewData(undefined);
-    expect(routerSpy.navigate).not.toHaveBeenCalled();
-  });
 });
