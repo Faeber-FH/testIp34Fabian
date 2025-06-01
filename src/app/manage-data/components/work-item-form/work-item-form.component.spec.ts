@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { WorkItemFormComponent } from './work-item-form.component';
 import { ReactiveFormsModule } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, convertToParamMap, UrlSegment, ParamMap } from '@angular/router';
 import { of, throwError } from 'rxjs';
 import { WorkItemService } from '../../../services/work-item.service';
 import { FocusTopicService } from '../../../services/focus-topic.service';
@@ -59,10 +59,10 @@ describe('WorkItemFormComponent', () => {
           has: jasmine.createSpy('has').and.returnValue(false),
           getAll: jasmine.createSpy('getAll').and.returnValue([]),
           keys: []
-        },
-        url: []
+        } as ParamMap,
+        url: [] as UrlSegment[]
       }
-    } as unknown as Partial<ActivatedRoute>;
+    } as Partial<ActivatedRoute>;
 
     await TestBed.configureTestingModule({
       imports: [ReactiveFormsModule, WorkItemFormComponent, BrowserAnimationsModule],
@@ -264,7 +264,7 @@ describe('WorkItemFormComponent', () => {
     } as WorkItem;
 
     (mockActivatedRoute.snapshot!.paramMap.get as jasmine.Spy).and.returnValue('1');
-    mockActivatedRoute.snapshot!.url = [{ path: 'view', parameters: {} } as any];
+    mockActivatedRoute.snapshot!.url = [{ path: 'view', parameters: {}, parameterMap: convertToParamMap({}) } as UrlSegment];
     mockWorkItemService.getWorkItem.and.returnValue(of(mockWorkItem));
     mockFocusTopicService.getFocusTopics.and.returnValue(of([{ idFocusTopic: 1, name: 'T1' } as FocusTopic]));
     mockStateService.getStates.and.returnValue(of([{ idState: 1, name: 'State A' } as State]));
