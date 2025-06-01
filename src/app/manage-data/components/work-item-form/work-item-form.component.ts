@@ -18,7 +18,7 @@ import { Category } from '../../../models/category.model';
 import { CategoryService } from '../../../services/category.service';
 import { CommonModule, NgIf } from '@angular/common';
 import { catchError, EMPTY, forkJoin, Subject, takeUntil } from 'rxjs';
-import { ErrorDisplayComponent } from '../../../shared/components/error-display/error-display.component';
+import { ErrorDisplayComponent } from '../../../error-handling/error-display/error-display.component';
 
 /**
  * Component for managing work items.

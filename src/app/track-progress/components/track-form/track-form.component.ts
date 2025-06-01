@@ -15,7 +15,7 @@ import {MatInputModule} from '@angular/material/input';
 import {MatSelectModule} from '@angular/material/select';
 import {MatButtonModule} from '@angular/material/button';
 import {NgIf} from '@angular/common';
-import { ErrorDisplayComponent } from '../../../shared/components/error-display/error-display.component';
+import { ErrorDisplayComponent } from '../../../error-handling/error-display/error-display.component';
 
 @Component({
   selector: 'app-track-form',

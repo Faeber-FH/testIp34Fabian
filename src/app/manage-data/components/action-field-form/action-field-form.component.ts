@@ -12,7 +12,7 @@ import {ActionField} from '../../../models/action-field.model';
 import {NgIf} from '@angular/common';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
-import { ErrorDisplayComponent } from '../../../shared/components/error-display/error-display.component';
+import { ErrorDisplayComponent } from '../../../error-handling/error-display/error-display.component';
 
 /**
  * Action Field Form Component

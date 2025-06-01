@@ -9,6 +9,7 @@ import {WorkItemFormComponent} from './manage-data/components/work-item-form/wor
 import {ChooseDataScreenComponent} from './manage-data/components/choose-data-screen/choose-data-screen.component';
 import {TrackProgressOverviewComponent} from './track-progress/pages/overview/track-progress-overview.component';
 import {TrackFormComponent} from './track-progress/components/track-form/track-form.component';
+import { NotFoundComponent } from './error-handling/error-not-found/not-found.component';
 
 /**
  * Defines the application's routes.
@@ -46,5 +47,5 @@ export const routes: Routes = [
       { path: 'track-progress/update/:id', component: TrackFormComponent },
       { path: 'track-progress/view/:id', component: TrackFormComponent },
   ]},
-  { path: '**', redirectTo: '/manage-data' }
+  { path: '**', component: NotFoundComponent }
 ];
