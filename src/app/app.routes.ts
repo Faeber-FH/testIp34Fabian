@@ -9,14 +9,18 @@ import {WorkItemFormComponent} from './manage-data/components/work-item-form/wor
 import {ChooseDataScreenComponent} from './manage-data/components/choose-data-screen/choose-data-screen.component';
 import {TrackProgressOverviewComponent} from './track-progress/pages/overview/track-progress-overview.component';
 import {TrackFormComponent} from './track-progress/components/track-form/track-form.component';
+import { NotFoundComponent } from './error-handling/error-not-found/not-found.component';
 
+/**
+ * Defines the application's routes.
+ * These routes are used to navigate between different views.
+ */
 export const routes: Routes = [
   { path: '',
     component: LayoutComponent,
     children: [
-      { path: 'manage-data',
-        component: ManageDataOverviewComponent,
-      },
+      { path: '', redirectTo: 'manage-data', pathMatch: 'full' },
+      { path: 'manage-data', component: ManageDataOverviewComponent },
       { path: 'manage-data/add', component: ChooseDataScreenComponent },
       { path: 'manage-data/project/add', component: ProjectFormComponent },
       { path: 'manage-data/project/update/:id', component: ProjectFormComponent },
@@ -39,10 +43,9 @@ export const routes: Routes = [
       { path: 'manage-data/initiative/add', component: WorkItemFormComponent},
       { path: 'manage-data/initiative/update/:id', component: WorkItemFormComponent },
       { path: 'manage-data/initiative/view/:id', component: WorkItemFormComponent },
-      { path: '', redirectTo: 'manage-data', pathMatch: 'full' },
       { path: 'track-progress', component: TrackProgressOverviewComponent },
       { path: 'track-progress/update/:id', component: TrackFormComponent },
       { path: 'track-progress/view/:id', component: TrackFormComponent },
   ]},
-  { path: '**', redirectTo: '/manage-data' }
+  { path: '**', component: NotFoundComponent }
 ];
