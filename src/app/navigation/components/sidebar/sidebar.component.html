@@ -1,12 +1,14 @@
 <mat-toolbar color="primary" class="sidenav-header">
-  <img src="assets/psi.png" alt="Logo" class="logo" height="80" width="80"/>
-  <p class="title"><b> IT Strategy</b> <br />Controlling </p>
+  <img src="assets/psi.png" alt="Logo" class="logo"/>
 </mat-toolbar>
 <mat-nav-list>
   @for (route of routes; track route) {
     <a mat-list-item
-      [routerLink]="route.routePath"
-      routerLinkActive="active-link">
-      {{ route.name }}</a>
+       [routerLink]="route.routePath"
+       routerLinkActive="active-link"
+       class="nav-item">
+      <mat-icon *ngIf="route.icon" class="nav-icon">{{ route.icon }}</mat-icon>
+      <span class="nav-text">{{ route.name }}</span>
+    </a>
   }
 </mat-nav-list>

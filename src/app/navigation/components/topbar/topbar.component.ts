@@ -5,6 +5,7 @@ import {MatMenu, MatMenuItem, MatMenuTrigger} from '@angular/material/menu';
 
 /**
  * TopbarComponent displays the top navigation bar of the application.
+ * It includes a placeholder for user profile actions (e.g., logout).
  */
 @Component({
   selector: 'app-topbar',

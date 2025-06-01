@@ -1,14 +1,14 @@
 .sidenav-container {
   height: 100vh;
+  background-color: #EEEEEE;
 }
 
 .sidenav-header {
   height: 64px;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: start;
+  justify-content: start;
   border-radius: 0;
-  border-bottom: 1px solid black;
 }
 
 mat-nav-list {
@@ -22,13 +22,30 @@ mat-nav-list {
 
 // Styles for individual navigation items
 .mdc-list-item {
-  border-bottom: black solid 1px !important; // !important used to override default Material styles
   border-radius: 0 !important;                // !important used to override default Material styles
   height: 64px !important;                    // !important used to override default Material styles
 }
 
 // Styles for the currently active navigation link
 .active-link {
-  font-weight: bold !important;             // !important used to ensure style priority
-  background-color: lightgray !important;   // !important used to ensure style priority
+  font-weight: bold !important;           // !important used to ensure style priority
+  background-color: #CDDEFA !important;   // !important used to ensure style priority
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+}
+
+.nav-icon {
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+.nav-text {
+  vertical-align: middle;
+}
+
+.logo {
+  height: 100%;
 }
