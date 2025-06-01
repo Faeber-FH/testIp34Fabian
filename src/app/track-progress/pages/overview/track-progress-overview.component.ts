@@ -8,6 +8,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
+import { MatIconModule } from '@angular/material/icon';
 
 import { ProjectService } from '../../../services/project.service';
 import { Project } from '../../../models/project.model';
@@ -16,7 +17,7 @@ import { ErrorDisplayComponent } from '../../../shared/components/error-display/
 
 /**
  * TrackProgressOverviewComponent displays a list of projects to track their progress.
- * It allows filtering, selecting, and navigating to view or update project progress.
+ * It allows filtering and navigating to view or update project progress.
  */
 @Component({
   selector: 'app-track-progress-overview',
@@ -28,7 +29,8 @@ import { ErrorDisplayComponent } from '../../../shared/components/error-display/
     MatInputModule,
     MatRadioModule,
     MatButtonModule,
-    ErrorDisplayComponent
+    ErrorDisplayComponent,
+    MatIconModule
   ],
   templateUrl: './track-progress-overview.component.html',
   styleUrls: ['./track-progress-overview.component.scss']
@@ -41,7 +43,7 @@ export class TrackProgressOverviewComponent implements OnInit, OnDestroy {
   protected readonly AppState = AppState;
 
   projects = new MatTableDataSource<Project>();
-  displayedColumns: string[] = ['select', 'name', 'parentName', 'points'];
+  displayedColumns: string[] = ['name', 'parentName', 'points', 'actions'];
   appState: AppState = AppState.Initializing;
   selectedProject: Project | null = null;
   errorMessage = 'Error loading projects';
@@ -101,44 +103,18 @@ export class TrackProgressOverviewComponent implements OnInit, OnDestroy {
   }
 
   /**
-   * Selects or deselects a project.
-   * If the given project is already selected, it deselects it. Otherwise, it selects the given project.
-   * @param project The project to select or deselect.
+   * Navigates to the update page for the project's progress.
+   * @param project The the project to update progress for.
    */
-  select(project: Project): void {
-    if (this.selectedProject?.idProject === project.idProject) {
-      this.selectedProject = null;
-    } else {
-      this.selectedProject = project;
-    }
+  updateData(project: Project): void {
+    this.router.navigate(['track-progress/update/', project.idProject]);
   }
 
   /**
-   * Checks if a given project is currently selected by its ID.
-   * @param project The project to check.
-   * @returns True if the project is selected, false otherwise.
+   * Navigates to the view page for the project's progress.
+   * @param idProject The project to view progress for.
    */
-  isSelectedProject(project: Project): boolean {
-    return this.selectedProject ? this.selectedProject.idProject === project.idProject : false;
-  }
-
-  /**
-   * Navigates to the update page for the selected project's progress.
-   * @param idProject The ID of the project to update progress for.
-   */
-  updateData(idProject: number | undefined): void {
-    if (idProject) {
-      this.router.navigate(['track-progress/update/', idProject]);
-    }
-  }
-
-  /**
-   * Navigates to the view page for the selected project's progress.
-   * @param idProject The ID of the project to view progress for.
-   */
-  viewData(idProject: number | undefined): void {
-    if (idProject) {
-      this.router.navigate(['track-progress/view/', idProject]);
-    }
+  viewData(project: Project): void {
+    this.router.navigate(['track-progress/view/', project.idProject]);
   }
 }
