@@ -4,6 +4,9 @@ import { ProjectService } from './project.service';
 import { environment } from '../../environments/environment';
 import { Project } from '../models/project.model';
 import { provideHttpClient } from '@angular/common/http';
+import { State } from '../models/state.model';
+import { Phase } from '../models/phase.model';
+import { FocusTopic } from '../models/focus-topic.model';
 
 describe('ProjectService', () => {
   let service: ProjectService;
@@ -33,8 +36,42 @@ describe('ProjectService', () => {
 
   it('should get all projects', () => {
     const dummyProjects: Project[] = [
-      { idProject: 1, name: 'Project1', owner: 'Owner1', created: '2024-01-01', id: 'p1', startDate: '2024-01-10', endDate: '2024-12-31', strategic: true, effortDay: 5, dayCost: 100, budget: 1000, points: 10, progress: 50, state: {} as any, phase: {} as any, focusTopic: {} as any },
-      { idProject: 2, name: 'Project2', owner: 'Owner2', created: '2024-02-01', id: 'p2', startDate: '2024-02-10', endDate: '2024-11-30', strategic: false, effortDay: 3, dayCost: 150, budget: 2000, points: 20, progress: 75, state: {} as any, phase: {} as any, focusTopic: {} as any }
+      {
+        idProject: 1,
+        name: 'Project1',
+        owner: 'Owner1',
+        created: '2024-01-01',
+        id: 'p1',
+        startDate: '2024-01-10',
+        endDate: '2024-12-31',
+        strategic: true,
+        effortDay: 5,
+        dayCost: 100,
+        budget: 1000,
+        points: 10,
+        progress: 50,
+        state: {} as State,
+        phase: {} as Phase,
+        focusTopic: {} as FocusTopic
+      },
+      {
+        idProject: 2,
+        name: 'Project2',
+        owner: 'Owner2',
+        created: '2024-02-01',
+        id: 'p2',
+        startDate: '2024-02-10',
+        endDate: '2024-11-30',
+        strategic: false,
+        effortDay: 3,
+        dayCost: 150,
+        budget: 2000,
+        points: 20,
+        progress: 75,
+        state: {} as State,
+        phase: {} as Phase,
+        focusTopic: {} as FocusTopic
+      }
     ];
 
     service.getProjects().subscribe(projects => {
@@ -49,8 +86,22 @@ describe('ProjectService', () => {
 
   it('should get a project by id', () => {
     const dummyProject: Project = {
-      idProject: 1, name: 'Project1', owner: 'Owner1', created: '2024-01-01', id: 'p1', startDate: '2024-01-10', endDate: '2024-12-31', strategic: true,
-      effortDay: 5, dayCost: 100, budget: 1000, points: 10, progress: 50, state: {} as any, phase: {} as any, focusTopic: {} as any
+      idProject: 1,
+      name: 'Project1',
+      owner: 'Owner1',
+      created: '2024-01-01',
+      id: 'p1',
+      startDate: '2024-01-10',
+      endDate: '2024-12-31',
+      strategic: true,
+      effortDay: 5,
+      dayCost: 100,
+      budget: 1000,
+      points: 10,
+      progress: 50,
+      state: {} as State,
+      phase: {} as Phase,
+      focusTopic: {} as FocusTopic
     };
 
     service.getProject(1).subscribe(project => {
@@ -64,8 +115,22 @@ describe('ProjectService', () => {
 
   it('should add a project', () => {
     const newProject: Project = {
-      idProject: 3, name: 'Project3', owner: 'Owner3', created: '2024-03-01', id: 'p3', startDate: '2024-03-10', endDate: '2024-10-31', strategic: false,
-      effortDay: 4, dayCost: 120, budget: 1500, points: 15, progress: 20, state: {} as any, phase: {} as any, focusTopic: {} as any
+      idProject: 3,
+      name: 'Project3',
+      owner: 'Owner3',
+      created: '2024-03-01',
+      id: 'p3',
+      startDate: '2024-03-10',
+      endDate: '2024-10-31',
+      strategic: false,
+      effortDay: 4,
+      dayCost: 120,
+      budget: 1500,
+      points: 15,
+      progress: 20,
+      state: {} as State,
+      phase: {} as Phase,
+      focusTopic: {} as FocusTopic
     };
 
     service.addProject(newProject).subscribe(project => {
@@ -93,8 +158,22 @@ describe('ProjectService', () => {
 
   it('should update a project', () => {
     const updatedProject: Project = {
-      idProject: 2, name: 'UpdatedProject', owner: 'UpdatedOwner', created: '2024-02-01', id: 'p2', startDate: '2024-02-10', endDate: '2024-11-30',
-      strategic: true, effortDay: 6, dayCost: 160, budget: 2500, points: 30, progress: 80, state: {} as any, phase: {} as any, focusTopic: {} as any
+      idProject: 2,
+      name: 'UpdatedProject',
+      owner: 'UpdatedOwner',
+      created: '2024-02-01',
+      id: 'p2',
+      startDate: '2024-02-10',
+      endDate: '2024-11-30',
+      strategic: true,
+      effortDay: 6,
+      dayCost: 160,
+      budget: 2500,
+      points: 30,
+      progress: 80,
+      state: {} as State,
+      phase: {} as Phase,
+      focusTopic: {} as FocusTopic
     };
 
     service.updateProject(updatedProject).subscribe(project => {
@@ -109,8 +188,22 @@ describe('ProjectService', () => {
 
   it('should update project progress', () => {
     const projectWithUpdatedProgress: Project = {
-      idProject: 2, name: 'Project2', owner: 'Owner2', created: '2024-02-01', id: 'p2', startDate: '2024-02-10', endDate: '2024-11-30',
-      strategic: false, effortDay: 3, dayCost: 150, budget: 2000, points: 20, progress: 90, state: {} as any, phase: {} as any, focusTopic: {} as any
+      idProject: 2,
+      name: 'Project2',
+      owner: 'Owner2',
+      created: '2024-02-01',
+      id: 'p2',
+      startDate: '2024-02-10',
+      endDate: '2024-11-30',
+      strategic: false,
+      effortDay: 3,
+      dayCost: 150,
+      budget: 2000,
+      points: 20,
+      progress: 90,
+      state: {} as State,
+      phase: {} as Phase,
+      focusTopic: {} as FocusTopic
     };
 
     service.updateProgress(projectWithUpdatedProgress).subscribe(project => {
