@@ -6,8 +6,8 @@
 .sidenav-header {
   height: 64px;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: start;
+  justify-content: start;
   border-radius: 0;
 }
 
@@ -44,4 +44,8 @@ mat-nav-list {
 
 .nav-text {
   vertical-align: middle;
+}
+
+.logo {
+  height: 100%;
 }
