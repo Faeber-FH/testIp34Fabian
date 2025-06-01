@@ -1,8 +1,8 @@
 import { Component, HostListener, inject, OnInit, OnDestroy } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { FocusTopicService } from '../../../services/focus-topic.service';
+import { FocusTopicService } from '../../../services/focus-topic/focus-topic.service';
 import { ActionField } from '../../../models/action-field.model';
-import { ActionFieldService } from '../../../services/action-field.service';
+import { ActionFieldService } from '../../../services/action-field/action-field.service';
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatSelectModule } from "@angular/material/select";
 import { MatInputModule } from "@angular/material/input";

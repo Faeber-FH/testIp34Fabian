@@ -1,7 +1,7 @@
 import {Component, HostListener, inject, OnInit, OnDestroy} from '@angular/core';
-import {ProjectService} from '../../../services/project.service';
-import {StateService} from '../../../services/state.service';
-import {PhaseService} from '../../../services/phase.service';
+import {ProjectService} from '../../../services/project/project.service';
+import {StateService} from '../../../services/state/state.service';
+import {PhaseService} from '../../../services/phase/phase.service';
 import {ActivatedRoute, Router} from '@angular/router';
 import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {State} from '../../../models/state.model';

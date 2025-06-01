@@ -3,7 +3,7 @@ import { ProgramFormComponent } from './program-form.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { of, throwError } from 'rxjs';
-import { ProgramService } from '../../../services/program.service';
+import { ProgramService } from '../../../services/program/program.service';
 import { AppState } from '../../../models/app-state.model';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { Program } from '../../../models/program.model';

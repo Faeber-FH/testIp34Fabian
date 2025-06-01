@@ -6,7 +6,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { AppState } from '../../../models/app-state.model';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Program } from '../../../models/program.model';
-import { ProgramService } from '../../../services/program.service';
+import { ProgramService } from '../../../services/program/program.service';
 import { NgIf } from '@angular/common';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';

@@ -7,7 +7,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { AppState } from '../../../models/app-state.model';
 import {ActivatedRoute, Router} from '@angular/router';
-import {ActionFieldService} from '../../../services/action-field.service';
+import {ActionFieldService} from '../../../services/action-field/action-field.service';
 import {ActionField} from '../../../models/action-field.model';
 import {NgIf} from '@angular/common';
 import { Subject } from 'rxjs';
