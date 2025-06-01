@@ -119,4 +119,19 @@ describe('SidebarComponent', () => {
       expect(actualRouteNames).toContain(expectedRoute);
     });
   });
+
+  /**
+   * Tests that each route item has the correct icon.
+   * Verifies that the icon name matches the expected route icon.
+   */
+  it('should display the correct icons for each route', () => {
+    const items = fixture.debugElement.queryAll(By.css('a.nav-item'));
+    const routes = (component as unknown as { routes: Route[] }).routes;
+    
+    items.forEach((el, index) => {
+      const iconEl = el.query(By.css('mat-icon.nav-icon'));
+      expect(iconEl).toBeTruthy();
+      expect(iconEl.nativeElement.textContent.trim()).toBe(routes[index].icon);
+    });
+  });
 });
