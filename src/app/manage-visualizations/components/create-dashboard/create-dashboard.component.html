@@ -1,0 +1,103 @@
+<div class="dashboard-container">
+  <div class="dashboard-screen">
+    <div class="content-wrapper">
+      <!-- Dashboard Title -->
+      <h1 class="dashboard-title">{{ dashboardTitle }}</h1>
+      
+      <!-- Dashboard Form -->
+      <form [formGroup]="dashboardForm" class="dashboard-form">
+        <div class="form-header">
+          <mat-form-field appearance="fill" class="name-field">
+            <mat-label>Name</mat-label>
+            <input matInput formControlName="dashboardName" placeholder="Enter dashboard name">
+            <mat-error *ngIf="dashboardForm.get('dashboardName')?.hasError('required')">
+              Dashboard name is required
+            </mat-error>
+            <mat-error *ngIf="dashboardForm.get('dashboardName')?.hasError('minlength')">
+              Dashboard name must be at least 3 characters long
+            </mat-error>
+          </mat-form-field>
+          
+          <div class="action-buttons">
+            <button mat-stroked-button (click)="onCancel()" class="cancel-button">
+              Cancel
+            </button>
+            <button mat-raised-button color="primary" 
+                    (click)="onSave()" 
+                    [disabled]="!canSave"
+                    class="save-button">
+              Save
+            </button>
+          </div>
+        </div>
+      </form>
+      
+      <!-- Visualization Tiles -->
+      <div class="visualization-grid" [ngClass]="getGridClass()">
+        <mat-card *ngFor="let visualization of visualizations; let i = index" 
+                  class="visualization-tile"
+                  [class.filled]="visualization.attribute !== ''"
+                  (click)="onSelectTile(i)">
+          
+          <!-- Empty Tile -->
+          <div *ngIf="!visualization.attribute" class="empty-tile">
+            <mat-icon class="tile-icon">image</mat-icon>
+            <button mat-raised-button class="choose-button">
+              Choose Visualisation
+            </button>
+          </div>
+          
+          <!-- Filled Tile -->
+          <div *ngIf="visualization.attribute" class="filled-tile">
+            <!-- Remove Button -->
+            <button mat-icon-button 
+                    class="remove-button"
+                    (click)="removeVisualization(i); $event.stopPropagation()">
+              <mat-icon>close</mat-icon>
+            </button>
+            
+            <!-- Visualization Content -->
+            <div class="visualization-content">
+              <!-- Pie Chart -->
+              <ng-container *ngIf="visualization.chartType === 'pie'">
+                <h3 class="chart-title">{{ visualization.chartData.title }}</h3>
+                <app-pie-chart 
+                  [data]="visualization.chartData.values || []" 
+                  [labels]="visualization.chartData.labels || []"
+                  class="dashboard-chart">
+                </app-pie-chart>
+              </ng-container>
+              
+              <!-- Bar Chart -->
+              <ng-container *ngIf="visualization.chartType === 'bar'">
+                <h3 class="chart-title">{{ visualization.chartData.title }}</h3>
+                <app-bar-chart
+                  [data]="visualization.chartData.values || []"
+                  [labels]="visualization.chartData.labels || []"
+                  [xAxisLabel]="visualization.chartData.xAxisLabel || ''"
+                  [yAxisLabel]="visualization.chartData.yAxisLabel || ''"
+                  class="dashboard-chart">
+                </app-bar-chart>
+              </ng-container>
+              
+              <!-- String List -->
+              <ng-container *ngIf="visualization.chartType === 'list'">
+                <app-string-list 
+                  [items]="visualization.chartData.items || []" 
+                  [listTitle]="visualization.chartData.title || ''"
+                  class="dashboard-list">
+                </app-string-list>
+              </ng-container>
+            </div>
+          </div>
+        </mat-card>
+      </div>
+      
+      <!-- Info Message -->
+      <div class="info-message" *ngIf="!allTilesFilled">
+        <mat-icon>info</mat-icon>
+        <p>Please fill all visualization tiles before saving the dashboard</p>
+      </div>
+    </div>
+  </div>
+</div>

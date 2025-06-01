@@ -34,6 +34,16 @@
                 </mat-option>
               </mat-select>
             </mat-form-field>
+            
+            <!-- Add Visualization Button -->
+            <button *ngIf="showAddButton && visualizationForm.get('selectedProjectAttribute')?.value" 
+                    mat-raised-button 
+                    color="primary" 
+                    (click)="onAddVisualization()"
+                    class="add-visualization-button">
+              <mat-icon>add</mat-icon>
+              Add Visualization
+            </button>
           </div>
         </form>
       </div>

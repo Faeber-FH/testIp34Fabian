@@ -41,7 +41,9 @@ export class AddVisualizationComponent implements OnInit, OnDestroy {
   @Input() dataType: 'project' | 'workItem' = 'project';
   @Input() title = '';
   @Input() workItemCategory?: string;
+  @Input() showAddButton = false;
   @Output() cancelVisualization = new EventEmitter<void>();
+  @Output() addVisualization = new EventEmitter<{ attribute: string; chartType: 'pie' | 'bar' | 'list'; chartData: { labels?: string[]; values?: number[]; items?: string[]; xAxisLabel?: string; yAxisLabel?: string; title?: string } }>();
 
   visualizationForm!: FormGroup;
   projectAttributes: string[] = [
@@ -307,6 +309,73 @@ export class AddVisualizationComponent implements OnInit, OnDestroy {
   /**
    * Cleans up subscriptions when the component is destroyed.
    */
+  /**
+   * Handles the Add Visualization button click.
+   */
+  onAddVisualization(): void {
+    const selectedAttribute = this.visualizationForm.get('selectedProjectAttribute')?.value;
+    if (!selectedAttribute || !this.hasData) return;
+    
+    // Ensure we have generated the visualization before emitting
+    if (!this.showPieChart && !this.showBarChart && !this.showList) {
+      console.warn('No visualization generated yet');
+      return;
+    }
+    
+    const visualizationData = {
+      attribute: selectedAttribute,
+      chartType: this.getCurrentChartType(),
+      chartData: this.getCurrentChartData()
+    };
+    
+    console.log('Emitting visualization data:', visualizationData);
+    this.addVisualization.emit(visualizationData);
+  }
+  
+  /**
+   * Gets the current chart type.
+   */
+  private getCurrentChartType(): 'pie' | 'bar' | 'list' {
+    if (this.showPieChart) return 'pie';
+    if (this.showBarChart) return 'bar';
+    if (this.showList) return 'list';
+    return 'pie'; // default
+  }
+  
+  /**
+   * Gets the current chart data.
+   */
+  private getCurrentChartData(): { labels?: string[]; values?: number[]; items?: string[]; xAxisLabel?: string; yAxisLabel?: string; title?: string } {
+    const selectedAttribute = this.visualizationForm.get('selectedProjectAttribute')?.value;
+    const formattedAttribute = this.formatAttributeName(selectedAttribute || '');
+    
+    let chartData: { labels?: string[]; values?: number[]; items?: string[]; xAxisLabel?: string; yAxisLabel?: string; title?: string } = {};
+    
+    if (this.showPieChart) {
+      chartData = {
+        labels: [...this.chartLabels],
+        values: [...this.chartValues],
+        title: `Distribution by ${formattedAttribute}`
+      };
+    } else if (this.showBarChart) {
+      chartData = {
+        labels: [...this.barChartLabels],
+        values: [...this.barChartValues],
+        xAxisLabel: this.barChartXAxisLabel,
+        yAxisLabel: this.barChartYAxisLabel,
+        title: `${formattedAttribute} Comparison`
+      };
+    } else if (this.showList) {
+      chartData = {
+        items: [...this.listItems],
+        title: formattedAttribute
+      };
+    }
+    
+    console.log('Current chart data:', chartData);
+    return chartData;
+  }
+  
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();

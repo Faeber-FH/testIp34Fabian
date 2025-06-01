@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, inject } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -21,6 +21,8 @@ import { ActionField } from '../../../models/action-field.model';
 import { ActionFieldService } from '../../../services/action-field/action-field.service';
 import { AppState } from '../../../models/app-state.model';
 import { AddVisualizationComponent } from '../../components/add-visualization/add-visualization.component';
+import { CreateDashboardComponent, DashboardData, DashboardVisualization } from '../../components/create-dashboard/create-dashboard.component';
+import { DashboardService } from '../../../services/dashboard/dashboard.service';
 
 
 @Component({
@@ -37,7 +39,8 @@ import { AddVisualizationComponent } from '../../components/add-visualization/ad
     MatButtonModule,
     MatIconModule,
     MatProgressSpinnerModule,
-    AddVisualizationComponent
+    AddVisualizationComponent,
+    CreateDashboardComponent
   ]
 })
 export class ManageVisualizationsOverviewComponent implements OnInit, OnDestroy {
@@ -46,8 +49,11 @@ export class ManageVisualizationsOverviewComponent implements OnInit, OnDestroy 
   private readonly workItemService = inject(WorkItemService);
   private readonly programService = inject(ProgramService);
   private readonly actionFieldService = inject(ActionFieldService);
+  private readonly dashboardService = inject(DashboardService);
   private readonly fb = inject(FormBuilder);
   private readonly destroy$ = new Subject<void>();
+  
+  @ViewChild('dashboardComponent') dashboardComponent?: CreateDashboardComponent;
 
   visualizationForm!: FormGroup;
   
@@ -78,7 +84,7 @@ export class ManageVisualizationsOverviewComponent implements OnInit, OnDestroy 
   ];
 
   appState: AppState = AppState.Initializing;
-  currentScreen: 'selection' | 'visualization' = 'selection';
+  currentScreen: 'selection' | 'dashboard' | 'visualization' = 'selection';
   
   // Selected items
   selectedSelectionType: string | null = null;
@@ -95,6 +101,12 @@ export class ManageVisualizationsOverviewComponent implements OnInit, OnDestroy 
   isLoadingData = false;
   isLoadingProjects = false;
   isLoadingWorkItems = false;
+  
+  // Dashboard related
+  selectedTileIndex: number | null = null;
+  currentDashboardData: DashboardData | null = null;
+  isAddingVisualization = false;
+  pendingVisualization: DashboardVisualization | null = null;
 
   /**
    * Initializes the component, form, and loads initial data.
@@ -109,6 +121,10 @@ export class ManageVisualizationsOverviewComponent implements OnInit, OnDestroy 
     });
 
     this.setupFormListeners();
+    
+    // Load dashboards from localStorage
+    this.dashboardService.loadDashboardsFromLocalStorage();
+    
     this.appState = AppState.Ready;
   }
 
@@ -242,22 +258,98 @@ export class ManageVisualizationsOverviewComponent implements OnInit, OnDestroy 
     
     if (!selectionType || !selectedItemId) return;
     
-    this.currentScreen = 'visualization';
-    
+    // First set the selected items
     switch (selectionType) {
       case 'program':
         this.selectedProgram = this.programs.find(p => p.idProgram === selectedItemId) || null;
-        this.loadProjectsForProgram(selectedItemId);
         break;
         
       case 'actionField':
         this.selectedActionField = this.actionFields.find(af => af.idActionField === selectedItemId) || null;
-        this.loadProjectsForActionField(selectedItemId);
         break;
         
       case 'focusTopic':
         this.selectedFocusTopic = this.focusTopics.find(ft => ft.idFocusTopic === selectedItemId) || null;
         this.selectedDataType = dataType;
+        break;
+    }
+    
+    // Initialize currentDashboardData to track we're in dashboard creation mode
+    this.currentDashboardData = {
+      name: '',
+      selectionType: selectionType,
+      selectedItemId: selectedItemId,
+      selectedItemName: this.getSelectedItemName(),
+      dataType: dataType,
+      visualizationCount: this.visualizationForm.get('visualizationCount')?.value ?? 4,
+      visualizations: [],
+      createdDate: new Date()
+    };
+    
+    // Load data for the dashboard
+    this.loadDataForDashboard(selectionType, selectedItemId, dataType);
+    
+    // Navigate to dashboard screen
+    this.currentScreen = 'dashboard';
+  }
+
+  /**
+   * Handles the cancel event from the add visualization component.
+   */
+  onCancelVisualization(): void {
+    if (this.isAddingVisualization && this.currentDashboardData) {
+      // Return to dashboard screen when adding visualization
+      this.currentScreen = 'dashboard';
+      this.isAddingVisualization = false;
+      this.selectedTileIndex = null;
+    } else {
+      // Return to selection screen
+      this.currentScreen = 'selection';
+      this.resetSelections();
+    }
+  }
+  
+  /**
+   * Handles the cancel event from the dashboard component.
+   */
+  onCancelDashboard(): void {
+    this.currentScreen = 'selection';
+    this.resetSelections();
+  }
+  
+  /**
+   * Handles saving the dashboard.
+   */
+  onSaveDashboard(dashboardData: DashboardData): void {
+    this.dashboardService.saveDashboard(dashboardData);
+    this.currentScreen = 'selection';
+    this.resetSelections();
+    // You could add a success notification here
+  }
+  
+  /**
+   * Handles tile selection for visualization.
+   */
+  onSelectVisualizationTile(tileIndex: number): void {
+    this.selectedTileIndex = tileIndex;
+    this.isAddingVisualization = true;
+    this.currentScreen = 'visualization';
+    
+    // Load data based on current selection
+    const selectionType = this.visualizationForm.get('selectionType')?.value;
+    const selectedItemId = this.visualizationForm.get('selectedItem')?.value;
+    const dataType = this.visualizationForm.get('dataType')?.value;
+    
+    switch (selectionType) {
+      case 'program':
+        this.loadProjectsForProgram(selectedItemId);
+        break;
+        
+      case 'actionField':
+        this.loadProjectsForActionField(selectedItemId);
+        break;
+        
+      case 'focusTopic':
         if (dataType === 'project') {
           this.loadProjectsForFocusTopic(selectedItemId);
         } else {
@@ -266,12 +358,11 @@ export class ManageVisualizationsOverviewComponent implements OnInit, OnDestroy 
         break;
     }
   }
-
+  
   /**
-   * Handles the cancel event from the add visualization component.
+   * Resets all selections.
    */
-  onCancelVisualization(): void {
-    this.currentScreen = 'selection';
+  private resetSelections(): void {
     this.selectedProgram = null;
     this.selectedActionField = null;
     this.selectedFocusTopic = null;
@@ -280,6 +371,10 @@ export class ManageVisualizationsOverviewComponent implements OnInit, OnDestroy 
     this.filteredWorkItems = [];
     this.isLoadingProjects = false;
     this.isLoadingWorkItems = false;
+    this.selectedTileIndex = null;
+    this.currentDashboardData = null;
+    this.isAddingVisualization = false;
+    this.pendingVisualization = null;
   }
 
   /**
@@ -452,6 +547,100 @@ export class ManageVisualizationsOverviewComponent implements OnInit, OnDestroy 
       return 3;
     }
     return 2;
+  }
+
+  /**
+   * Gets the selected item name based on selection type.
+   */
+  getSelectedItemName(): string {
+    const selectionType = this.visualizationForm.get('selectionType')?.value;
+    
+    switch (selectionType) {
+      case 'program':
+        return this.selectedProgram?.name ?? '';
+      case 'actionField':
+        return this.selectedActionField?.name ?? '';
+      case 'focusTopic':
+        return this.selectedFocusTopic?.name ?? '';
+      default:
+        return '';
+    }
+  }
+  
+  /**
+   * Gets the selected item ID based on selection type.
+   */
+  getSelectedItemId(): number {
+    const selectedItemId = this.visualizationForm.get('selectedItem')?.value;
+    return selectedItemId ?? 0;
+  }
+  
+  /**
+   * Handles adding a visualization from the add-visualization component.
+   */
+  onAddVisualizationToTile(visualizationData: { attribute: string; chartType: 'pie' | 'bar' | 'list'; chartData: { labels?: string[]; values?: number[]; items?: string[]; xAxisLabel?: string; yAxisLabel?: string; title?: string } }): void {
+    if (this.selectedTileIndex !== null) {
+      // Create the visualization with the current tile index
+      const visualization: DashboardVisualization = {
+        tileIndex: this.selectedTileIndex,
+        attribute: visualizationData.attribute,
+        chartType: visualizationData.chartType,
+        chartData: visualizationData.chartData,
+        dataType: this.dataType === 'workItem' ? 'workItem' : 'project'
+      };
+      
+      // Store it for immediate application
+      this.pendingVisualization = visualization;
+      
+      // Return to dashboard
+      this.currentScreen = 'dashboard';
+      this.isAddingVisualization = false;
+      
+      // Apply the visualization after view is updated
+      setTimeout(() => {
+        console.log('Checking dashboard component:', this.dashboardComponent);
+        console.log('Pending visualization:', this.pendingVisualization);
+        
+        if (this.dashboardComponent && this.pendingVisualization) {
+          console.log('Adding visualization to tile:', this.pendingVisualization);
+          this.dashboardComponent.addVisualizationToTile(this.pendingVisualization);
+          this.pendingVisualization = null;
+          this.selectedTileIndex = null;
+        } else {
+          console.error('Dashboard component or pending visualization not available');
+        }
+      }, 300);
+    }
+  }
+  
+  /**
+   * Gets the current data type.
+   */
+  get dataType(): 'project' | 'workItem' {
+    return this.selectedSelectionType === 'focusTopic' && this.selectedDataType !== 'project' ? 'workItem' : 'project';
+  }
+
+  /**
+   * Loads data for the dashboard based on selection type.
+   */
+  private loadDataForDashboard(selectionType: string, selectedItemId: number, dataType?: string): void {
+    switch (selectionType) {
+      case 'program':
+        this.loadProjectsForProgram(selectedItemId);
+        break;
+        
+      case 'actionField':
+        this.loadProjectsForActionField(selectedItemId);
+        break;
+        
+      case 'focusTopic':
+        if (dataType === 'project') {
+          this.loadProjectsForFocusTopic(selectedItemId);
+        } else if (dataType) {
+          this.loadWorkItemsForFocusTopic(selectedItemId, dataType as WorkItemType);
+        }
+        break;
+    }
   }
 
   protected readonly AppState = AppState;

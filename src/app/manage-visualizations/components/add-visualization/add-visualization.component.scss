@@ -277,6 +277,19 @@
   }
 }
 
+.add-visualization-button {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  
+  mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+}
+
 .empty-state {
   text-align: center;
   padding: 60px 20px;

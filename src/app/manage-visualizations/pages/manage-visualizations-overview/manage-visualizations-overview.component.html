@@ -115,7 +115,24 @@
     </div>
   </div>
 
-  <!-- Second Screen: Add Visualization Component -->
+  <!-- Dashboard Screen: Create Dashboard Component -->
+  <div *ngIf="currentScreen === 'dashboard'">
+    <app-create-dashboard
+      #dashboardComponent
+      [selectionType]="visualizationForm.get('selectionType')?.value"
+      [selectedItemId]="getSelectedItemId()"
+      [selectedItemName]="getSelectedItemName()"
+      [dataType]="selectedDataType || undefined"
+      [visualizationCount]="visualizationForm.get('visualizationCount')?.value || 4"
+      [projects]="filteredProjects"
+      [workItems]="filteredWorkItems"
+      (cancelDashboard)="onCancelDashboard()"
+      (saveDashboard)="onSaveDashboard($event)"
+      (selectVisualizationTile)="onSelectVisualizationTile($event)">
+    </app-create-dashboard>
+  </div>
+
+  <!-- Visualization Screen: Add Visualization Component -->
   <div *ngIf="currentScreen === 'visualization'">
     <div *ngIf="isLoadingProjects || isLoadingWorkItems" class="loading-indicator">
       <p>Loading {{ selectedSelectionType === 'focusTopic' && selectedDataType !== 'project' ? 'work items' : 'projects' }}...</p>
@@ -128,7 +145,9 @@
       [dataType]="selectedSelectionType === 'focusTopic' && selectedDataType !== 'project' ? 'workItem' : 'project'"
       [title]="getVisualizationTitle()"
       [workItemCategory]="getDataTypeLabel()"
-      (cancelVisualization)="onCancelVisualization()">
+      [showAddButton]="isAddingVisualization"
+      (cancelVisualization)="onCancelVisualization()"
+      (addVisualization)="onAddVisualizationToTile($event)">
     </app-add-visualization>
   </div>
 </div>

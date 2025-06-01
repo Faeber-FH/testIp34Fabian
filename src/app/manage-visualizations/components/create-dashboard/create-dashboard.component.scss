@@ -1,0 +1,297 @@
+@import '../../../../styles.scss';
+
+.dashboard-container {
+  width: 100%;
+  min-height: calc(100vh - 140px);
+  background-color: #f5f5f5;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.dashboard-screen {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.content-wrapper {
+  background: white;
+  border-radius: 8px;
+  padding: 32px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.dashboard-title {
+  font-size: 28px;
+  font-weight: 500;
+  color: #333;
+  margin: 0 0 24px 0;
+  text-align: center;
+}
+
+// Form Section
+.dashboard-form {
+  margin-bottom: 32px;
+}
+
+.form-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.name-field {
+  flex: 1;
+  min-width: 300px;
+  max-width: 500px;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.cancel-button {
+  min-width: 100px;
+}
+
+.save-button {
+  min-width: 100px;
+}
+
+// Visualization Grid
+.visualization-grid {
+  display: grid;
+  gap: 24px;
+  margin-bottom: 24px;
+
+  &.grid-1 {
+    grid-template-columns: 1fr;
+    max-width: 800px;
+    margin: 0 auto 24px;
+    
+    .visualization-tile {
+      min-height: 500px;
+    }
+  }
+
+  &.grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+    
+    .visualization-tile {
+      min-height: 400px;
+    }
+  }
+
+  &.grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+    
+    .visualization-tile {
+      min-height: 350px;
+    }
+  }
+}
+
+// Visualization Tile
+.visualization-tile {
+  position: relative;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid #e0e0e0;
+  
+  &:hover:not(.filled) {
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  }
+  
+  &.filled {
+    cursor: default;
+    border-color: var(--primary-color);
+  }
+}
+
+// Empty Tile
+.empty-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 24px;
+  
+  .tile-icon {
+    font-size: 80px;
+    width: 80px;
+    height: 80px;
+    color: #ccc;
+    margin-bottom: 24px;
+  }
+  
+  .choose-button {
+    background-color: #e0e0e0;
+    color: #333;
+    
+    &:hover {
+      background-color: #d0d0d0;
+    }
+  }
+}
+
+// Filled Tile
+.filled-tile {
+  height: 100%;
+  padding: 16px;
+  position: relative;
+  
+  .remove-button {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 1;
+    background: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    
+    &:hover {
+      background: #f5f5f5;
+    }
+  }
+  
+  .visualization-content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    
+    .chart-title {
+      font-size: 16px;
+      font-weight: 500;
+      color: #333;
+      margin: 0 0 16px 0;
+      text-align: center;
+      padding: 0 32px;
+    }
+    
+    .dashboard-chart {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      min-height: 200px;
+      
+      ::ng-deep {
+        // Ensure ApexCharts container fills the space
+        .apexcharts-canvas {
+          max-width: 100% !important;
+          max-height: 280px !important;
+        }
+        
+        // For Chart.js canvases
+        canvas {
+          max-width: 100% !important;
+          max-height: 100% !important;
+        }
+      }
+    }
+    
+    .dashboard-list {
+      flex: 1;
+      overflow: auto;
+      
+      ::ng-deep .list-container {
+        max-height: 100%;
+      }
+    }
+  }
+}
+
+// Info Message
+.info-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  background-color: #e3f2fd;
+  border-radius: 4px;
+  color: #1976d2;
+  
+  mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+  
+  p {
+    margin: 0;
+    font-size: 14px;
+  }
+}
+
+// Responsive Design
+@media (max-width: 1200px) {
+  .dashboard-container {
+    padding: 16px;
+  }
+  
+  .content-wrapper {
+    padding: 24px;
+  }
+  
+  .visualization-grid {
+    &.grid-4 {
+      .visualization-tile {
+        min-height: 300px;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-title {
+    font-size: 24px;
+  }
+  
+  .form-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .name-field {
+    max-width: 100%;
+  }
+  
+  .action-buttons {
+    justify-content: flex-end;
+  }
+  
+  .visualization-grid {
+    &.grid-2,
+    &.grid-4 {
+      grid-template-columns: 1fr;
+      
+      .visualization-tile {
+        min-height: 350px;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .content-wrapper {
+    padding: 16px;
+  }
+  
+  .dashboard-title {
+    font-size: 20px;
+  }
+  
+  .empty-tile {
+    .tile-icon {
+      font-size: 60px;
+      width: 60px;
+      height: 60px;
+    }
+  }
+}
