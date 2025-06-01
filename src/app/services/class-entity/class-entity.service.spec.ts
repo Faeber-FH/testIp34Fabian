@@ -66,7 +66,7 @@ describe('ClassEntityService', () => {
       expect(classEntities).toEqual(dummyClassEntities);
     });
 
-    const req = httpMock.expectOne(baseUrl + '/all');
+    const req = httpMock.expectOne(baseUrl);
     expect(req.request.method).toBe('GET');
     req.flush(dummyClassEntities);
   });

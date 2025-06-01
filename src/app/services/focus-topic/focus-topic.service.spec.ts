@@ -67,7 +67,7 @@ describe('FocusTopicService', () => {
       expect(focusTopics).toEqual(dummyFocusTopics);
     });
 
-    const req = httpMock.expectOne(baseUrl + '/all');
+    const req = httpMock.expectOne(baseUrl);
     expect(req.request.method).toBe('GET');
     req.flush(dummyFocusTopics);
   });
@@ -87,7 +87,7 @@ describe('FocusTopicService', () => {
       expect(focusTopic).toEqual(dummyFocusTopic);
     });
 
-    const req = httpMock.expectOne(baseUrl + '/get/1');
+    const req = httpMock.expectOne(baseUrl + '/1');
     expect(req.request.method).toBe('GET');
     req.flush(dummyFocusTopic);
   });
@@ -107,7 +107,7 @@ describe('FocusTopicService', () => {
       expect(focusTopic).toEqual(newFocusTopic);
     });
 
-    const req = httpMock.expectOne(baseUrl + '/add');
+    const req = httpMock.expectOne(baseUrl);
     expect(req.request.method).toBe('POST');
     expect(req.request.body).toEqual(newFocusTopic);
     req.flush(newFocusTopic);
@@ -124,7 +124,7 @@ describe('FocusTopicService', () => {
       expect(response).toBeNull();
     });
 
-    const req = httpMock.expectOne(baseUrl + '/delete');
+    const req = httpMock.expectOne(baseUrl + '/');
     expect(req.request.method).toBe('DELETE');
     expect(req.request.body).toBe(idToDelete);
     req.flush(null);
@@ -132,7 +132,7 @@ describe('FocusTopicService', () => {
 
   /**
    * Test updating an existing focus topic
-   * Verifies that the service correctly sends POST request to update a focus topic
+   * Verifies that the service correctly sends PUT request to update a focus topic
    */
   it('should update a focus topic', () => {
     const updatedFocusTopic: FocusTopic = {
@@ -145,8 +145,8 @@ describe('FocusTopicService', () => {
       expect(focusTopic).toEqual(updatedFocusTopic);
     });
 
-    const req = httpMock.expectOne(baseUrl + '/update');
-    expect(req.request.method).toBe('POST');
+    const req = httpMock.expectOne(baseUrl + '/');
+    expect(req.request.method).toBe('PUT');
     expect(req.request.body).toEqual(updatedFocusTopic);
     req.flush(updatedFocusTopic);
   });

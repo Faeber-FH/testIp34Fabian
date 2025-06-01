@@ -105,7 +105,7 @@ describe('ProjectService', () => {
       expect(projects).toEqual(dummyProjects);
     });
 
-    const req = httpMock.expectOne(baseUrl + '/all');
+    const req = httpMock.expectOne(baseUrl);
     expect(req.request.method).toBe('GET');
     req.flush(dummyProjects);
   });
@@ -138,7 +138,7 @@ describe('ProjectService', () => {
       expect(project).toEqual(dummyProject);
     });
 
-    const req = httpMock.expectOne(baseUrl + '/get/1');
+    const req = httpMock.expectOne(baseUrl + '/1');
     expect(req.request.method).toBe('GET');
     req.flush(dummyProject);
   });
@@ -171,7 +171,7 @@ describe('ProjectService', () => {
       expect(project).toEqual(newProject);
     });
 
-    const req = httpMock.expectOne(baseUrl + '/add');
+    const req = httpMock.expectOne(baseUrl);
     expect(req.request.method).toBe('POST');
     expect(req.request.body).toEqual(newProject);
     req.flush(newProject);
@@ -188,7 +188,7 @@ describe('ProjectService', () => {
       expect(response).toBeNull();
     });
 
-    const req = httpMock.expectOne(baseUrl + '/delete');
+    const req = httpMock.expectOne(baseUrl + '/');
     expect(req.request.method).toBe('DELETE');
     expect(req.request.body).toBe(idToDelete);
     req.flush(null);
@@ -196,7 +196,7 @@ describe('ProjectService', () => {
 
   /**
    * Test updating an existing project
-   * Verifies that the service correctly sends POST request to update a project
+   * Verifies that the service correctly sends PUT request to update a project
    */
   it('should update a project', () => {
     const updatedProject: Project = {
@@ -222,15 +222,15 @@ describe('ProjectService', () => {
       expect(project).toEqual(updatedProject);
     });
 
-    const req = httpMock.expectOne(baseUrl + '/update');
-    expect(req.request.method).toBe('POST');
+    const req = httpMock.expectOne(baseUrl + '/');
+    expect(req.request.method).toBe('PUT');
     expect(req.request.body).toEqual(updatedProject);
     req.flush(updatedProject);
   });
 
   /**
    * Test updating project progress
-   * Verifies that the service correctly sends POST request to update only project progress
+   * Verifies that the service correctly sends PUT request to update only project progress
    */
   it('should update project progress', () => {
     const projectWithUpdatedProgress: Project = {
@@ -256,8 +256,8 @@ describe('ProjectService', () => {
       expect(project).toEqual(projectWithUpdatedProgress);
     });
 
-    const req = httpMock.expectOne(baseUrl + '/progress/update');
-    expect(req.request.method).toBe('POST');
+    const req = httpMock.expectOne(baseUrl + '/progress/');
+    expect(req.request.method).toBe('PUT');
     expect(req.request.body).toEqual(projectWithUpdatedProgress);
     req.flush(projectWithUpdatedProgress);
   });

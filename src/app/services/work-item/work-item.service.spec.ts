@@ -89,7 +89,7 @@ describe('WorkItemService', () => {
       expect(workItems).toEqual(dummyWorkItems);
     });
 
-    const req = httpMock.expectOne(baseUrl + '/all');
+    const req = httpMock.expectOne(baseUrl);
     expect(req.request.method).toBe('GET');
     req.flush(dummyWorkItems);
   });
@@ -116,7 +116,7 @@ describe('WorkItemService', () => {
       expect(workItem).toEqual(dummyWorkItem);
     });
 
-    const req = httpMock.expectOne(baseUrl + '/get/1');
+    const req = httpMock.expectOne(baseUrl + '/1');
     expect(req.request.method).toBe('GET');
     req.flush(dummyWorkItem);
   });
@@ -143,7 +143,7 @@ describe('WorkItemService', () => {
       expect(workItem).toEqual(newWorkItem);
     });
 
-    const req = httpMock.expectOne(baseUrl + '/add');
+    const req = httpMock.expectOne(baseUrl);
     expect(req.request.method).toBe('POST');
     expect(req.request.body).toEqual(newWorkItem);
     req.flush(newWorkItem);
@@ -160,7 +160,7 @@ describe('WorkItemService', () => {
       expect(response).toBeNull();
     });
 
-    const req = httpMock.expectOne(baseUrl + '/delete');
+    const req = httpMock.expectOne(baseUrl + '/');
     expect(req.request.method).toBe('DELETE');
     expect(req.request.body).toBe(idToDelete);
     req.flush(null);
@@ -168,7 +168,7 @@ describe('WorkItemService', () => {
 
   /**
    * Test updating an existing work item
-   * Verifies that the service correctly sends POST request to update a work item
+   * Verifies that the service correctly sends PUT request to update a work item
    */
   it('should update a work item', () => {
     const updatedWorkItem: WorkItem = {
@@ -188,8 +188,8 @@ describe('WorkItemService', () => {
       expect(workItem).toEqual(updatedWorkItem);
     });
 
-    const req = httpMock.expectOne(baseUrl + '/update');
-    expect(req.request.method).toBe('POST');
+    const req = httpMock.expectOne(baseUrl + '/');
+    expect(req.request.method).toBe('PUT');
     expect(req.request.body).toEqual(updatedWorkItem);
     req.flush(updatedWorkItem);
   });

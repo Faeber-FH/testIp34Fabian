@@ -67,7 +67,7 @@ describe('ActionFieldService', () => {
       expect(fields).toEqual(dummyActionFields);
     });
 
-    const req = httpMock.expectOne(baseUrl + '/all');
+    const req = httpMock.expectOne(baseUrl);
     expect(req.request.method).toBe('GET');
     req.flush(dummyActionFields);
   });
@@ -83,7 +83,7 @@ describe('ActionFieldService', () => {
       expect(field).toEqual(dummyActionField);
     });
 
-    const req = httpMock.expectOne(baseUrl + '/get/1');
+    const req = httpMock.expectOne(baseUrl + '/1');
     expect(req.request.method).toBe('GET');
     req.flush(dummyActionField);
   });
@@ -99,7 +99,7 @@ describe('ActionFieldService', () => {
       expect(field).toEqual(newActionField);
     });
 
-    const req = httpMock.expectOne(baseUrl + '/add');
+    const req = httpMock.expectOne(baseUrl);
     expect(req.request.method).toBe('POST');
     expect(req.request.body).toEqual(newActionField);
     req.flush(newActionField);
@@ -116,7 +116,7 @@ describe('ActionFieldService', () => {
       expect(response).toBeNull();
     });
 
-    const req = httpMock.expectOne(baseUrl + '/delete');
+    const req = httpMock.expectOne(baseUrl + '/');
     expect(req.request.method).toBe('DELETE');
     expect(req.request.body).toBe(idToDelete);
     req.flush(null);
@@ -125,7 +125,7 @@ describe('ActionFieldService', () => {
 
   /**
    * Test updating an existing action field
-   * Verifies that the service correctly sends POST request to update an action field
+   * Verifies that the service correctly sends PUT request to update an action field
    */
   it('should update an action field', () => {
     const updatedActionField: ActionField = {idActionField: 2, name: 'UpdatedName', goal: 'UpdatedGoal'};
@@ -134,8 +134,8 @@ describe('ActionFieldService', () => {
       expect(field).toEqual(updatedActionField);
     });
 
-    const req = httpMock.expectOne(baseUrl + '/update');
-    expect(req.request.method).toBe('POST');
+    const req = httpMock.expectOne(baseUrl + '/');
+    expect(req.request.method).toBe('PUT');
     expect(req.request.body).toEqual(updatedActionField);
     req.flush(updatedActionField);
   });
