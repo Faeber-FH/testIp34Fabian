@@ -6,10 +6,10 @@ import { DashboardData } from '../../manage-dashboards/components/create-dashboa
   providedIn: 'root'
 })
 export class DashboardService {
-  private dashboardsSubject = new BehaviorSubject<DashboardData[]>([]);
+  private readonly dashboardsSubject = new BehaviorSubject<DashboardData[]>([]);
   public dashboards$ = this.dashboardsSubject.asObservable();
 
-  private currentDashboardSubject = new BehaviorSubject<DashboardData | null>(null);
+  private readonly currentDashboardSubject = new BehaviorSubject<DashboardData | null>(null);
   public currentDashboard$ = this.currentDashboardSubject.asObservable();
 
   /**
