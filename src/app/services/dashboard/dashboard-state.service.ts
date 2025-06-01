@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
-import { DashboardData, DashboardVisualization } from '../../manage-visualizations/components/create-dashboard/create-dashboard.component';
+import { DashboardData, DashboardVisualization } from '../../manage-dashboards/components/create-dashboard/create-dashboard.component';
 
 /**
  * Service for managing dashboard state across components
@@ -54,11 +54,11 @@ export class DashboardStateService {
   addVisualizationToTile(visualization: DashboardVisualization): void {
     const currentVisualizations = [...this.visualizationsSubject.value];
     const tileIndex = visualization.tileIndex;
-    
+
     if (tileIndex >= 0 && tileIndex < currentVisualizations.length) {
       currentVisualizations[tileIndex] = visualization;
       this.visualizationsSubject.next(currentVisualizations);
-      
+
       // Update the dashboard data
       const currentDashboard = this.currentDashboardSubject.value;
       if (currentDashboard) {
@@ -73,7 +73,7 @@ export class DashboardStateService {
    */
   removeVisualizationFromTile(tileIndex: number): void {
     const currentVisualizations = [...this.visualizationsSubject.value];
-    
+
     if (tileIndex >= 0 && tileIndex < currentVisualizations.length) {
       currentVisualizations[tileIndex] = {
         tileIndex: tileIndex,
@@ -83,7 +83,7 @@ export class DashboardStateService {
         dataType: currentVisualizations[tileIndex].dataType
       };
       this.visualizationsSubject.next(currentVisualizations);
-      
+
       // Update the dashboard data
       const currentDashboard = this.currentDashboardSubject.value;
       if (currentDashboard) {

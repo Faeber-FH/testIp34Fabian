@@ -27,9 +27,9 @@ import { DashboardStateService } from '../../../services/dashboard/dashboard-sta
 
 
 @Component({
-  selector: 'app-manage-visualizations-overview',
-  templateUrl: './manage-visualizations-overview.component.html',
-  styleUrls: ['./manage-visualizations-overview.component.scss'],
+  selector: 'app-manage-dashboards-overview',
+  templateUrl: './manage-dashboards-overview.component.html',
+  styleUrls: ['./manage-dashboards-overview.component.scss'],
   standalone: true,
   imports: [
     CommonModule,
@@ -44,7 +44,7 @@ import { DashboardStateService } from '../../../services/dashboard/dashboard-sta
     CreateDashboardComponent
   ]
 })
-export class ManageVisualizationsOverviewComponent implements OnInit, OnDestroy {
+export class ManageDashboardsOverviewComponent implements OnInit, OnDestroy {
   private readonly focusTopicService = inject(FocusTopicService);
   private readonly projectService = inject(ProjectService);
   private readonly workItemService = inject(WorkItemService);

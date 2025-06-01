@@ -10,7 +10,7 @@ import {ChooseDataScreenComponent} from './manage-data/components/choose-data-sc
 import {TrackProgressOverviewComponent} from './track-progress/pages/overview/track-progress-overview.component';
 import {TrackFormComponent} from './track-progress/components/track-form/track-form.component';
 import { NotFoundComponent } from './error-handling/error-not-found/not-found.component';
-import { ManageVisualizationsOverviewComponent } from './manage-visualizations/pages/manage-visualizations-overview/manage-visualizations-overview.component';
+import { ManageDashboardsOverviewComponent } from './manage-dashboards/pages/manage-dashboards-overview/manage-dashboards-overview.component';
 
 /**
  * Defines the application's routes.
@@ -47,7 +47,7 @@ export const routes: Routes = [
       { path: 'track-progress', component: TrackProgressOverviewComponent },
       { path: 'track-progress/update/:id', component: TrackFormComponent },
       { path: 'track-progress/view/:id', component: TrackFormComponent },
-      { path: 'manage-dashboards', component: ManageVisualizationsOverviewComponent }
+      { path: 'manage-dashboards', component: ManageDashboardsOverviewComponent }
   ]},
   { path: '**', component: NotFoundComponent }
 ];

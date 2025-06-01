@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
-import { DashboardData } from '../../manage-visualizations/components/create-dashboard/create-dashboard.component';
+import { DashboardData } from '../../manage-dashboards/components/create-dashboard/create-dashboard.component';
 
 @Injectable({
   providedIn: 'root'
@@ -8,7 +8,7 @@ import { DashboardData } from '../../manage-visualizations/components/create-das
 export class DashboardService {
   private dashboardsSubject = new BehaviorSubject<DashboardData[]>([]);
   public dashboards$ = this.dashboardsSubject.asObservable();
-  
+
   private currentDashboardSubject = new BehaviorSubject<DashboardData | null>(null);
   public currentDashboard$ = this.currentDashboardSubject.asObservable();
 
@@ -34,7 +34,7 @@ export class DashboardService {
     const updatedDashboards = [...currentDashboards, dashboard];
     this.dashboardsSubject.next(updatedDashboards);
     this.currentDashboardSubject.next(dashboard);
-    
+
     // Store in localStorage for persistence
     this.saveDashboardsToLocalStorage(updatedDashboards);
   }
@@ -124,8 +124,8 @@ export class DashboardService {
    * Finds dashboards by selection criteria.
    */
   findDashboardsBySelection(selectionType: string, selectedItemId: number): DashboardData[] {
-    return this.dashboardsSubject.value.filter(dashboard => 
-      dashboard.selectionType === selectionType && 
+    return this.dashboardsSubject.value.filter(dashboard =>
+      dashboard.selectionType === selectionType &&
       dashboard.selectedItemId === selectedItemId
     );
   }
