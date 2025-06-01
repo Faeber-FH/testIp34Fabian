@@ -126,7 +126,7 @@ describe('FocusTopicService', () => {
 
     const req = httpMock.expectOne(baseUrl + '/' + idToDelete);
     expect(req.request.method).toBe('DELETE');
-    expect(req.request.body).toBe(idToDelete);
+    expect(req.request.body).toBeNull();
     req.flush(null);
   });
 
