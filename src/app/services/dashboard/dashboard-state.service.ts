@@ -9,8 +9,8 @@ import { DashboardData, DashboardVisualization } from '../../manage-dashboards/c
   providedIn: 'root'
 })
 export class DashboardStateService {
-  private currentDashboardSubject = new BehaviorSubject<DashboardData | null>(null);
-  private visualizationsSubject = new BehaviorSubject<DashboardVisualization[]>([]);
+  private readonly currentDashboardSubject = new BehaviorSubject<DashboardData | null>(null);
+  private readonly visualizationsSubject = new BehaviorSubject<DashboardVisualization[]>([]);
 
   /**
    * Gets the current dashboard data as an observable
