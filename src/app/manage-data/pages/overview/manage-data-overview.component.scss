@@ -1,0 +1,70 @@
+@use '@angular/material' as mat;
+
+.list-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  h2 {
+    margin: 0;
+    font-weight: 600;
+  }
+}
+
+// Make dropdowns larger
+.search-wrapper {
+  display: inline-block;
+  margin-right: 16px;
+  margin-bottom: 16px;
+
+  mat-form-field {
+    width: 300px;
+  }
+}
+
+table {
+  width: 100%;
+
+  th,
+  td {
+    padding: 12px 16px;
+  }
+
+  @include mat.table-overrides((background-color: #f5f5f5,
+    ));
+}
+
+.empty {
+  text-align: center;
+  font-style: italic;
+}
+
+.actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.mat-mdc-header-cell {
+  background: #e0e0e0;
+}
+
+.mat-mdc-icon-button {
+  line-height: 0;
+  min-width: 0;
+  padding: 0;
+
+  &:not(:last-child) {
+    margin-right: 8px;
+  }
+}
+
+.actions-cell {
+  white-space: nowrap;
+}

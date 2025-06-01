@@ -1,4 +1,4 @@
-.list-container {
+.action-field-form-container {
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -16,12 +16,6 @@
   h2 {
     margin: 0;
   }
-}
-
-.custom-tile-content {
-  display: flex;
-  justify-content: flex-start;
-  width: 100%;
 }
 
 .full-width {
@@ -48,3 +42,4 @@
   display: flex;
   gap: 1rem;
 }
+

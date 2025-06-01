@@ -1,7 +1,9 @@
+// Ensure html and body take up the full height of the viewport.
 html, body {
   height: 100%;
 }
 
+// Reset default body margin and set a global font family.
 body {
   margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif;
 }

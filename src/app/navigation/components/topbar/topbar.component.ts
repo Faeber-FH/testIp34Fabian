@@ -21,5 +21,4 @@ import {MatMenu, MatMenuItem, MatMenuTrigger} from '@angular/material/menu';
   styleUrl: './topbar.component.scss'
 })
 export class TopbarComponent {
-
 }

@@ -1,1 +1,65 @@
-<app-track-list/>
+@if (appState === AppState.Ready) {
+  <div class="list-container">
+
+    <!-- Page Header -->
+    <div class="toolbar">
+      <h2>Track Progress</h2>
+    </div>
+    <p>Double click on a project to get to a detail view.</p>
+
+    <!-- Search Functionality -->
+    <div class="search-wrapper">
+      <label for="project-search" class="search-label">Search by Name, Parent, or Points</label>
+      <input id="project-search" class="search-input" matInput (keyup)="applyFilter($event)" placeholder="Ex. Workplace Concept" #input>
+    </div>
+
+    <!-- Projects Table -->
+    <table mat-table [dataSource]="projects" class="mat-elevation-z1">
+
+      <!-- Project Name Column -->
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef>Project&nbsp;Name</th>
+        <td mat-cell *matCellDef="let proj">{{ proj.name }}</td>
+      </ng-container>
+
+      <!-- Parent Focus Topic Column -->
+      <ng-container matColumnDef="parentName">
+        <th mat-header-cell *matHeaderCellDef>Parent Focus Topic</th>
+        <td mat-cell *matCellDef="let proj">{{ proj.focusTopic?.name }}</td>
+      </ng-container>
+
+      <!-- Points Column -->
+      <ng-container matColumnDef="points">
+        <th mat-header-cell *matHeaderCellDef>Points for relevance</th>
+        <td mat-cell *matCellDef="let proj">{{ proj.points }}</td>
+      </ng-container>
+
+      <!-- Actions Column -->
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+        <td mat-cell *matCellDef="let item">
+          <button mat-icon-button color="primary" (click)="viewData(item); $event.stopPropagation()">
+            <mat-icon>visibility</mat-icon>
+          </button>
+          <button mat-icon-button color="primary" (click)="updateData(item); $event.stopPropagation()">
+            <mat-icon>edit</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <!-- Table Header Row -->
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+
+      <!-- Table Data Rows -->
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row  *matRowDef="let row; columns: displayedColumns;" (dblclick)="viewData(row)"></tr>
+
+      <!-- No Data Row -->
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell" [attr.colspan]="displayedColumns.length">No data matching the filter "{{input.value}}"</td>
+      </tr>
+    </table>
+  </div>
+} @else if (appState === AppState.Error) {
+  <app-error-display [errorMessage]="errorMessage" [showBackButton]="false"></app-error-display>
+}
