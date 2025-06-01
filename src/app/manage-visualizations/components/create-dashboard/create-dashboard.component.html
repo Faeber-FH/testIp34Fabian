@@ -12,10 +12,10 @@
             <input matInput formControlName="dashboardName" placeholder="Enter a descriptive name for your dashboard">
             <mat-hint>Choose a clear name that describes the content of this dashboard</mat-hint>
             <mat-error *ngIf="dashboardForm.get('dashboardName')?.hasError('required')">
-              Dashboard name is required
+              Dashboard title is required
             </mat-error>
             <mat-error *ngIf="dashboardForm.get('dashboardName')?.hasError('minlength')">
-              Dashboard name must be at least 3 characters long
+              Dashboard title must be at least 3 characters long
             </mat-error>
           </mat-form-field>
 

@@ -33,7 +33,7 @@ export class PieChartComponent implements OnChanges {
 
   // Chart options
   gradient = false;
-  showLegend = true;
+  showLegend = false;
   showLabels = true;
   isDoughnut = false;
   legendPosition: LegendPosition = LegendPosition.Below;

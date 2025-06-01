@@ -35,7 +35,7 @@ export class BarChartComponent implements OnChanges {
   showXAxis = true;
   showYAxis = true;
   gradient = false;
-  showLegend = true;
+  showLegend = false;
   showXAxisLabel = true;
   @Input() xAxisLabel = ''; // Default X-axis label, can be overridden
   showYAxisLabel = true;
