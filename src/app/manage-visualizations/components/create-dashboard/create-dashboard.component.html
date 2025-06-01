@@ -3,13 +3,14 @@
     <div class="content-wrapper">
       <!-- Dashboard Title -->
       <h1 class="dashboard-title">{{ dashboardTitle }}</h1>
-      
+
       <!-- Dashboard Form -->
       <form [formGroup]="dashboardForm" class="dashboard-form">
         <div class="form-header">
           <mat-form-field appearance="fill" class="name-field">
-            <mat-label>Name</mat-label>
-            <input matInput formControlName="dashboardName" placeholder="Enter dashboard name">
+            <mat-label>Dashboard Title</mat-label>
+            <input matInput formControlName="dashboardName" placeholder="Enter a descriptive name for your dashboard">
+            <mat-hint>Choose a clear name that describes the content of this dashboard</mat-hint>
             <mat-error *ngIf="dashboardForm.get('dashboardName')?.hasError('required')">
               Dashboard name is required
             </mat-error>
@@ -17,28 +18,32 @@
               Dashboard name must be at least 3 characters long
             </mat-error>
           </mat-form-field>
-          
+
           <div class="action-buttons">
-            <button mat-stroked-button (click)="onCancel()" class="cancel-button">
+            <button mat-stroked-button color="warn" (click)="onCancel()" class="cancel-button">
+              <mat-icon>close</mat-icon>
               Cancel
             </button>
-            <button mat-raised-button color="primary" 
-                    (click)="onSave()" 
+            <button mat-raised-button color="primary"
+                    (click)="onSave()"
                     [disabled]="!canSave"
                     class="save-button">
-              Save
+              <mat-icon>save</mat-icon>
+              Save Dashboard
             </button>
           </div>
         </div>
       </form>
-      
+
       <!-- Visualization Tiles -->
       <div class="visualization-grid" [ngClass]="getGridClass()">
-        <mat-card *ngFor="let visualization of visualizations; let i = index" 
+        <mat-card *ngFor="let visualization of visualizations; let i = index"
                   class="visualization-tile"
                   [class.filled]="visualization.attribute !== ''"
-                  (click)="onSelectTile(i)">
-          
+                  tabindex="0"
+                  (click)="onSelectTile(i)"
+                  (keydown.enter)="onSelectTile(i)">
+
           <!-- Empty Tile -->
           <div *ngIf="!visualization.attribute" class="empty-tile">
             <mat-icon class="tile-icon">image</mat-icon>
@@ -46,28 +51,28 @@
               Choose Visualisation
             </button>
           </div>
-          
+
           <!-- Filled Tile -->
           <div *ngIf="visualization.attribute" class="filled-tile">
             <!-- Remove Button -->
-            <button mat-icon-button 
+            <button mat-icon-button
                     class="remove-button"
                     (click)="removeVisualization(i); $event.stopPropagation()">
               <mat-icon>close</mat-icon>
             </button>
-            
+
             <!-- Visualization Content -->
             <div class="visualization-content">
               <!-- Pie Chart -->
               <ng-container *ngIf="visualization.chartType === 'pie'">
                 <h3 class="chart-title">{{ visualization.chartData.title }}</h3>
-                <app-pie-chart 
-                  [data]="visualization.chartData.values || []" 
+                <app-pie-chart
+                  [data]="visualization.chartData.values || []"
                   [labels]="visualization.chartData.labels || []"
                   class="dashboard-chart">
                 </app-pie-chart>
               </ng-container>
-              
+
               <!-- Bar Chart -->
               <ng-container *ngIf="visualization.chartType === 'bar'">
                 <h3 class="chart-title">{{ visualization.chartData.title }}</h3>
@@ -79,11 +84,11 @@
                   class="dashboard-chart">
                 </app-bar-chart>
               </ng-container>
-              
+
               <!-- String List -->
               <ng-container *ngIf="visualization.chartType === 'list'">
-                <app-string-list 
-                  [items]="visualization.chartData.items || []" 
+                <app-string-list
+                  [items]="visualization.chartData.items || []"
                   [listTitle]="visualization.chartData.title || ''"
                   class="dashboard-list">
                 </app-string-list>
@@ -92,7 +97,7 @@
           </div>
         </mat-card>
       </div>
-      
+
       <!-- Info Message -->
       <div class="info-message" *ngIf="!allTilesFilled">
         <mat-icon>info</mat-icon>

@@ -32,7 +32,7 @@ export class PieChartComponent implements OnChanges {
   chartData: PieChartData[] = [];
 
   // Chart options
-  gradient = true;
+  gradient = false;
   showLegend = true;
   showLabels = true;
   isDoughnut = false;
@@ -41,7 +41,12 @@ export class PieChartComponent implements OnChanges {
     name: 'cool',
     selectable: true,
     group: ScaleType.Ordinal,
-    domain: ['#5AA454', '#A10A28', '#C7B42C', '#AAAAAA']
+    domain: [
+      '#5AA454', '#A10A28', '#C7B42C', '#AAAAAA',
+      '#FAC500', '#1F77B4', '#FF7F0E', '#2CA02C',
+      '#D62728', '#9467BD', '#8C564B', '#E377C2',
+      '#7F7F7F', '#BCBD22', '#17BECF', '#AEC7E8'
+    ]
   };
 
   /**

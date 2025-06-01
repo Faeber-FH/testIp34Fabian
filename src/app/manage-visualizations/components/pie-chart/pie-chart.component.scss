@@ -1,1 +1,57 @@
-/* Styles for the PieChartComponent */ 
+.pie-chart-container {
+  width: 100%;
+  height: auto;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  
+  ::ng-deep {
+    .ngx-charts {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    
+    .legend-entries {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      justify-content: center !important;
+      gap: 10px !important;
+      padding: 20px 10px 10px !important;
+      background: white;
+      max-width: 100% !important;
+      overflow: visible !important;
+    }
+    
+    .legend-entry {
+      display: flex !important;
+      align-items: center !important;
+      gap: 6px !important;
+      font-size: 13px !important;
+      padding: 4px 8px !important;
+    }
+    
+    .legend-label {
+      color: #424242 !important;
+      font-weight: 500 !important;
+    }
+    
+    .pie-label {
+      font-size: 13px !important;
+      font-weight: 500 !important;
+      fill: #333333 !important;
+      stroke: none !important;
+    }
+    
+    .arc {
+      stroke: white !important;
+      stroke-width: 0px !important;
+      transition: opacity 0.3s ease !important;
+    }
+    
+    .arc:hover {
+      opacity: 0.85 !important;
+      cursor: pointer !important;
+    }
+  }
+} 

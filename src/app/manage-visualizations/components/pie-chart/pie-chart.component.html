@@ -1,4 +1,4 @@
-<div style="width: 100%; height: 400px;">
+<div class="pie-chart-container">
   <ngx-charts-pie-chart
     [scheme]="colorScheme"
     [results]="chartData"
@@ -7,9 +7,10 @@
     [legendPosition]="legendPosition"
     [labels]="showLabels"
     [doughnut]="isDoughnut"
+    [animations]="true"
     (select)="onSelect($event)"
     (activate)="onActivate($event)"
     (deactivate)="onDeactivate($event)"
   >
   </ngx-charts-pie-chart>
-</div> 
+</div>
