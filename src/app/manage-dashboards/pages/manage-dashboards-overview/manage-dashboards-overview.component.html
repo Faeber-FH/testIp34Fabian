@@ -146,6 +146,7 @@
       [title]="getVisualizationTitle()"
       [workItemCategory]="getDataTypeLabel()"
       [showAddButton]="isAddingVisualization"
+      [selectionType]="selectedSelectionType ? selectedSelectionType : undefined"
       (cancelVisualization)="onCancelVisualization()"
       (addVisualization)="onAddVisualizationToTile($event)">
     </app-add-visualization>

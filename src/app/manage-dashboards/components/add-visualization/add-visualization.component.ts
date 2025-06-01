@@ -42,6 +42,7 @@ export class AddVisualizationComponent implements OnInit, OnDestroy {
   @Input() title = '';
   @Input() workItemCategory?: string;
   @Input() showAddButton = false;
+  @Input() selectionType?: 'focusTopic' | 'program' | 'actionField';
   @Output() cancelVisualization = new EventEmitter<void>();
   @Output() addVisualization = new EventEmitter<{ attribute: string; chartType: 'pie' | 'bar' | 'list'; chartData: { labels?: string[]; values?: number[]; items?: string[]; xAxisLabel?: string; yAxisLabel?: string; title?: string } }>();
 
@@ -392,7 +393,22 @@ export class AddVisualizationComponent implements OnInit, OnDestroy {
    * Gets the current attributes based on dataType.
    */
   get currentAttributes(): string[] {
-    return this.dataType === 'project' ? this.projectAttributes : this.workItemAttributes;
+    if (this.dataType === 'project') {
+      // Filter out attributes based on selectionType
+      let attributes = [...this.projectAttributes];
+
+      if (this.selectionType === 'focusTopic') {
+        // Remove focusTopic when showing projects for a focus topic
+        attributes = attributes.filter(attr => attr !== 'focusTopic');
+      } else if (this.selectionType === 'program') {
+        // Remove program when showing projects for a program
+        attributes = attributes.filter(attr => attr !== 'program');
+      }
+
+      return attributes;
+    }
+
+    return this.workItemAttributes;
   }
 
   /**

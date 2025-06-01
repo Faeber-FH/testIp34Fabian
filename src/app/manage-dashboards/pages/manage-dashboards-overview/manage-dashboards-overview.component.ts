@@ -89,7 +89,7 @@ export class ManageDashboardsOverviewComponent implements OnInit, OnDestroy {
   currentScreen: 'selection' | 'dashboard' | 'visualization' = 'selection';
 
   // Selected items
-  selectedSelectionType: string | null = null;
+  selectedSelectionType: "program" | "actionField" | "focusTopic" | null = null;
   selectedProgram: Program | null = null;
   selectedActionField: ActionField | null = null;
   selectedFocusTopic: FocusTopic | null = null;
@@ -219,7 +219,7 @@ export class ManageDashboardsOverviewComponent implements OnInit, OnDestroy {
     // Listen to selection type changes
     this.visualizationForm.get('selectionType')?.valueChanges
       .pipe(takeUntil(this.destroy$))
-      .subscribe((selectionType) => {
+      .subscribe((selectionType: "program" | "actionField" | "focusTopic" | null) => {
         this.selectedSelectionType = selectionType;
 
         // Clear selections without emitting events to prevent flicker
