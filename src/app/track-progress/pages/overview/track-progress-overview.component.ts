@@ -1,6 +1,6 @@
 import { Component, inject, OnInit, OnDestroy } from '@angular/core';
 import { Router } from '@angular/router';
-import { CommonModule } from '@angular/common'; // CommonModule for @if, etc.
+import { CommonModule } from '@angular/common';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatButtonModule } from '@angular/material/button';
@@ -13,7 +13,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { ProjectService } from '../../../services/project.service';
 import { Project } from '../../../models/project.model';
 import { AppState } from '../../../models/app-state.model';
-import { ErrorDisplayComponent } from '../../../shared/components/error-display/error-display.component';
+import { ErrorDisplayComponent } from '../../../error-handling/error-display/error-display.component';
 
 /**
  * TrackProgressOverviewComponent displays a list of projects to track their progress.

@@ -20,7 +20,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { CommonModule, KeyValuePipe } from '@angular/common';
 import { MatSelectModule } from '@angular/material/select';
-import { ErrorDisplayComponent } from '../../../shared/components/error-display/error-display.component';
+import { ErrorDisplayComponent } from '../../../error-handling/error-display/error-display.component';
 
 /**
  * Component for displaying and managing all data entities.

@@ -203,5 +203,4 @@ describe('TrackProgressOverviewComponent', () => {
     expect(component.projects.filteredData.length).toBe(1);
     expect(component.projects.filteredData[0].points).toBe(5);
   }));
-
 });

@@ -14,7 +14,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { FocusTopic } from '../../../models/focus-topic.model';
 import { Subject, takeUntil } from 'rxjs';
 import { CommonModule, NgIf } from '@angular/common';
-import { ErrorDisplayComponent } from '../../../shared/components/error-display/error-display.component';
+import { ErrorDisplayComponent } from '../../../error-handling/error-display/error-display.component';
 
 /**
  * Focus Topic Form Component
