@@ -21,6 +21,6 @@ export class CategoryService {
    * @returns An Observable emitting an array of Category objects.
    */
   getCategories(): Observable<Category[]> {
-    return this.http.get<Category[]>(this.baseUrl + '/all');
+    return this.http.get<Category[]>(this.baseUrl);
   }
 }

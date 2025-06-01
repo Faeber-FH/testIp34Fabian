@@ -19,7 +19,7 @@ export class ProjectService {
    * @returns An Observable emitting an array of Project objects.
    */
   getProjects(): Observable<Project[]> {
-    return this.http.get<Project[]>(this.baseUrl + '/all');
+    return this.http.get<Project[]>(this.baseUrl);
   }
 
   /**
@@ -28,7 +28,7 @@ export class ProjectService {
    * @returns An Observable emitting the Project object.
    */
   getProject(id: number): Observable<Project> {
-    return this.http.get<Project>(this.baseUrl + '/get/' + id);
+    return this.http.get<Project>(this.baseUrl + '/' + id);
   }
 
   /**
@@ -37,7 +37,7 @@ export class ProjectService {
    * @returns An Observable emitting the added Project object.
    */
   addProject(project: Project): Observable<Project> {
-    return this.http.post<Project>(this.baseUrl + '/add', project);
+    return this.http.post<Project>(this.baseUrl, project);
   }
 
   /**
@@ -46,9 +46,7 @@ export class ProjectService {
    * @returns An Observable emitting void upon successful deletion.
    */
   deleteProject(idProject: number): Observable<void> {
-    return this.http.delete<void>(this.baseUrl + '/delete', {
-      body: idProject
-    });
+    return this.http.delete<void>(this.baseUrl + '/' + idProject);
   }
 
   /**
@@ -57,7 +55,7 @@ export class ProjectService {
    * @returns An Observable emitting the updated Project object.
    */
   updateProject(project: Project): Observable<Project> {
-    return this.http.post<Project>(this.baseUrl + '/update', project);
+    return this.http.put<Project>(this.baseUrl + '/' + project.idProject, project);
   }
 
   /**
@@ -66,6 +64,6 @@ export class ProjectService {
    * @returns An Observable emitting the updated Project object.
    */
   updateProgress(project: Project): Observable<Project> {
-    return this.http.post<Project>(this.baseUrl + '/progress/update', project);
+    return this.http.put<Project>(this.baseUrl + '/progress/' + project.idProject, project);
   }
 }

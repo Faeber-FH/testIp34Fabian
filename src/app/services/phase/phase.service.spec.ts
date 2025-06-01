@@ -66,7 +66,7 @@ describe('PhaseService', () => {
       expect(phases).toEqual(dummyPhases);
     });
 
-    const req = httpMock.expectOne(baseUrl + '/all');
+    const req = httpMock.expectOne(baseUrl);
     expect(req.request.method).toBe('GET');
     req.flush(dummyPhases);
   });

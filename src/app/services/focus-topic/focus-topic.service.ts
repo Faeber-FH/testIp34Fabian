@@ -21,7 +21,7 @@ export class FocusTopicService {
    * @returns An Observable emitting an array of FocusTopic objects.
    */
   getFocusTopics(): Observable<FocusTopic[]> {
-    return this.http.get<FocusTopic[]>(this.baseUrl + '/all');
+    return this.http.get<FocusTopic[]>(this.baseUrl);
   }
 
   /**
@@ -30,7 +30,7 @@ export class FocusTopicService {
    * @returns An Observable emitting the FocusTopic object.
    */
   getFocusTopic(id: number): Observable<FocusTopic> {
-    return this.http.get<FocusTopic>(this.baseUrl + '/get/' + id);
+    return this.http.get<FocusTopic>(this.baseUrl + '/' + id);
   }
 
   /**
@@ -39,7 +39,7 @@ export class FocusTopicService {
    * @returns An Observable emitting the added FocusTopic object.
    */
   addFocusTopic(focusTopic: FocusTopic): Observable<FocusTopic> {
-    return this.http.post<FocusTopic>(this.baseUrl + '/add', focusTopic);
+    return this.http.post<FocusTopic>(this.baseUrl, focusTopic);
   }
 
   /**
@@ -48,9 +48,7 @@ export class FocusTopicService {
    * @returns An Observable emitting void upon successful deletion.
    */
   deleteFocusTopic(idFocusTopic: number): Observable<void> {
-    return this.http.delete<void>(this.baseUrl + '/delete', {
-      body: idFocusTopic
-    });
+    return this.http.delete<void>(this.baseUrl + '/' + idFocusTopic);
   }
 
   /**
@@ -59,6 +57,6 @@ export class FocusTopicService {
    * @returns An Observable emitting the updated FocusTopic object.
    */
   updateFocusTopic(focusTopic: FocusTopic): Observable<FocusTopic> {
-    return this.http.post<FocusTopic>(this.baseUrl + '/update', focusTopic);
+    return this.http.put<FocusTopic>(this.baseUrl + '/' + focusTopic.idFocusTopic, focusTopic);
   }
 }

@@ -21,7 +21,7 @@ export class ActionFieldService {
    * @returns An Observable emitting an array of ActionField objects.
    */
   getActionFields(): Observable<ActionField[]> {
-    return this.http.get<ActionField[]>(this.baseUrl + '/all');
+    return this.http.get<ActionField[]>(this.baseUrl);
   }
 
   /**
@@ -30,7 +30,7 @@ export class ActionFieldService {
    * @returns An Observable emitting the ActionField object.
    */
   getActionField(id: number): Observable<ActionField> {
-    return this.http.get<ActionField>(this.baseUrl + '/get/' + id);
+    return this.http.get<ActionField>(this.baseUrl + '/' + id);
   }
 
   /**
@@ -39,7 +39,7 @@ export class ActionFieldService {
    * @returns An Observable emitting the added ActionField object.
    */
   addActionField(actionField: ActionField): Observable<ActionField> {
-    return this.http.post<ActionField>(this.baseUrl + '/add', actionField);
+    return this.http.post<ActionField>(this.baseUrl, actionField);
   }
 
   /**
@@ -48,9 +48,7 @@ export class ActionFieldService {
    * @returns An Observable emitting void upon successful deletion.
    */
   deleteActionField(idActionField: number): Observable<void> {
-    return this.http.delete<void>(this.baseUrl + '/delete', {
-      body: idActionField
-    });
+    return this.http.delete<void>(this.baseUrl + '/' + idActionField);
   }
 
   /**
@@ -59,6 +57,6 @@ export class ActionFieldService {
    * @returns An Observable emitting the updated ActionField object.
    */
   updateActionField(actionField: ActionField): Observable<ActionField> {
-    return this.http.post<ActionField>(this.baseUrl + '/update', actionField);
+    return this.http.put<ActionField>(this.baseUrl + '/' + actionField.idActionField, actionField);
   }
 }

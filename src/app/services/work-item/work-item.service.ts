@@ -21,7 +21,7 @@ export class WorkItemService {
    * @returns An Observable emitting an array of WorkItem objects.
    */
   getWorkItems(): Observable<WorkItem[]> {
-    return this.http.get<WorkItem[]>(this.baseUrl + '/all');
+    return this.http.get<WorkItem[]>(this.baseUrl);
   }
 
   /**
@@ -30,7 +30,7 @@ export class WorkItemService {
    * @returns An Observable emitting the WorkItem object.
    */
   getWorkItem(id: number): Observable<WorkItem> {
-    return this.http.get<WorkItem>(this.baseUrl + '/get/' + id);
+    return this.http.get<WorkItem>(this.baseUrl + '/' + id);
   }
 
   /**
@@ -39,7 +39,7 @@ export class WorkItemService {
    * @returns An Observable emitting the added WorkItem object.
    */
   addWorkItem(workItem: WorkItem): Observable<WorkItem> {
-    return this.http.post<WorkItem>(this.baseUrl + '/add', workItem);
+    return this.http.post<WorkItem>(this.baseUrl, workItem);
   }
 
   /**
@@ -48,9 +48,7 @@ export class WorkItemService {
    * @returns An Observable emitting void upon successful deletion.
    */
   deleteWorkItem(idWorkItem: number): Observable<void> {
-    return this.http.delete<void>(this.baseUrl + '/delete', {
-      body: idWorkItem
-    });
+    return this.http.delete<void>(this.baseUrl + '/' + idWorkItem);
   }
 
   /**
@@ -59,6 +57,6 @@ export class WorkItemService {
    * @returns An Observable emitting the updated WorkItem object.
    */
   updateWorkItem(workItem: WorkItem): Observable<WorkItem> {
-    return this.http.post<WorkItem>(this.baseUrl + '/update', workItem);
+    return this.http.put<WorkItem>(this.baseUrl + '/' + workItem.idWorkItem, workItem);
   }
 }

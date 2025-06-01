@@ -21,6 +21,6 @@ export class ProviderService {
    * @returns An Observable emitting an array of Provider objects.
    */
   getProviders(): Observable<Provider[]> {
-    return this.http.get<Provider[]>(this.baseUrl + '/all');
+    return this.http.get<Provider[]>(this.baseUrl);
   }
 }

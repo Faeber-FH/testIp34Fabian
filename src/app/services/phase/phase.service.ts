@@ -21,6 +21,6 @@ export class PhaseService {
    * @returns An Observable emitting an array of Phase objects.
    */
   getPhases(): Observable<Phase[]> {
-    return this.http.get<Phase[]>(this.baseUrl + '/all');
+    return this.http.get<Phase[]>(this.baseUrl);
   }
 }

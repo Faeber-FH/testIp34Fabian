@@ -66,7 +66,7 @@ describe('CategoryService', () => {
       expect(categories).toEqual(dummyCategories);
     });
 
-    const req = httpMock.expectOne(baseUrl + '/all');
+    const req = httpMock.expectOne(baseUrl);
     expect(req.request.method).toBe('GET');
     req.flush(dummyCategories);
   });

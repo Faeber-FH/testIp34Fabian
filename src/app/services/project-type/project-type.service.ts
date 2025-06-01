@@ -21,6 +21,6 @@ export class ProjectTypeService {
    * @returns An Observable emitting an array of ProjectType objects.
    */
   getProjectTypes(): Observable<ProjectType[]> {
-    return this.http.get<ProjectType[]>(this.baseUrl + '/all');
+    return this.http.get<ProjectType[]>(this.baseUrl);
   }
 }

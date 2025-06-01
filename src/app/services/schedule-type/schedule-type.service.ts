@@ -21,6 +21,6 @@ export class ScheduleTypeService {
    * @returns An Observable emitting an array of ScheduleType objects.
    */
   getScheduleTypes(): Observable<ScheduleType[]> {
-    return this.http.get<ScheduleType[]>(this.baseUrl + '/all');
+    return this.http.get<ScheduleType[]>(this.baseUrl);
   }
 }

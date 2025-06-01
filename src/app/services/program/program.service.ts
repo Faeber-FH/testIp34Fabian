@@ -21,7 +21,7 @@ export class ProgramService {
    * @returns An Observable emitting an array of Program objects.
    */
   getPrograms(): Observable<Program[]> {
-    return this.http.get<Program[]>(this.baseUrl + '/all');
+    return this.http.get<Program[]>(this.baseUrl);
   }
 
   /**
@@ -30,7 +30,7 @@ export class ProgramService {
    * @returns An Observable emitting the Program object.
    */
   getProgram(id: number): Observable<Program> {
-    return this.http.get<Program>(this.baseUrl + '/get/' + id);
+    return this.http.get<Program>(this.baseUrl + '/' + id);
   }
 
   /**
@@ -39,18 +39,15 @@ export class ProgramService {
    * @returns An Observable emitting the added Program object.
    */
   addProgram(program: Program): Observable<Program> {
-    return this.http.post<Program>(this.baseUrl + '/add', program);
+    return this.http.post<Program>(this.baseUrl , program);
   }
-
   /**
    * Deletes a program by its ID.
    * @param idProgram The ID of the program to delete.
    * @returns An Observable emitting void upon successful deletion.
    */
   deleteProgram(idProgram: number): Observable<void> {
-    return this.http.delete<void>(this.baseUrl + '/delete', {
-      body: idProgram
-    });
+    return this.http.delete<void>(this.baseUrl + '/' + idProgram);
   }
 
   /**
@@ -59,6 +56,6 @@ export class ProgramService {
    * @returns An Observable emitting the updated Program object.
    */
   updateProgram(program: Program): Observable<Program> {
-    return this.http.post<Program>(this.baseUrl + '/update', program);
+    return this.http.put<Program>(this.baseUrl + '/' + program.idProgram, program);
   }
 }
