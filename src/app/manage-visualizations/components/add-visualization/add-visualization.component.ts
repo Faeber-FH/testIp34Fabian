@@ -186,36 +186,36 @@ export class AddVisualizationComponent implements OnInit, OnDestroy {
   private visualizeStringAttribute(items: (Project | WorkItem)[], attribute: string): void {
     this.listItems = items.map(item => {
       const value = item[attribute as keyof (Project | WorkItem)];
-      
+
       // Handle boolean values
       if (typeof value === 'boolean') {
         return value ? 'Yes' : 'No';
       }
-      
+
       // Handle null/undefined
       if (value === null || value === undefined) {
         return 'N/A';
       }
-      
+
       // Handle date formatting
       if (typeof value === 'string') {
         // Format dates for startDate and endDate (YYYY-MM-DD)
         if ((attribute === 'startDate' || attribute === 'endDate') && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
           return this.formatDateEuropean(value);
         }
-        
+
         // Format datetime for created field (ISO format)
         if (attribute === 'created' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/.test(value)) {
           return this.formatDateTimeEuropean(value);
         }
-        
+
         return value;
       }
-      
+
       if (typeof value === 'number') {
         return value.toString();
       }
-      
+
       return 'N/A';
     });
 
@@ -315,23 +315,23 @@ export class AddVisualizationComponent implements OnInit, OnDestroy {
   onAddVisualization(): void {
     const selectedAttribute = this.visualizationForm.get('selectedProjectAttribute')?.value;
     if (!selectedAttribute || !this.hasData) return;
-    
+
     // Ensure we have generated the visualization before emitting
     if (!this.showPieChart && !this.showBarChart && !this.showList) {
       console.warn('No visualization generated yet');
       return;
     }
-    
+
     const visualizationData = {
       attribute: selectedAttribute,
       chartType: this.getCurrentChartType(),
       chartData: this.getCurrentChartData()
     };
-    
+
     console.log('Emitting visualization data:', visualizationData);
     this.addVisualization.emit(visualizationData);
   }
-  
+
   /**
    * Gets the current chart type.
    */
@@ -341,16 +341,16 @@ export class AddVisualizationComponent implements OnInit, OnDestroy {
     if (this.showList) return 'list';
     return 'pie'; // default
   }
-  
+
   /**
    * Gets the current chart data.
    */
   private getCurrentChartData(): { labels?: string[]; values?: number[]; items?: string[]; xAxisLabel?: string; yAxisLabel?: string; title?: string } {
     const selectedAttribute = this.visualizationForm.get('selectedProjectAttribute')?.value;
     const formattedAttribute = this.formatAttributeName(selectedAttribute || '');
-    
+
     let chartData: { labels?: string[]; values?: number[]; items?: string[]; xAxisLabel?: string; yAxisLabel?: string; title?: string } = {};
-    
+
     if (this.showPieChart) {
       chartData = {
         labels: [...this.chartLabels],
@@ -371,11 +371,11 @@ export class AddVisualizationComponent implements OnInit, OnDestroy {
         title: formattedAttribute
       };
     }
-    
+
     console.log('Current chart data:', chartData);
     return chartData;
   }
-  
+
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
@@ -451,17 +451,17 @@ export class AddVisualizationComponent implements OnInit, OnDestroy {
   private formatDateTimeEuropean(dateTimeString: string): string {
     try {
       const date = new Date(dateTimeString);
-      
+
       // Format date parts
       const day = date.getDate().toString().padStart(2, '0');
       const month = (date.getMonth() + 1).toString().padStart(2, '0');
       const year = date.getFullYear();
-      
+
       // Format time parts (convert to MEZ/CET timezone)
       // Note: This is a simple conversion. For production, consider using a proper timezone library
       const hours = date.getHours().toString().padStart(2, '0');
       const minutes = date.getMinutes().toString().padStart(2, '0');
-      
+
       return `${day}.${month}.${year} ${hours}:${minutes} MEZ`;
     } catch {
       return dateTimeString;

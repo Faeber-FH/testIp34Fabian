@@ -193,6 +193,14 @@
 .visualization-section {
   width: 100%;
   animation: fadeIn 0.3s ease-in;
+  
+  .visualization-preview-title {
+    font-size: 24px;
+    font-weight: 500;
+    color: #333;
+    text-align: center;
+    margin: 0 0 32px 0;
+  }
 }
 
 .chart-card {

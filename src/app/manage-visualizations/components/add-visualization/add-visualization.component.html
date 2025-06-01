@@ -50,6 +50,7 @@
 
       <!-- Chart Display Area -->
       <div *ngIf="hasData && visualizationForm.get('selectedProjectAttribute')?.value" class="visualization-section">
+        <h2 class="visualization-preview-title">Visualization Preview</h2>
         <div *ngIf="isLoadingChartData" class="loading-container">
           <mat-spinner diameter="40"></mat-spinner>
           <p>Generating visualization...</p>
