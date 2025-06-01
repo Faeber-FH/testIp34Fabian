@@ -3,7 +3,7 @@
   <div *ngIf="currentScreen === 'selection'" class="selection-screen">
     <div class="content-wrapper">
       <h1 class="page-title">Create Dashboard</h1>
-      <p class="page-subtitle">Select the data source and type for your dashboard</p>
+      <p class="page-subtitle">Select the data source for your dashboard</p>
 
       <div *ngIf="appState === AppState.Error" class="error-message">
         <p>Failed to load data. Please try again later.</p>
@@ -107,7 +107,7 @@
                     [disabled]="!visualizationForm.valid"
                     class="create-button">
               <mat-icon>insert_chart</mat-icon>
-              Create Visualization
+              Create Dashboard
             </button>
           </div>
         </form>
