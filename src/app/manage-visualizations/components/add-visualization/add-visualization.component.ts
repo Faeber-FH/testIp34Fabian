@@ -347,7 +347,7 @@ export class AddVisualizationComponent implements OnInit, OnDestroy {
    */
   private getCurrentChartData(): { labels?: string[]; values?: number[]; items?: string[]; xAxisLabel?: string; yAxisLabel?: string; title?: string } {
     const selectedAttribute = this.visualizationForm.get('selectedProjectAttribute')?.value;
-    const formattedAttribute = this.formatAttributeName(selectedAttribute || '');
+    const formattedAttribute = this.formatAttributeName(selectedAttribute ?? '');
 
     let chartData: { labels?: string[]; values?: number[]; items?: string[]; xAxisLabel?: string; yAxisLabel?: string; title?: string } = {};
 
