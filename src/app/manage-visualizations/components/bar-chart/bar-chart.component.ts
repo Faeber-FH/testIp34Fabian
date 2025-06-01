@@ -3,6 +3,9 @@ import { NgxChartsModule, ScaleType } from '@swimlane/ngx-charts';
 import { CommonModule } from '@angular/common';
 import { BarChartData } from '../../../models/bar-chart-data.model';
 
+/**
+ * BarChartComponent is a component that displays a bar chart.
+ */
 @Component({
   selector: 'app-bar-chart',
   templateUrl: './bar-chart.component.html',
@@ -34,9 +37,9 @@ export class BarChartComponent implements OnChanges {
   gradient = false;
   showLegend = true;
   showXAxisLabel = true;
-  @Input() xAxisLabel = 'Country'; // Default X-axis label, can be overridden
+  @Input() xAxisLabel = ''; // Default X-axis label, can be overridden
   showYAxisLabel = true;
-  @Input() yAxisLabel = 'Value'; // Default Y-axis label, can be overridden
+  @Input() yAxisLabel = ''; // Default Y-axis label, can be overridden
   colorScheme = {
     name: 'cool',
     selectable: true,
@@ -92,4 +95,4 @@ export class BarChartComponent implements OnChanges {
   onDeactivate(event: BarChartData): void {
     console.log('Deactivate', JSON.parse(JSON.stringify(event)));
   }
-} 
+}

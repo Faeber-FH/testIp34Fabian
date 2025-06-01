@@ -1,6 +1,9 @@
 import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
+/**
+ * StringListComponent is a component that displays a list of strings.
+ */
 @Component({
   selector: 'app-string-list',
   templateUrl: './string-list.component.html',
@@ -18,4 +21,4 @@ export class StringListComponent {
    * Optional title for the list.
    */
   @Input() listTitle: string | null = null;
-} 
+}

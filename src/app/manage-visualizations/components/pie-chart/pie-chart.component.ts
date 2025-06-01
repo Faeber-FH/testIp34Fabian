@@ -3,6 +3,9 @@ import { NgxChartsModule, ScaleType, LegendPosition } from '@swimlane/ngx-charts
 import { CommonModule } from '@angular/common';
 import { PieChartData } from '../../../models/pie-chart-data.model';
 
+/**
+ * PieChartComponent is a component that displays a pie chart.
+ */
 @Component({
   selector: 'app-pie-chart',
   templateUrl: './pie-chart.component.html',
@@ -90,4 +93,4 @@ export class PieChartComponent implements OnChanges {
   onDeactivate(data: PieChartData): void {
     console.log('Deactivate', JSON.parse(JSON.stringify(data)));
   }
-} 
+}

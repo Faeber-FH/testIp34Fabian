@@ -2,6 +2,7 @@
 .overview-container {
   padding: 20px;
   font-family: Arial, sans-serif;
+  min-height: calc(100vh - 100px);
 }
 
 .loading-indicator,
@@ -76,32 +77,13 @@
   }
 }
 
-/* Container for any displayed visualization (chart or list) */
-.chart-display-area {
-  margin-top: 20px;
-}
+/* Responsive Design */
+@media (max-width: 768px) {
+  .dropdown-row {
+    flex-direction: column;
+  }
 
-.visualization-item-container {
-  margin-top: 25px; // General top margin for any visualization item
-  padding: 10px;
-  border-radius: 4px;
+  .dropdown-field {
+    min-width: 100%;
+  }
 }
-
-.list-visualization-container {
-  // Specific styles for list container if different from generic .visualization-item-container
-  // For now, relying on string-list.component.scss for internal list styling.
-  // We can add background or border here if needed for the overview page context.
-  background-color: #ffffff; // Example: give it a white background on the overview page
-  border: 1px solid #e0e0e0;
-}
-
-.no-data-message {
-  padding: 15px;
-  text-align: center;
-  color: #555;
-  font-style: italic;
-  background-color: #f9f9f9;
-  border: 1px dashed #ddd;
-  border-radius: 4px;
-  margin-top: 20px;
-} 
