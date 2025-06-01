@@ -31,7 +31,7 @@ test-frontend-job:
     - npm ci
     - npx playwright install
     - npx playwright install-deps
-    - npm run test
+    - npm run test:single-run
   artifacts:
     reports:
       junit: test-results/junit.xml
