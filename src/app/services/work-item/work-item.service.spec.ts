@@ -160,7 +160,7 @@ describe('WorkItemService', () => {
       expect(response).toBeNull();
     });
 
-    const req = httpMock.expectOne(baseUrl + '/');
+    const req = httpMock.expectOne(baseUrl + '/' + idToDelete);
     expect(req.request.method).toBe('DELETE');
     expect(req.request.body).toBe(idToDelete);
     req.flush(null);
@@ -188,7 +188,7 @@ describe('WorkItemService', () => {
       expect(workItem).toEqual(updatedWorkItem);
     });
 
-    const req = httpMock.expectOne(baseUrl + '/');
+    const req = httpMock.expectOne(baseUrl + '/' + updatedWorkItem.idWorkItem);
     expect(req.request.method).toBe('PUT');
     expect(req.request.body).toEqual(updatedWorkItem);
     req.flush(updatedWorkItem);

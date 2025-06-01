@@ -99,7 +99,7 @@ describe('ProgramService', () => {
       expect(program).toEqual(newProgram);
     });
 
-    const req = httpMock.expectOne(baseUrl + '/');
+    const req = httpMock.expectOne(baseUrl);
     expect(req.request.method).toBe('POST');
     expect(req.request.body).toEqual(newProgram);
     req.flush(newProgram);
@@ -116,7 +116,7 @@ describe('ProgramService', () => {
       expect(response).toBeNull();
     });
 
-    const req = httpMock.expectOne(baseUrl);
+    const req = httpMock.expectOne(baseUrl + '/' + idToDelete);
     expect(req.request.method).toBe('DELETE');
     expect(req.request.body).toBe(idToDelete);
     req.flush(null);
@@ -133,7 +133,7 @@ describe('ProgramService', () => {
       expect(program).toEqual(updatedProgram);
     });
 
-    const req = httpMock.expectOne(baseUrl + '/');
+    const req = httpMock.expectOne(baseUrl + '/' + updatedProgram.idProgram);
     expect(req.request.method).toBe('PUT');
     expect(req.request.body).toEqual(updatedProgram);
     req.flush(updatedProgram);
