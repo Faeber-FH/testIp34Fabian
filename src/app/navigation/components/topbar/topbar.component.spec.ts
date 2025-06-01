@@ -54,12 +54,17 @@ describe('TopbarComponent', () => {
   });
 
   /**
-   * Tests that the spacer element is present for layout purposes.
-   * Verifies the spacer span element exists to push content to the right.
+   * Tests that the welcome message is displayed correctly.
+   * Verifies the title and subtitle text are present.
    */
-  it('should have a spacer element', () => {
-    const spacer = fixture.debugElement.query(By.css('.spacer'));
-    expect(spacer).toBeTruthy();
+  it('should display welcome message', () => {
+    const title = fixture.debugElement.query(By.css('.title'));
+    const subtitle = fixture.debugElement.query(By.css('.subtitle'));
+    
+    expect(title).toBeTruthy();
+    expect(title.nativeElement.textContent).toBe('Hello User!');
+    expect(subtitle).toBeTruthy();
+    expect(subtitle.nativeElement.textContent).toBe('Welcome to the IT Strategy Controlling dashboard.');
   });
 
   /**
@@ -73,21 +78,21 @@ describe('TopbarComponent', () => {
   });
 
   /**
-   * Tests that the avatar button is rendered with correct attributes.
-   * Verifies the button has the correct classes and menu trigger directive.
+   * Tests that the profile button is rendered with correct attributes.
+   * Verifies the button has the icon button directive and menu trigger.
    */
-  it('should display avatar button with menu trigger', () => {
-    const button = fixture.debugElement.query(By.css('button.avatar'));
+  it('should display profile button with menu trigger', () => {
+    const button = fixture.debugElement.query(By.css('button[mat-icon-button]'));
     expect(button).toBeTruthy();
     expect(button.attributes['mat-icon-button']).toBeDefined();
     expect(button.attributes['ng-reflect-menu']).toBeDefined();
   });
 
   /**
-   * Tests that the person icon is displayed in the avatar button.
-   * Verifies the Material Icons person icon is present and correctly styled.
+   * Tests that the person icon is displayed in the profile button.
+   * Verifies the Material Icons person icon is present.
    */
-  it('should display person icon in avatar button', () => {
+  it('should display person icon in profile button', () => {
     const icon = fixture.debugElement.query(By.css('i.material-icons'));
     expect(icon).toBeTruthy();
     expect(icon.nativeElement.textContent.trim()).toBe('person');
@@ -107,9 +112,9 @@ describe('TopbarComponent', () => {
    * Verifies the logout button exists within the mat-menu.
    */
   it('should have logout menu item', () => {
-    // First, click the avatar button to open the menu
-    const avatarButton = fixture.debugElement.query(By.css('button.avatar'));
-    avatarButton.nativeElement.click();
+    // First, click the profile button to open the menu
+    const profileButton = fixture.debugElement.query(By.css('button[mat-icon-button]'));
+    profileButton.nativeElement.click();
     fixture.detectChanges();
     
     // Menu items are rendered in an overlay, so we need to query the document

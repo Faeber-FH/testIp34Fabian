@@ -55,7 +55,6 @@ export class SidebarComponent {
    */
   protected readonly routes: Route[] = [
     { routePath: '/dashboard', name: 'Dashboard', icon: 'home' },
-    { routePath: '/it-strategy', name: 'IT Strategy', icon: 'explore' },
     { routePath: '/manage-data', name: 'Manage Data', icon: 'storage' },
     { routePath: '/manage-visualizations', name: 'Manage Visualizations', icon: 'insert_chart_outlined' },
     { routePath: '/track-progress', name: 'Track Progress', icon: 'rocket_launch' },
