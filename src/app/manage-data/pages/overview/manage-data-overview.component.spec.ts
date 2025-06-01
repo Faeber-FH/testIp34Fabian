@@ -2,11 +2,11 @@ import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testin
 import { ManageDataOverviewComponent, GenericData, GenericDataType } from './manage-data-overview.component';
 import { Router } from '@angular/router';
 import { of, throwError } from 'rxjs';
-import { ProjectService } from '../../../services/project.service';
-import { ActionFieldService } from '../../../services/action-field.service';
-import { FocusTopicService } from '../../../services/focus-topic.service';
-import { ProgramService } from '../../../services/program.service';
-import { WorkItemService } from '../../../services/work-item.service';
+import { ProjectService } from '../../../services/project/project.service';
+import { ActionFieldService } from '../../../services/action-field/action-field.service';
+import { FocusTopicService } from '../../../services/focus-topic/focus-topic.service';
+import { ProgramService } from '../../../services/program/program.service';
+import { WorkItemService } from '../../../services/work-item/work-item.service';
 import { AppState } from '../../../models/app-state.model';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { Project } from '../../../models/project.model';
@@ -84,7 +84,7 @@ describe('ManageDataOverviewComponent', () => {
   it('should load all data and set AppState.Ready when data is loaded', fakeAsync(() => {
     component.ngOnInit();
     tick();
-    
+
     expect(mockProjectService.getProjects).toHaveBeenCalled();
     expect(mockActionFieldService.getActionFields).toHaveBeenCalled();
     expect(mockFocusTopicService.getFocusTopics).toHaveBeenCalled();
@@ -179,10 +179,10 @@ describe('ManageDataOverviewComponent', () => {
    */
   it('should handle error in loadAllData', fakeAsync(() => {
     mockProjectService.getProjects.and.returnValue(throwError(() => new Error('Load failed')));
-    
+
     component.loadAllData();
     tick();
-    
+
     expect(component.appState).toBe(AppState.Error);
     expect(component.errorMessage).toBe('Error loading data');
   }));
@@ -194,7 +194,7 @@ describe('ManageDataOverviewComponent', () => {
   it('should filter data by search input', () => {
     const event = { target: { value: 'test search' } } as unknown as Event;
     component.onSearchFilterChange(event);
-    
+
     expect(component.searchFilter).toBe('test search');
     expect(component.allData.filter).toContain('test search');
   });
@@ -205,7 +205,7 @@ describe('ManageDataOverviewComponent', () => {
    */
   it('should filter data by type', () => {
     component.onTypeFilterChange(GenericDataType.Project);
-    
+
     expect(component.typeFilter).toBe(GenericDataType.Project);
     expect(component.allData.filter).toContain(GenericDataType.Project);
   });
@@ -220,7 +220,7 @@ describe('ManageDataOverviewComponent', () => {
       name: 'Test Project',
       program: { idProgram: 1, name: 'Test Program' }
     } as Project;
-    
+
     const mockActionField: ActionField = {
       idActionField: 1,
       name: 'Test ActionField',
@@ -229,10 +229,10 @@ describe('ManageDataOverviewComponent', () => {
 
     mockProjectService.getProjects.and.returnValue(of([mockProject]));
     mockActionFieldService.getActionFields.and.returnValue(of([mockActionField]));
-    
+
     component.ngOnInit();
     tick();
-    
+
     expect(component.allData.data.length).toBeGreaterThan(0);
     const projectData = component.allData.data.find(item => item.type === GenericDataType.Project);
     expect(projectData?.name).toBe('Test Project');

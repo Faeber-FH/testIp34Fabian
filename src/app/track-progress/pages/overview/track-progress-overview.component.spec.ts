@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { TrackProgressOverviewComponent } from './track-progress-overview.component';
-import { ProjectService } from '../../../services/project.service';
+import { ProjectService } from '../../../services/project/project.service';
 import { of, throwError } from 'rxjs';
 import { Router } from '@angular/router';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';

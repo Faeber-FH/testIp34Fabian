@@ -1,8 +1,8 @@
 import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Project } from '../models/project.model';
-import { environment } from '../../environments/environment';
+import { Project } from '../../models/project.model';
+import { environment } from '../../../environments/environment';
 
 /**
  * Service for managing projects.

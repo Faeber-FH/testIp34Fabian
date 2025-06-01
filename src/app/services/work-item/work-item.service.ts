@@ -1,8 +1,8 @@
 import {inject, Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
-import {environment} from '../../environments/environment';
+import {environment} from '../../../environments/environment';
 import {Observable} from 'rxjs';
-import {WorkItem} from '../models/work-item.model';
+import {WorkItem} from '../../models/work-item.model';
 
 /**
  * Service for managing work items.

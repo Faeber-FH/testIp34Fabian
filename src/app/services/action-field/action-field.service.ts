@@ -1,8 +1,8 @@
 import {inject, Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
-import {environment} from '../../environments/environment';
+import {environment} from '../../../environments/environment';
 import {Observable} from 'rxjs';
-import {ActionField} from '../models/action-field.model';
+import {ActionField} from '../../models/action-field.model';
 
 /**
  * Service for managing action fields.

@@ -3,14 +3,14 @@ import { ActionFieldFormComponent } from './action-field-form.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { of, throwError } from 'rxjs';
-import { ActionFieldService } from '../../../services/action-field.service';
+import { ActionFieldService } from '../../../services/action-field/action-field.service';
 import { AppState } from '../../../models/app-state.model';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ActionField } from '../../../models/action-field.model';
 
 /**
  * Test suite for ActionFieldFormComponent
- * 
+ *
  * Tests the functionality of the action field form component including:
  * - Form initialization in different modes (create, edit, view)
  * - Data loading and error handling

@@ -10,7 +10,7 @@ import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { MatIconModule } from '@angular/material/icon';
 
-import { ProjectService } from '../../../services/project.service';
+import { ProjectService } from '../../../services/project/project.service';
 import { Project } from '../../../models/project.model';
 import { AppState } from '../../../models/app-state.model';
 import { ErrorDisplayComponent } from '../../../error-handling/error-display/error-display.component';

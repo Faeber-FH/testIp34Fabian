@@ -1,8 +1,8 @@
 import {inject, Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
-import {environment} from '../../environments/environment';
+import {environment} from '../../../environments/environment';
 import {Observable} from 'rxjs';
-import {Phase} from '../models/phase.model';
+import {Phase} from '../../models/phase.model';
 
 /**
  * Service for managing phases.
