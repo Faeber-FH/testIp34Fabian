@@ -10,7 +10,7 @@ module.exports = function (config) {
       require('@angular-devkit/build-angular/plugins/karma'),
     ],
     reporters: ['progress', 'kjhtml'],
-    browsers: [],
+    browsers: ['ChromiumHeadless'],
     singleRun: false,
     restartOnFileChange: true,
     autoWatch: true,
