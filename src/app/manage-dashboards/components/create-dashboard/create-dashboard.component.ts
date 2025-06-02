@@ -95,6 +95,18 @@ export class CreateDashboardComponent implements OnInit, OnDestroy {
         this.visualizations = visualizations;
         this.cdr.detectChanges();
       });
+    
+    // Subscribe to dashboard changes to preserve form state
+    this.dashboardStateService.currentDashboard$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(dashboard => {
+        if (dashboard && dashboard.name && this.dashboardForm) {
+          // Update form with saved dashboard name without triggering valueChanges
+          this.dashboardForm.patchValue({
+            dashboardName: dashboard.name
+          }, { emitEvent: false });
+        }
+      });
   }
 
   /**
@@ -104,6 +116,15 @@ export class CreateDashboardComponent implements OnInit, OnDestroy {
     this.dashboardForm = this.fb.group({
       dashboardName: ['', [Validators.required, Validators.minLength(3)]]
     });
+    
+    // Save dashboard name to state service when it changes
+    this.dashboardForm.get('dashboardName')?.valueChanges
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(name => {
+        if (name) {
+          this.dashboardStateService.updateDashboardName(name);
+        }
+      });
   }
 
   /**

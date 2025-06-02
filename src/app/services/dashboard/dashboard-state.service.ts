@@ -122,8 +122,8 @@ export class DashboardStateService {
   updateDashboardName(name: string): void {
     const currentDashboard = this.currentDashboardSubject.value;
     if (currentDashboard) {
-      currentDashboard.name = name;
-      this.currentDashboardSubject.next({...currentDashboard});
+      const updatedDashboard = { ...currentDashboard, name };
+      this.currentDashboardSubject.next(updatedDashboard);
     }
   }
 
