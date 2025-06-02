@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-import { DashboardData, DashboardVisualization } from '../../manage-dashboards/components/create-dashboard/create-dashboard.component';
+import { DashboardData } from '../../manage-dashboards/components/create-dashboard/create-dashboard.component';
 import { DashboardStateService } from '../../services/dashboard/dashboard-state.service';
 import { PieChartComponent } from '../../manage-dashboards/components/pie-chart/pie-chart.component';
 import { BarChartComponent } from '../../manage-dashboards/components/bar-chart/bar-chart.component';
@@ -46,7 +46,7 @@ export class DashboardOverviewComponent implements OnInit {
    */
   private loadLastDashboard(): void {
     this.dashboard = this.dashboardStateService.loadLastDashboard();
-    
+
     if (!this.dashboard) {
       this.router.navigate(['/manage-dashboards']);
     }
@@ -57,7 +57,7 @@ export class DashboardOverviewComponent implements OnInit {
    */
   getGridClass(): string {
     if (!this.dashboard) return 'grid-4';
-    
+
     switch (this.dashboard.visualizationCount) {
       case 1:
         return 'grid-1';
