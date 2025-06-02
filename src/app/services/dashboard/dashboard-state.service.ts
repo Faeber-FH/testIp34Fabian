@@ -9,6 +9,7 @@ import { DashboardData, DashboardVisualization } from '../../manage-dashboards/c
   providedIn: 'root'
 })
 export class DashboardStateService {
+  private readonly LAST_DASHBOARD_KEY = 'lastSavedDashboard';
   private readonly currentDashboardSubject = new BehaviorSubject<DashboardData | null>(null);
   private readonly visualizationsSubject = new BehaviorSubject<DashboardVisualization[]>([]);
 
@@ -124,5 +125,41 @@ export class DashboardStateService {
       currentDashboard.name = name;
       this.currentDashboardSubject.next({...currentDashboard});
     }
+  }
+
+  /**
+   * Saves the last dashboard to localStorage
+   */
+  saveLastDashboard(dashboard: DashboardData): void {
+    try {
+      localStorage.setItem(this.LAST_DASHBOARD_KEY, JSON.stringify(dashboard));
+    } catch (error) {
+      console.error('Error saving dashboard to localStorage:', error);
+    }
+  }
+
+  /**
+   * Loads the last saved dashboard from localStorage
+   */
+  loadLastDashboard(): DashboardData | null {
+    try {
+      const savedDashboard = localStorage.getItem(this.LAST_DASHBOARD_KEY);
+      if (savedDashboard) {
+        const dashboard = JSON.parse(savedDashboard) as DashboardData;
+        // Convert createdDate string back to Date object
+        dashboard.createdDate = new Date(dashboard.createdDate);
+        return dashboard;
+      }
+    } catch (error) {
+      console.error('Error loading dashboard from localStorage:', error);
+    }
+    return null;
+  }
+
+  /**
+   * Checks if a saved dashboard exists
+   */
+  hasLastDashboard(): boolean {
+    return localStorage.getItem(this.LAST_DASHBOARD_KEY) !== null;
   }
 }

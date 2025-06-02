@@ -1,6 +1,6 @@
 import { Component, OnInit, OnDestroy, inject, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { RouterModule, Router } from '@angular/router';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
@@ -53,6 +53,7 @@ export class ManageDashboardsOverviewComponent implements OnInit, OnDestroy {
   private readonly dashboardService = inject(DashboardService);
   private readonly dashboardStateService = inject(DashboardStateService);
   private readonly fb = inject(FormBuilder);
+  private readonly router = inject(Router);
   private readonly destroy$ = new Subject<void>();
 
   @ViewChild('dashboardComponent') dashboardComponent?: CreateDashboardComponent;
@@ -334,9 +335,8 @@ export class ManageDashboardsOverviewComponent implements OnInit, OnDestroy {
    */
   onSaveDashboard(dashboardData: DashboardData): void {
     this.dashboardService.saveDashboard(dashboardData);
-    this.currentScreen = 'selection';
-    this.resetSelections();
-    // You could add a success notification here
+    this.dashboardStateService.saveLastDashboard(dashboardData);
+    this.router.navigate(['/dashboard']);
   }
 
   /**

@@ -11,6 +11,7 @@ import {TrackProgressOverviewComponent} from './track-progress/pages/overview/tr
 import {TrackFormComponent} from './track-progress/components/track-form/track-form.component';
 import { NotFoundComponent } from './error-handling/error-not-found/not-found.component';
 import { ManageDashboardsOverviewComponent } from './manage-dashboards/pages/manage-dashboards-overview/manage-dashboards-overview.component';
+import { DashboardOverviewComponent } from './dashboard/page/dashboard-overview.component';
 
 /**
  * Defines the application's routes.
@@ -21,6 +22,7 @@ export const routes: Routes = [
     component: LayoutComponent,
     children: [
       { path: '', redirectTo: 'manage-data', pathMatch: 'full' },
+      { path: 'dashboard', component: DashboardOverviewComponent },
       { path: 'manage-data', component: ManageDataOverviewComponent },
       { path: 'manage-data/add', component: ChooseDataScreenComponent },
       { path: 'manage-data/project/add', component: ProjectFormComponent },
