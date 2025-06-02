@@ -21,6 +21,6 @@ export class ClassEntityService {
    * @returns An Observable emitting an array of ClassEntity objects.
    */
   getClassEntities(): Observable<ClassEntity[]> {
-    return this.http.get<ClassEntity[]>(this.baseUrl + '/all');
+    return this.http.get<ClassEntity[]>(this.baseUrl);
   }
 }

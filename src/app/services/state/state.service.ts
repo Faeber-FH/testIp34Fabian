@@ -21,6 +21,6 @@ export class StateService {
    * @returns An Observable emitting an array of State objects.
    */
   getStates(): Observable<State[]> {
-    return this.http.get<State[]>(this.baseUrl + '/all');
+    return this.http.get<State[]>(this.baseUrl);
   }
 }

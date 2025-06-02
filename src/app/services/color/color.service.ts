@@ -21,6 +21,6 @@ export class ColorService {
    * @returns An Observable emitting an array of Color objects.
    */
   getColors(): Observable<Color[]> {
-    return this.http.get<Color[]>(this.baseUrl + '/all');
+    return this.http.get<Color[]>(this.baseUrl);
   }
 }

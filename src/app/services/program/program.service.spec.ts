@@ -67,7 +67,7 @@ describe('ProgramService', () => {
       expect(programs).toEqual(dummyPrograms);
     });
 
-    const req = httpMock.expectOne(baseUrl + '/all');
+    const req = httpMock.expectOne(baseUrl);
     expect(req.request.method).toBe('GET');
     req.flush(dummyPrograms);
   });
@@ -83,7 +83,7 @@ describe('ProgramService', () => {
       expect(program).toEqual(dummyProgram);
     });
 
-    const req = httpMock.expectOne(baseUrl + '/get/1');
+    const req = httpMock.expectOne(baseUrl + '/1');
     expect(req.request.method).toBe('GET');
     req.flush(dummyProgram);
   });
@@ -99,7 +99,7 @@ describe('ProgramService', () => {
       expect(program).toEqual(newProgram);
     });
 
-    const req = httpMock.expectOne(baseUrl + '/add');
+    const req = httpMock.expectOne(baseUrl);
     expect(req.request.method).toBe('POST');
     expect(req.request.body).toEqual(newProgram);
     req.flush(newProgram);
@@ -116,15 +116,15 @@ describe('ProgramService', () => {
       expect(response).toBeNull();
     });
 
-    const req = httpMock.expectOne(baseUrl + '/delete');
+    const req = httpMock.expectOne(baseUrl + '/' + idToDelete);
     expect(req.request.method).toBe('DELETE');
-    expect(req.request.body).toBe(idToDelete);
+    expect(req.request.body).toBeNull();
     req.flush(null);
   });
 
   /**
    * Test updating an existing program
-   * Verifies that the service correctly sends POST request to update a program
+   * Verifies that the service correctly sends PUT request to update a program
    */
   it('should update a program', () => {
     const updatedProgram: Program = { idProgram: 2, name: 'UpdatedProgram' };
@@ -133,8 +133,8 @@ describe('ProgramService', () => {
       expect(program).toEqual(updatedProgram);
     });
 
-    const req = httpMock.expectOne(baseUrl + '/update');
-    expect(req.request.method).toBe('POST');
+    const req = httpMock.expectOne(baseUrl + '/' + updatedProgram.idProgram);
+    expect(req.request.method).toBe('PUT');
     expect(req.request.body).toEqual(updatedProgram);
     req.flush(updatedProgram);
   });
