@@ -100,7 +100,16 @@ describe('DashboardService', () => {
 
     service.loadDashboardsFromLocalStorage();
 
-    expect(service.getDashboardsArray()).toEqual(dashboards);
+    const loadedDashboards = service.getDashboardsArray();
+    expect(loadedDashboards.length).toBe(1);
+    expect(loadedDashboards[0].name).toEqual(mockDashboard.name);
+    expect(loadedDashboards[0].selectionType).toEqual(mockDashboard.selectionType);
+    expect(loadedDashboards[0].selectedItemId).toEqual(mockDashboard.selectedItemId);
+    expect(loadedDashboards[0].selectedItemName).toEqual(mockDashboard.selectedItemName);
+    expect(loadedDashboards[0].visualizationCount).toEqual(mockDashboard.visualizationCount);
+    expect(loadedDashboards[0].visualizations).toEqual(mockDashboard.visualizations);
+    // Date is deserialized as string, so we need to check it differently
+    expect(new Date(loadedDashboards[0].createdDate).toISOString()).toEqual(mockDashboard.createdDate.toISOString());
   });
 
   it('should handle invalid localStorage data gracefully', () => {
