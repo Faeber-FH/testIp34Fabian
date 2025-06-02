@@ -87,7 +87,7 @@ export class CreateDashboardComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.initializeForm();
     this.generateDashboardTitle();
-    
+
     // Subscribe to visualizations from the state service
     this.dashboardStateService.visualizations$
       .pipe(takeUntil(this.destroy$))
@@ -95,12 +95,12 @@ export class CreateDashboardComponent implements OnInit, OnDestroy {
         this.visualizations = visualizations;
         this.cdr.detectChanges();
       });
-    
+
     // Subscribe to dashboard changes to preserve form state
     this.dashboardStateService.currentDashboard$
       .pipe(takeUntil(this.destroy$))
       .subscribe(dashboard => {
-        if (dashboard && dashboard.name && this.dashboardForm) {
+        if (dashboard?.name && this.dashboardForm) {
           // Update form with saved dashboard name without triggering valueChanges
           this.dashboardForm.patchValue({
             dashboardName: dashboard.name
@@ -116,7 +116,7 @@ export class CreateDashboardComponent implements OnInit, OnDestroy {
     this.dashboardForm = this.fb.group({
       dashboardName: ['', [Validators.required, Validators.minLength(3)]]
     });
-    
+
     // Save dashboard name to state service when it changes
     this.dashboardForm.get('dashboardName')?.valueChanges
       .pipe(takeUntil(this.destroy$))
@@ -191,10 +191,10 @@ export class CreateDashboardComponent implements OnInit, OnDestroy {
     if (this.canSave) {
       // Update the dashboard name in the state service
       this.dashboardStateService.updateDashboardName(this.dashboardForm.get('dashboardName')?.value);
-      
+
       // Get the current dashboard from the state service
       const currentDashboard = this.dashboardStateService.currentDashboard;
-      
+
       if (currentDashboard) {
         this.saveDashboard.emit(currentDashboard);
       }
