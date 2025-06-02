@@ -108,4 +108,4 @@ deploy-frontend-job:
       docker image prune --filter 'dangling=true' -f
       "
   needs: [build-frontend-docker-job]
-  only: [merge_requests,main, dev]
+  only: [merge_requests, main, dev]
