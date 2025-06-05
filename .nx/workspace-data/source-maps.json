@@ -40,6 +40,14 @@
       "package.json",
       "nx/core/package-json"
     ],
+    "metadata.targetGroups.NPM Scripts.4": [
+      "package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.targetGroups.NPM Scripts.5": [
+      "package.json",
+      "nx/core/package-json"
+    ],
     "metadata.js": [
       "package.json",
       "nx/core/package-json"
@@ -165,6 +173,62 @@
       "nx/core/package-json"
     ],
     "targets.test:single-run.metadata.runCommand": [
+      "package.json",
+      "nx/core/package-json"
+    ],
+    "targets.cy:run": [
+      "package.json",
+      "nx/core/package-json"
+    ],
+    "targets.cy:run.executor": [
+      "package.json",
+      "nx/core/package-json"
+    ],
+    "targets.cy:run.options": [
+      "package.json",
+      "nx/core/package-json"
+    ],
+    "targets.cy:run.metadata": [
+      "package.json",
+      "nx/core/package-json"
+    ],
+    "targets.cy:run.options.script": [
+      "package.json",
+      "nx/core/package-json"
+    ],
+    "targets.cy:run.metadata.scriptContent": [
+      "package.json",
+      "nx/core/package-json"
+    ],
+    "targets.cy:run.metadata.runCommand": [
+      "package.json",
+      "nx/core/package-json"
+    ],
+    "targets.cy:open": [
+      "package.json",
+      "nx/core/package-json"
+    ],
+    "targets.cy:open.executor": [
+      "package.json",
+      "nx/core/package-json"
+    ],
+    "targets.cy:open.options": [
+      "package.json",
+      "nx/core/package-json"
+    ],
+    "targets.cy:open.metadata": [
+      "package.json",
+      "nx/core/package-json"
+    ],
+    "targets.cy:open.options.script": [
+      "package.json",
+      "nx/core/package-json"
+    ],
+    "targets.cy:open.metadata.scriptContent": [
+      "package.json",
+      "nx/core/package-json"
+    ],
+    "targets.cy:open.metadata.runCommand": [
       "package.json",
       "nx/core/package-json"
     ],

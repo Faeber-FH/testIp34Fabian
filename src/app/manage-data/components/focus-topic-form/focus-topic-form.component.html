@@ -1,11 +1,11 @@
 @if (appState === AppState.Ready && focusTopicForm) {
-  <div class="list-container">
+  <div class="focus-topic-form-container">
     <div class="toolbar">
       <h2>{{ formTitle }}</h2>
     </div>
 
     <div class="form-container">
-      <form [formGroup]="focusTopicForm" (ngSubmit)="onSubmit()" class="project-form">
+      <form [formGroup]="focusTopicForm" (ngSubmit)="onSubmit()">
 
         <div class="form-section">
           <div class="form-section-title">Focus Topic Information</div>
@@ -36,4 +36,6 @@
       </form>
     </div>
   </div>
+} @else if (appState === AppState.Error) {
+  <app-error-display [errorMessage]="errorMessage" (backClicked)="onCancel()"></app-error-display>
 }

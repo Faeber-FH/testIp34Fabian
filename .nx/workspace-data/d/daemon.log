@@ -755,3 +755,15 @@
 [NX v21.1.2 Daemon Server] - 2025-06-01T19:23:25.811Z - [WATCHER]: Processing file changes in outputs
 [NX v21.1.2 Daemon Server] - 2025-06-01T19:27:06.821Z - Closed a connection. Number of open connections: 1
 [NX v21.1.2 Daemon Server] - 2025-06-01T19:27:06.832Z - Closed a connection. Number of open connections: 0
+[NX v21.1.2 Daemon Server] - 2025-06-05T15:18:46.855Z - Started listening on: \\.\pipe\nx\C:\Users\Manuel\AppData\Local\Temp\c49b36b8da885134fe4a\d.sock
+[NX v21.1.2 Daemon Server] - 2025-06-05T15:18:46.864Z - [WATCHER]: Subscribed to changes within: C:\Users\Manuel\WebstormProjects\itstrategycontrolling-frontend (native)
+[NX v21.1.2 Daemon Server] - 2025-06-05T15:18:46.869Z - Established a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2025-06-05T15:18:46.870Z - Established a connection. Number of open connections: 2
+[NX v21.1.2 Daemon Server] - 2025-06-05T15:18:46.873Z - Closed a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2025-06-05T15:18:46.876Z - [REQUEST]: Responding to the client. Shutdown initiated
+[NX v21.1.2 Daemon Server] - 2025-06-05T15:18:46.878Z - Done responding to the client Shutdown initiated
+[NX v21.1.2 Daemon Server] - 2025-06-05T15:18:46.878Z - Handled FORCE_SHUTDOWN. Handling time: 0. Response time: 2.
+[NX v21.1.2 Daemon Server] - 2025-06-05T15:18:46.879Z - Closed a connection. Number of open connections: 0
+[NX v21.1.2 Daemon Server] - 2025-06-05T15:18:46.880Z - [WATCHER]: Stopping the watcher for C:\Users\Manuel\WebstormProjects\itstrategycontrolling-frontend (sources)
+[NX v21.1.2 Daemon Server] - 2025-06-05T15:18:46.880Z - [WATCHER]: Stopping the watcher for C:\Users\Manuel\WebstormProjects\itstrategycontrolling-frontend (outputs)
+[NX v21.1.2 Daemon Server] - 2025-06-05T15:18:46.881Z - Server stopped because: "Request to shutdown"

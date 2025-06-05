@@ -72,4 +72,6 @@
       </form>
     </div>
   </div>
+} @else if (appState === AppState.Error) {
+  <app-error-display [errorMessage]="errorMessage" (backClicked)="onCancel()"></app-error-display>
 }
