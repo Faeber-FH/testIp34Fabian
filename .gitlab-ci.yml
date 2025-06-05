@@ -34,6 +34,7 @@ lint-frontend-job:
   needs: [build-frontend-job]
   only: [merge_requests, main, dev]
 
+# End-to-end testing with Cypress
 e2e-tests:
   stage: e2e
   image: cypress/browsers:node-18.16.0-chrome-113
@@ -52,15 +53,8 @@ e2e-tests:
     - npx cypress install
     - npx cypress run
   needs:
-    - job: build-backend-docker-job
-      project: group/backend
-      ref: main
-      artifacts: false
-    - job: build-frontend-docker-job
-      project: group/frontend
-      ref: main
-      artifacts: false
-  only: [main, dev]
+    - job: test-frontend-job
+  only: [merge_requests, main, dev]
 
 # Testing with Karma
 test-frontend-job:
