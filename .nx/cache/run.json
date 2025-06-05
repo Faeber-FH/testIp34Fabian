@@ -1,0 +1,21 @@
+{
+  "run": {
+    "command": "nx test --no-watch --code-coverage",
+    "startTime": "2025-06-01T19:22:00.471Z",
+    "endTime": "2025-06-01T19:22:16.011Z",
+    "inner": false
+  },
+  "tasks": [
+    {
+      "taskId": "itstrategycontrolling-frontend:test",
+      "target": "test",
+      "projectName": "itstrategycontrolling-frontend",
+      "hash": "3878793016669364270",
+      "startTime": "2025-06-01T19:22:00.486Z",
+      "endTime": "2025-06-01T19:22:16.003Z",
+      "params": "",
+      "cacheStatus": "cache-miss",
+      "status": 0
+    }
+  ]
+}

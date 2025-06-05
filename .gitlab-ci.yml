@@ -3,6 +3,7 @@ image: alpine:latest
 stages:
   - build
   - lint
+  - e2e
   - docker
   - deploy
 
@@ -31,6 +32,34 @@ lint-frontend-job:
     - npm run lint
   needs: [build-frontend-job]
   only: [merge_requests, main, dev]
+
+e2e-tests:
+  stage: e2e
+  image: cypress/browsers:node-18.16.0-chrome-113
+  services:
+    - docker:dind
+  variables:
+    DOCKER_DRIVER: overlay2
+    DOCKER_TLS_CERTDIR: ""
+    CYPRESS_baseUrl: "http://localhost:4200"
+  before_script:
+    - apk add --no-cache curl bash
+    - echo "${CI_REGISTRY_PASSWORD}" | docker login -u "${CI_REGISTRY_USER}" --password-stdin ${CI_REGISTRY}
+  script:
+    - docker compose -f e2e/docker-compose.yml up -d
+    - npx wait-on http://localhost:4200
+    - npx cypress install
+    - npx cypress run
+  needs:
+    - job: build-backend-docker-job
+      project: group/backend
+      ref: main
+      artifacts: false
+    - job: build-frontend-docker-job
+      project: group/frontend
+      ref: main
+      artifacts: false
+  only: [main, dev]
 
 # Build Docker image
 build-frontend-docker-job:
