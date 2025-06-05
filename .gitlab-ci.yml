@@ -52,8 +52,7 @@ e2e-tests:
     - npx wait-on http://localhost:4200
     - npx cypress install
     - npx cypress run
-  needs:
-    - job: test-frontend-job
+  needs: [test-frontend-job]
   only: [merge_requests, main, dev]
 
 # Testing with Karma
