@@ -62,7 +62,8 @@ e2e-tests:
   script:
     - npm install typescript
     - npx cypress install
-    - npx cypress run --browser chrome --headless
+    - npx cypress run --browser chrome
+  needs: [build-frontend-job]
   only: [merge_requests, main, dev]
   artifacts:
     paths:
