@@ -65,7 +65,7 @@ e2e-tests:
     - apt-get update && apt-get install -y curl bash docker docker-compose
     - echo "${CI_REGISTRY_PASSWORD}" | docker login -u "${CI_REGISTRY_USER}" --password-stdin ${CI_REGISTRY}
   script:
-    - docker compose -f e2e/docker-compose.yml up -d
+    - docker-compose -f e2e/docker-compose.yml up -d
     - npx wait-on http://localhost:4200
     - npx cypress install
     - npx cypress run
