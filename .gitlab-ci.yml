@@ -54,7 +54,7 @@ test-frontend-job:
 # End-to-end testing with Cypress
 e2e-tests:
   stage: e2e
-  image: cypress/browsers:node-18.16.0-chrome-113
+  image: cypress/browsers:node-22.16.0-chrome-137.0.7151.68-1-ff-139.0.1-edge-137.0.3296.62-1
   services:
     - docker:dind
   variables:
@@ -71,7 +71,6 @@ e2e-tests:
     - npx cypress run
   needs: [test-frontend-job]
   only: [merge_requests, main, dev]
-
 
 # Build Docker image
 build-frontend-docker-job:
