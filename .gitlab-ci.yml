@@ -58,8 +58,9 @@ e2e-tests:
   services:
     - docker:dind
   variables:
-    DOCKER_DRIVER: overlay2
+    DOCKER_HOST: tcp://docker:2375
     DOCKER_TLS_CERTDIR: ""
+    DOCKER_DRIVER: overlay2
     CYPRESS_baseUrl: "http://localhost:4200"
   before_script:
     - apt-get update && apt-get install -y curl bash docker docker-compose
