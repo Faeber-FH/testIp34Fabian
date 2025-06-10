@@ -51,23 +51,17 @@ test-frontend-job:
   needs: [build-frontend-job]
   only: [merge_requests, main, dev]
 
-# End-to-end testing with Cypress
+# End-to-end testing on deployed instance
 e2e-tests:
   stage: e2e
   image: cypress/browsers:node-22.16.0-chrome-137.0.7151.68-1-ff-139.0.1-edge-137.0.3296.62-1
-  services:
-    - docker:dind
   variables:
-    DOCKER_HOST: tcp://docker:2375
-    DOCKER_TLS_CERTDIR: ""
-    DOCKER_DRIVER: overlay2
-    CYPRESS_baseUrl: "http://localhost:4200"
+    CYPRESS_baseUrl: "https://${DEPLOY_HOST}"
   before_script:
-    - apt-get update && apt-get install -y curl bash docker docker-compose
+    - apt-get update && apt-get install -y curl bash
     - echo "${CI_REGISTRY_PASSWORD}" | docker login -u "${CI_REGISTRY_USER}" --password-stdin ${CI_REGISTRY}
   script:
-    - docker-compose -f e2e/docker-compose.yml up -d
-    - npx wait-on http://localhost:4200
+    - npx wait-on ${CYPRESS_baseUrl}
     - npx cypress install
     - npx cypress run
   needs: [build-frontend-job]
