@@ -60,7 +60,6 @@ e2e-tests:
   before_script:
     - apt-get update && apt-get install -y curl bash
   script:
-    - npx wait-on ${CYPRESS_baseUrl}
     - npx cypress install
     - npx cypress run
   needs: [build-frontend-job]
