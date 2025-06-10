@@ -62,7 +62,7 @@ e2e-tests:
     DOCKER_TLS_CERTDIR: ""
     CYPRESS_baseUrl: "http://localhost:4200"
   before_script:
-    - apt-get update && apt-get install -y curl bash
+    - apt-get update && apt-get install -y curl bash docker docker-compose npx
     - echo "${CI_REGISTRY_PASSWORD}" | docker login -u "${CI_REGISTRY_USER}" --password-stdin ${CI_REGISTRY}
   script:
     - docker compose -f e2e/docker-compose.yml up -d
@@ -131,3 +131,4 @@ deploy-frontend-job:
       "
   needs: [build-frontend-docker-job]
   only: [main, dev]
+
