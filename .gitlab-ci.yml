@@ -34,6 +34,23 @@ lint-frontend-job:
   needs: [build-frontend-job]
   only: [merge_requests, main, dev]
 
+# Testing with Karma
+test-frontend-job:
+  stage: test
+  image: node:18-bullseye
+  script:
+    - npm ci
+    - npx playwright install
+    - npx playwright install-deps
+    - npm run test:single-run
+  artifacts:
+    reports:
+      junit: test-results/junit.xml
+    paths:
+      - coverage/
+  needs: [build-frontend-job]
+  only: [merge_requests, main, dev]
+  
 # End-to-end testing with Cypress
 e2e-tests:
   stage: e2e
@@ -55,22 +72,6 @@ e2e-tests:
   needs: [test-frontend-job]
   only: [merge_requests, main, dev]
 
-# Testing with Karma
-test-frontend-job:
-  stage: test
-  image: node:18-bullseye
-  script:
-    - npm ci
-    - npx playwright install
-    - npx playwright install-deps
-    - npm run test:single-run
-  artifacts:
-    reports:
-      junit: test-results/junit.xml
-    paths:
-      - coverage/
-  needs: [build-frontend-job]
-  only: [merge_requests, main, dev]
 
 # Build Docker image
 build-frontend-docker-job:
