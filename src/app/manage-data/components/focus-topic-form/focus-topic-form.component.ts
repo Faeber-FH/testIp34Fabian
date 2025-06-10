@@ -15,6 +15,7 @@ import { FocusTopic } from '../../../models/focus-topic.model';
 import { Subject, takeUntil } from 'rxjs';
 import { CommonModule, NgIf } from '@angular/common';
 import { ErrorDisplayComponent } from '../../../error-handling/error-display/error-display.component';
+import { noWhitespaceValidator } from '../../../../utils/no-whitespace-validator';
 
 /**
  * Focus Topic Form Component
@@ -127,7 +128,7 @@ export class FocusTopicFormComponent implements OnInit, OnDestroy {
   private initializeForm(focusTopic?: FocusTopic): void {
     this.focusTopicForm = this.fb.group({
       idFocusTopic: [{ value: focusTopic?.idFocusTopic ?? null, disabled: true }],
-      name: [{ value: focusTopic?.name ?? '', disabled: this.isViewMode }, Validators.required],
+      name: [{ value: focusTopic?.name ?? '', disabled: this.isViewMode }, [Validators.required, noWhitespaceValidator]],
       actionField: [{ value: focusTopic?.actionField?.idActionField ?? null, disabled: this.isViewMode }, Validators.required],
     });
   }
