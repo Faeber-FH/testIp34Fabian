@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
   backend:
-    image: ${CI_REGISTRY_IMAGE}/backend:latest
+    image: itstrategycontrolling-backend/backend:latest
     ports:
       - "8080:8080"
     environment:
