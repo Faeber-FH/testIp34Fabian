@@ -60,6 +60,7 @@ e2e-tests:
   before_script:
     - apt-get update && apt-get install -y curl bash
   script:
+    - npm install typescript
     - npx cypress install
     - npx cypress run
   needs: [build-frontend-job]
