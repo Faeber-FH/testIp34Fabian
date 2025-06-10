@@ -58,7 +58,6 @@ e2e-tests:
   variables:
     CYPRESS_baseUrl: "http://${DEPLOY_HOST}"
     DEBUG: "cypress:*"
-    CYPRESS_CHROME_ARGS: "--disable-web-security --allow-running-insecure-content"
   before_script:
     - apt-get update && apt-get install -y curl bash
   script:
