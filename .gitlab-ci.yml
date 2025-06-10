@@ -54,7 +54,7 @@ test-frontend-job:
 # End-to-end testing on deployed instance
 e2e-tests:
   stage: e2e
-  image: cypress/browsers:node-22.16.0-chrome-137.0.7151.68-1-ff-139.0.1-edge-137.0.3296.62-1
+  image: cypress/browsers:22.16.0
   variables:
     CYPRESS_baseUrl: "http://${DEPLOY_HOST}"
   before_script:
@@ -65,6 +65,11 @@ e2e-tests:
     - npx cypress run
   needs: [build-frontend-job]
   only: [merge_requests, main, dev]
+  artifacts:
+    paths:
+      - tests/e2e/screenshots/**/*.png
+    expire_in: 2 hrs
+    when: on_failure
 
 # Build Docker image
 build-frontend-docker-job:
