@@ -36,46 +36,12 @@ table {
   margin-top: 16px;
 }
 
-// Wrapper for the search input field and its label
 .search-wrapper {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 1rem;
-  max-width: 320px;
-}
+  display: inline-block;
+  margin-right: 16px;
+  margin-bottom: 16px;
 
-.search-label {
-  font-size: 0.9rem;
-  margin-bottom: 0.25rem;
-  margin-left: 0.5rem;
-  color: #333;
-}
-
-.search-input {
-  height: 40px;
-  padding: 0 16px;
-  font-size: 1rem;
-  color: #222;
-  border: 1px solid #ccc;
-  border-radius: 20px;
-  outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-
-  &::placeholder {
-    color: #aaa;
-    font-style: italic;
+  mat-form-field {
+    width: 300px;
   }
-
-  &:focus {
-    border-color: #3f51b5;
-    box-shadow: 0 0 0 2px rgba(63, 81, 181, 0.3);
-  }
-
-  &:hover:not(:focus) {
-    border-color: #9e9e9e;
-  }
-}
-
-.mat-mdc-row {
-  cursor: pointer;
 }
