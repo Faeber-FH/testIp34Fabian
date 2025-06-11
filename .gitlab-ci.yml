@@ -57,10 +57,11 @@ e2e-tests:
   image: cypress/browsers:22.16.0
   variables:
     CYPRESS_baseUrl: "http://${DEPLOY_HOST}"
-    DEBUG: "cypress:*"
+    # DEBUG: "cypress:*"
   before_script:
     - apt-get update && apt-get install -y curl bash
   script:
+    - curl -v http://${DEPLOY_HOST}/manage-data
     - npm install typescript
     - npx cypress install
     - npx cypress run --browser chrome
