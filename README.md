@@ -20,6 +20,17 @@ npm run build
 
 This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
 
+## E2E Testing
+
+To run the end-to-end tests, use the following command:
+
+```bash
+npx cypress install
+npx cypress run
+```
+
+These two commands will set up cypress and execute the tests.
+
 ## Git Conventions
 
 To ensure consistency and clarity in our version control process, we follow specific Git conventions. These conventions help us maintain a clean and understandable project history, making collaboration easier and more efficient for all team members. They stem from best practices we use in our companies.
