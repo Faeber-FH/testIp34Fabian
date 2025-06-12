@@ -13,6 +13,7 @@ import {NgIf} from '@angular/common';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { ErrorDisplayComponent } from '../../../error-handling/error-display/error-display.component';
+import { noWhitespaceValidator } from '../../../../utils/no-whitespace-validator';
 
 /**
  * Action Field Form Component
@@ -106,8 +107,8 @@ export class ActionFieldFormComponent implements OnInit, OnDestroy {
   private initializeForm(actionField?: ActionField): void {
     this.actionFieldForm = this.fb.group({
       idActionField: [{value: actionField?.idActionField ?? null, disabled: true}],
-      name: [{value: actionField?.name ?? '', disabled: this.isViewMode}, Validators.required],
-      goal: [{value: actionField?.goal ?? '', disabled: this.isViewMode}, Validators.required]
+      name: [{value: actionField?.name ?? '', disabled: this.isViewMode}, [Validators.required, noWhitespaceValidator]],
+      goal: [{value: actionField?.goal ?? '', disabled: this.isViewMode}, [Validators.required, noWhitespaceValidator]]
     });
     this.appState = AppState.Ready;
   }

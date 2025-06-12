@@ -19,6 +19,7 @@ import { CategoryService } from '../../../services/category/category.service';
 import { CommonModule, NgIf } from '@angular/common';
 import { catchError, EMPTY, forkJoin, Subject, takeUntil } from 'rxjs';
 import { ErrorDisplayComponent } from '../../../error-handling/error-display/error-display.component';
+import { noWhitespaceValidator } from '../../../../utils/no-whitespace-validator';
 
 /**
  * Component for managing work items.
@@ -164,10 +165,10 @@ export class WorkItemFormComponent implements OnInit, OnDestroy {
   private initializeForm(workItem?: WorkItem): void {
     this.workItemForm = this.fb.group({
       idWorkItem: [{ value: workItem?.idWorkItem ?? null, disabled: true }],
-      identifier: [{ value: workItem?.identifier ?? '', disabled: this.isViewMode }, Validators.required],
-      name: [{ value: workItem?.name ?? '', disabled: this.isViewMode }, Validators.required],
+      identifier: [{ value: workItem?.identifier ?? '', disabled: this.isViewMode }, [Validators.required, noWhitespaceValidator]],
+      name: [{ value: workItem?.name ?? '', disabled: this.isViewMode }, [Validators.required, noWhitespaceValidator]],
       description: [{ value: workItem?.description ?? '', disabled: this.isViewMode }],
-      owner: [{ value: workItem?.owner ?? '', disabled: this.isViewMode }, Validators.required],
+      owner: [{ value: workItem?.owner ?? '', disabled: this.isViewMode }, [Validators.required, noWhitespaceValidator]],
       progress: [{ value: workItem?.progress ?? 0, disabled: this.isViewMode }, [Validators.min(0), Validators.max(100)]],
       points: [{ value: workItem?.points ?? 0, disabled: this.isViewMode }, [Validators.min(0), Validators.max(30)]],
       state: [{ value: workItem?.state?.idState ?? null, disabled: this.isViewMode }, Validators.required],
