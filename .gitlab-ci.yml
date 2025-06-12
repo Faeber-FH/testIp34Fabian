@@ -61,7 +61,6 @@ e2e-tests:
   before_script:
     - apt-get update && apt-get install -y curl bash
   script:
-    - curl -v http://86.119.47.206:8080/api/projects
     - npm install typescript
     - npx cypress install
     - npx cypress run --browser chrome
