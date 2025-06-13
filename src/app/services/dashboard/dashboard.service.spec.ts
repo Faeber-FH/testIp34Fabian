@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { DashboardService } from './dashboard.service';
-import { DashboardData } from '../../manage-dashboards/components/create-dashboard/create-dashboard.component';
+import { DashboardData } from '../../models/dashboard.model';
 
 describe('DashboardService', () => {
   let service: DashboardService;

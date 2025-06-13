@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
-import { DashboardData, DashboardVisualization } from '../../manage-dashboards/components/create-dashboard/create-dashboard.component';
+import { DashboardData, DashboardVisualization } from '../../models/dashboard.model';
 
 /**
  * Service for managing dashboard state across components

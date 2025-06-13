@@ -1,7 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ReactiveFormsModule } from '@angular/forms';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { CreateDashboardComponent, DashboardVisualization, DashboardData } from './create-dashboard.component';
+import { CreateDashboardComponent } from './create-dashboard.component';
+import { DashboardVisualization, DashboardData } from '../../../models/dashboard.model';
 import { DashboardStateService } from '../../../services/dashboard/dashboard-state.service';
 import { BehaviorSubject } from 'rxjs';
 

@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-import { DashboardData } from '../../manage-dashboards/components/create-dashboard/create-dashboard.component';
+import { DashboardData } from '../../models/dashboard.model';
 import { DashboardStateService } from '../../services/dashboard/dashboard-state.service';
 import { PieChartComponent } from '../../manage-dashboards/components/pie-chart/pie-chart.component';
 import { BarChartComponent } from '../../manage-dashboards/components/bar-chart/bar-chart.component';

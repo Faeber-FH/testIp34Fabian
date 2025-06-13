@@ -21,7 +21,8 @@ import { ActionField } from '../../../models/action-field.model';
 import { ActionFieldService } from '../../../services/action-field/action-field.service';
 import { AppState } from '../../../models/app-state.model';
 import { AddVisualizationComponent } from '../../components/add-visualization/add-visualization.component';
-import { CreateDashboardComponent, DashboardData, DashboardVisualization } from '../../components/create-dashboard/create-dashboard.component';
+import { CreateDashboardComponent } from '../../components/create-dashboard/create-dashboard.component';
+import { DashboardData, DashboardVisualization } from '../../../models/dashboard.model';
 import { DashboardService } from '../../../services/dashboard/dashboard.service';
 import { DashboardStateService } from '../../../services/dashboard/dashboard-state.service';
 

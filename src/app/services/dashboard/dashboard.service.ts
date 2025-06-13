@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
-import { DashboardData } from '../../manage-dashboards/components/create-dashboard/create-dashboard.component';
+import { DashboardData } from '../../models/dashboard.model';
 
 @Injectable({
   providedIn: 'root'
