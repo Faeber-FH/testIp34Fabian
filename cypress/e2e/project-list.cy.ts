@@ -1,9 +1,7 @@
 /// <reference types="cypress" />
 describe('Project List - Manage Data View', () => {
   beforeEach(() => {
-    cy.intercept('GET', 'http://86.119.47.206:8080/api/projects').as('getProjects');
     cy.visit('/manage-data');
-    cy.wait('@getProjects');
   });
 
   it('should load and display the project list', () => {
