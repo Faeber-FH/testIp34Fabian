@@ -1,3 +1,4 @@
+// Main container with full height minus navbar
 .dashboard-overview-container {
   padding: 2rem;
   min-height: calc(100vh - 64px);
@@ -43,6 +44,7 @@
   }
 }
 
+// Grid layout for visualization tiles
 .visualization-grid {
   display: grid;
   gap: 1.5rem;
@@ -55,14 +57,7 @@
     margin-right: auto;
   }
 
-  &.grid-2 {
-    grid-template-columns: repeat(2, 1fr);
-
-    @media (max-width: 768px) {
-      grid-template-columns: 1fr;
-    }
-  }
-
+  &.grid-2,
   &.grid-4 {
     grid-template-columns: repeat(2, 1fr);
 
@@ -73,12 +68,10 @@
 }
 
 .visualization-tile {
-  min-height: 400px;
   display: flex;
   align-items: center;
   justify-content: center;
   background-color: white;
-  transition: all 0.3s ease;
 
   &.filled {
     align-items: stretch;
@@ -86,13 +79,11 @@
 
   .filled-tile {
     width: 100%;
-    height: 100%;
     display: flex;
     flex-direction: column;
 
     .visualization-content {
       padding: 1.5rem;
-      height: 100%;
       display: flex;
       flex-direction: column;
 
@@ -104,48 +95,9 @@
         text-align: center;
       }
 
-      .dashboard-chart {
-        flex: 1;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-
+      .dashboard-chart,
       .dashboard-list {
         flex: 1;
-        width: 100%;
-        height: 100%;
-        overflow: hidden;
-
-        ::ng-deep {
-          .string-list-container {
-            width: 100%;
-            height: 100%;
-            margin-top: 0;
-            padding: 1rem 0 0 0;
-            display: flex;
-            flex-direction: column;
-          }
-
-          .list-title {
-            font-size: 1.25rem;
-            font-weight: 550;
-            color: #333;
-            margin-bottom: 1rem;
-            text-align: center;
-            padding: 0 0.5rem;
-          }
-
-          .string-list {
-            flex: 1;
-            max-height: 370px;
-            margin: 0 0.5rem;
-          }
-
-          .empty-list-message {
-            margin: 0 0.5rem;
-          }
-        }
       }
     }
   }
@@ -155,6 +107,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    padding: 3rem;
     color: #999;
 
     .tile-icon {
@@ -166,7 +119,6 @@
     }
 
     p {
-      color: #999;
       font-size: 1.1rem;
     }
   }
@@ -177,13 +129,12 @@
   justify-content: center;
   padding: 2rem 0;
 
-  button {
-    mat-icon {
-      margin-right: 0.5rem;
-    }
+  mat-icon {
+    margin-right: 0.5rem;
   }
 }
 
+// Empty state when no dashboard exists
 .no-dashboard {
   display: flex;
   flex-direction: column;
@@ -212,13 +163,12 @@
     margin-bottom: 2rem;
   }
 
-  button {
-    mat-icon {
-      margin-right: 0.5rem;
-    }
+  mat-icon {
+    margin-right: 0.5rem;
   }
 }
 
+// Responsive breakpoints
 @media (max-width: 1200px) {
   .dashboard-overview-container {
     padding: 1rem;
@@ -245,9 +195,5 @@
       flex-direction: column;
       gap: 0.5rem;
     }
-  }
-
-  .visualization-tile {
-    min-height: 300px;
   }
 }
