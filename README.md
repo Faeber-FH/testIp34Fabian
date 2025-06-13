@@ -29,7 +29,7 @@ npx cypress install
 npx cypress run
 ```
 
-These two commands will set up cypress and execute the tests.
+These two commands will set up cypress and execute the tests. Of course, the frontend and backend must first be running.
 
 ## Git Conventions
 
