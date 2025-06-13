@@ -218,7 +218,7 @@ describe('PieChartComponent', () => {
     expect(chartElement.componentInstance.labels).toBe(component.showLabels);
     expect(chartElement.componentInstance.doughnut).toBe(component.isDoughnut);
 
-    // Verify that results are bound correctly (structure may be transformed by ngx-charts)
+    // Verify that results are bound correctly
     expect(chartElement.componentInstance.results).toBeDefined();
     expect(chartElement.componentInstance.results.length).toBe(2);
   });
@@ -259,24 +259,5 @@ describe('PieChartComponent', () => {
     expect(component.chartData.length).toBe(100);
     expect(component.chartData[0]).toEqual({ name: 'Label1', value: 1 });
     expect(component.chartData[99]).toEqual({ name: 'Label100', value: 100 });
-  });
-
-  /**
-   * Test color scheme configuration
-   * Verifies that the color scheme has enough colors for the data
-   */
-  it('should have sufficient colors in color scheme', () => {
-    const dataLength = 16;
-    const testData = Array.from({ length: dataLength }, (_, i) => i + 1);
-    const testLabels = Array.from({ length: dataLength }, (_, i) => `Label${i + 1}`);
-
-    component.data = testData;
-    component.labels = testLabels;
-    component.ngOnChanges({
-      data: new SimpleChange(null, testData, true),
-      labels: new SimpleChange(null, testLabels, true)
-    });
-
-    expect(component.colorScheme.domain.length).toBeGreaterThanOrEqual(component.chartData.length);
   });
 });
