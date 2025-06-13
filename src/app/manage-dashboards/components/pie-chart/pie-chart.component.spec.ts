@@ -211,13 +211,13 @@ describe('PieChartComponent', () => {
     fixture.detectChanges();
 
     chartElement = fixture.debugElement.query(By.css('ngx-charts-pie-chart'));
-    
+
     expect(chartElement.componentInstance.scheme).toEqual(component.colorScheme);
     expect(chartElement.componentInstance.gradient).toBe(component.gradient);
     expect(chartElement.componentInstance.legend).toBe(component.showLegend);
     expect(chartElement.componentInstance.labels).toBe(component.showLabels);
     expect(chartElement.componentInstance.doughnut).toBe(component.isDoughnut);
-    
+
     // Verify that results are bound correctly (structure may be transformed by ngx-charts)
     expect(chartElement.componentInstance.results).toBeDefined();
     expect(chartElement.componentInstance.results.length).toBe(2);
@@ -229,7 +229,7 @@ describe('PieChartComponent', () => {
    */
   it('should handle null data and labels', () => {
     const consoleSpy = spyOn(console, 'warn');
-    
+
     component.data = null!;
     component.labels = null!;
     component.ngOnChanges({
