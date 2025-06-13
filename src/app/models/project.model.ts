@@ -12,12 +12,12 @@ import {ScheduleType} from './schedule-type.model';
  * Represents a project with its basic details.
  */
 export interface Project {
-  id: string;
+  idProject: number;
   name: string;
   description?: string;
-  idProject: number;
   owner: string;
   created: string;
+  id?: string;
   startDate: string;
   endDate: string;
   strategic: boolean;
