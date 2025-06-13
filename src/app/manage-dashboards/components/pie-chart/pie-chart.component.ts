@@ -22,12 +22,12 @@ export class PieChartComponent implements OnChanges {
 
   /**
    * Input labels for the pie chart segments.
-   * The order of labels should correspond to the order of data.
+   * The order of labels corresponds to the order of data.
    */
   @Input() labels: string[] = [];
 
   /**
-   * Formatted data for the ngx-charts pie chart.
+   * Formatted data for the pie chart.
    */
   chartData: PieChartData[] = [];
 
@@ -70,7 +70,6 @@ export class PieChartComponent implements OnChanges {
       }));
     } else {
       this.chartData = [];
-      // Optionally, log a warning or throw an error if data and labels don't match
       console.warn('PieChartComponent: Data and labels arrays must have the same length.');
     }
   }
