@@ -544,4 +544,345 @@ describe('ManageDashboardsOverviewComponent', () => {
     expect(component.filteredWorkItems).toEqual([]);
     expect(mockDashboardStateService.clearDashboard).toHaveBeenCalled();
   });
+
+  /**
+   * Test loading data for dashboard
+   * Verifies that correct data is loaded when creating dashboard
+   */
+  it('should load data for dashboard when creating dashboard', () => {
+    mockProjectService.getProjects.and.returnValue(of(mockProjects));
+    component.ngOnInit();
+    component.programs = mockPrograms;
+    
+    component.visualizationForm.patchValue({
+      selectionType: 'program',
+      selectedItem: 1,
+      visualizationCount: 4
+    });
+
+    component.onAddVisualization();
+
+    expect(component.currentDashboardData).toBeDefined();
+    expect(component.currentDashboardData?.selectionType).toBe('program');
+    expect(component.currentDashboardData?.selectedItemId).toBe(1);
+    expect(component.currentDashboardData?.visualizationCount).toBe(4);
+    expect(mockProjectService.getProjects).toHaveBeenCalled();
+  });
+
+  /**
+   * Test loading projects for action field
+   * Verifies that projects are filtered correctly by action field
+   */
+  it('should load projects filtered by action field', fakeAsync(() => {
+    mockProjectService.getProjects.and.returnValue(of(mockProjects));
+    component.ngOnInit();
+    
+    component.visualizationForm.patchValue({
+      selectionType: 'actionField',
+      selectedItem: 1
+    });
+
+    component.onSelectVisualizationTile(0);
+    tick();
+
+    expect(component.filteredProjects.length).toBe(2);
+    expect(component.filteredProjects.every(p => p.focusTopic?.actionField?.idActionField === 1)).toBeTruthy();
+  }));
+
+  /**
+   * Test error handling for action field loading
+   * Verifies that the component handles errors correctly when loading action fields fails
+   */
+  it('should handle error when loading action fields fails', fakeAsync(() => {
+    mockActionFieldService.getActionFields.and.returnValue(throwError(() => new Error('Load failed')));
+    component.ngOnInit();
+
+    component.loadDataForSelectionType('actionField');
+    tick();
+
+    expect(component.isLoadingData).toBeFalsy();
+    expect(component.appState).toBe(AppState.Error);
+    expect(component.actionFields).toEqual([]);
+  }));
+
+  /**
+   * Test error handling for focus topic loading
+   * Verifies that the component handles errors correctly when loading focus topics fails
+   */
+  it('should handle error when loading focus topics fails', fakeAsync(() => {
+    mockFocusTopicService.getFocusTopics.and.returnValue(throwError(() => new Error('Load failed')));
+    component.ngOnInit();
+
+    component.loadDataForSelectionType('focusTopic');
+    tick();
+
+    expect(component.isLoadingData).toBeFalsy();
+    expect(component.appState).toBe(AppState.Error);
+    expect(component.focusTopics).toEqual([]);
+  }));
+
+  /**
+   * Test error handling for project loading in visualization
+   * Verifies that the component handles errors correctly when loading projects fails
+   */
+  it('should handle error when loading projects for visualization fails', fakeAsync(() => {
+    mockProjectService.getProjects.and.returnValue(throwError(() => new Error('Load failed')));
+    component.ngOnInit();
+    
+    component.visualizationForm.patchValue({
+      selectionType: 'program',
+      selectedItem: 1
+    });
+
+    component.onSelectVisualizationTile(0);
+    tick();
+
+    expect(component.isLoadingProjects).toBeFalsy();
+    expect(component.filteredProjects).toEqual([]);
+  }));
+
+  /**
+   * Test error handling for work item loading
+   * Verifies that the component handles errors correctly when loading work items fails
+   */
+  it('should handle error when loading work items fails', fakeAsync(() => {
+    mockWorkItemService.getWorkItems.and.returnValue(throwError(() => new Error('Load failed')));
+    component.ngOnInit();
+    
+    component.visualizationForm.patchValue({
+      selectionType: 'focusTopic',
+      selectedItem: 1,
+      dataType: 'task'
+    });
+
+    component.onSelectVisualizationTile(0);
+    tick();
+
+    expect(component.isLoadingWorkItems).toBeFalsy();
+    expect(component.filteredWorkItems).toEqual([]);
+  }));
+
+  /**
+   * Test getting visualization title for action field
+   * Verifies that correct title is generated for action field selection
+   */
+  it('should get correct visualization title for action field', () => {
+    component.ngOnInit();
+    component.selectedActionField = mockActionFields[0];
+    component.visualizationForm.patchValue({ selectionType: 'actionField' });
+
+    const title = component.getVisualizationTitle();
+
+    expect(title).toBe('Action Field: Action Field 1');
+  });
+
+  /**
+   * Test getting visualization title for focus topic with data type
+   * Verifies that correct title is generated for focus topic with data type
+   */
+  it('should get correct visualization title for focus topic with data type', () => {
+    component.ngOnInit();
+    component.selectedFocusTopic = mockFocusTopics[0];
+    component.selectedDataType = 'task';
+    component.visualizationForm.patchValue({ selectionType: 'focusTopic' });
+
+    const title = component.getVisualizationTitle();
+
+    expect(title).toBe('Focus Topic 1 - Tasks');
+  });
+
+  /**
+   * Test clearing data when selection type changes
+   * Verifies that previous data is cleared when changing selection type
+   */
+  it('should clear previous data when selection type changes', fakeAsync(() => {
+    mockProgramService.getPrograms.and.returnValue(of(mockPrograms));
+    mockActionFieldService.getActionFields.and.returnValue(of(mockActionFields));
+    
+    component.ngOnInit();
+    
+    // First load programs
+    component.visualizationForm.patchValue({ selectionType: 'program' });
+    tick();
+    expect(component.programs.length).toBeGreaterThan(0);
+    
+    // Then switch to action fields
+    component.visualizationForm.patchValue({ selectionType: 'actionField' });
+    tick();
+    
+    expect(component.programs).toEqual([]);
+    expect(component.actionFields.length).toBeGreaterThan(0);
+  }));
+
+  /**
+   * Test form validators update for focus topic
+   * Verifies that dataType validator is added when focus topic is selected
+   */
+  it('should update form validators when selecting focus topic', fakeAsync(() => {
+    component.ngOnInit();
+    
+    // Initially dataType should not be required
+    const dataTypeControl = component.visualizationForm.get('dataType');
+    expect(dataTypeControl?.hasError('required')).toBeFalsy();
+    
+    // Select focus topic
+    component.visualizationForm.patchValue({ selectionType: 'focusTopic' });
+    tick();
+    
+    // Now dataType should be required
+    expect(dataTypeControl?.hasError('required')).toBeTruthy();
+    
+    // Add value to dataType
+    component.visualizationForm.patchValue({ dataType: 'project' });
+    expect(dataTypeControl?.hasError('required')).toBeFalsy();
+  }));
+
+  /**
+   * Test canceling from visualization screen without adding
+   * Verifies that canceling returns to selection screen when not adding to existing dashboard
+   */
+  it('should return to selection screen when canceling from visualization without adding', () => {
+    component.ngOnInit();
+    component.isAddingVisualization = false;
+    component.currentScreen = 'visualization';
+
+    component.onCancelVisualization();
+
+    expect(component.currentScreen).toBe('selection');
+    expect(component.selectedProgram).toBeNull();
+    expect(component.selectedActionField).toBeNull();
+    expect(component.selectedFocusTopic).toBeNull();
+  });
+
+  /**
+   * Test getting selected item name
+   * Verifies that correct item name is returned based on selection type
+   */
+  it('should get correct selected item name', () => {
+    component.ngOnInit();
+    
+    // Test program
+    component.selectedProgram = mockPrograms[0];
+    component.visualizationForm.patchValue({ selectionType: 'program' });
+    expect(component.getSelectedItemName()).toBe('Program 1');
+    
+    // Test action field
+    component.selectedActionField = mockActionFields[0];
+    component.visualizationForm.patchValue({ selectionType: 'actionField' });
+    expect(component.getSelectedItemName()).toBe('Action Field 1');
+    
+    // Test focus topic
+    component.selectedFocusTopic = mockFocusTopics[0];
+    component.visualizationForm.patchValue({ selectionType: 'focusTopic' });
+    expect(component.getSelectedItemName()).toBe('Focus Topic 1');
+  });
+
+  /**
+   * Test mapping work item types to categories
+   * Verifies that work item types are correctly mapped to category names
+   */
+  it('should correctly filter work items by category', fakeAsync(() => {
+    const allWorkItems: WorkItem[] = [
+      ...mockWorkItems,
+      {
+        idWorkItem: 3,
+        identifier: 'WI-003',
+        name: 'Deferred Topic 1',
+        description: 'Description 3',
+        owner: 'Owner 3',
+        progress: 25,
+        points: 15,
+        state: { idState: 1, name: 'Active' },
+        focusTopic: mockFocusTopics[0],
+        category: { idCategory: 3, name: 'Deferred Topic' }
+      }
+    ];
+    
+    mockWorkItemService.getWorkItems.and.returnValue(of(allWorkItems));
+    component.ngOnInit();
+    
+    component.visualizationForm.patchValue({
+      selectionType: 'focusTopic',
+      selectedItem: 1,
+      dataType: 'deferred-topic'
+    });
+
+    component.onSelectVisualizationTile(0);
+    tick();
+
+    expect(component.filteredWorkItems.length).toBe(1);
+    expect(component.filteredWorkItems[0].category?.name).toBe('Deferred Topic');
+  }));
+
+  /**
+   * Test getting data type label
+   * Verifies that correct label is returned for selected data type
+   */
+  it('should get correct data type label', () => {
+    component.ngOnInit();
+    
+    component.selectedDataType = 'task';
+    expect(component.getDataTypeLabel()).toBe('Task');
+    
+    component.selectedDataType = 'deferred-topic';
+    expect(component.getDataTypeLabel()).toBe('Deferred Topic');
+    
+    component.selectedDataType = 'initiative';
+    expect(component.getDataTypeLabel()).toBe('Initiative');
+    
+    component.selectedDataType = null;
+    expect(component.getDataTypeLabel()).toBe('');
+  });
+
+  /**
+   * Test dashboard data initialization
+   * Verifies that dashboard data is correctly initialized with all required fields
+   */
+  it('should initialize dashboard data with correct fields', () => {
+    component.ngOnInit();
+    component.programs = mockPrograms;
+    
+    component.visualizationForm.patchValue({
+      selectionType: 'program',
+      selectedItem: 1,
+      visualizationCount: 2
+    });
+
+    component.onAddVisualization();
+
+    expect(component.currentDashboardData).toBeDefined();
+    expect(component.currentDashboardData?.name).toBe('');
+    expect(component.currentDashboardData?.selectionType).toBe('program');
+    expect(component.currentDashboardData?.selectedItemId).toBe(1);
+    expect(component.currentDashboardData?.selectedItemName).toBe('Program 1');
+    expect(component.currentDashboardData?.dataType).toBeUndefined();
+    expect(component.currentDashboardData?.visualizationCount).toBe(2);
+    expect(component.currentDashboardData?.visualizations).toEqual([]);
+    expect(component.currentDashboardData?.createdDate).toBeDefined();
+  });
+
+  /**
+   * Test visualization data type determination
+   * Verifies that correct data type is determined for visualization
+   */
+  it('should determine correct data type for visualization', () => {
+    component.ngOnInit();
+    
+    // Test program selection
+    component.visualizationForm.patchValue({ selectionType: 'program' });
+    expect(component.dataType).toBe('project');
+    
+    // Test action field selection
+    component.visualizationForm.patchValue({ selectionType: 'actionField' });
+    expect(component.dataType).toBe('project');
+    
+    // Test focus topic with project data type
+    component.visualizationForm.patchValue({ selectionType: 'focusTopic' });
+    component.selectedDataType = 'project';
+    expect(component.dataType).toBe('project');
+    
+    // Test focus topic with work item data type
+    component.selectedDataType = 'task';
+    expect(component.dataType).toBe('workItem');
+  });
 });
