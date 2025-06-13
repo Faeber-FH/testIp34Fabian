@@ -41,12 +41,7 @@ export class PieChartComponent implements OnChanges {
     name: 'cool',
     selectable: true,
     group: ScaleType.Ordinal,
-    domain: [
-      '#5AA454', '#A10A28', '#C7B42C', '#AAAAAA',
-      '#FAC500', '#1F77B4', '#FF7F0E', '#2CA02C',
-      '#D62728', '#9467BD', '#8C564B', '#E377C2',
-      '#7F7F7F', '#BCBD22', '#17BECF', '#AEC7E8'
-    ]
+    domain: ['#0014E6', '#6E14DC', '#DC005A', '#F050FA', '#00F0A0', '#F0F500']
   };
 
   /**

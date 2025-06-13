@@ -37,14 +37,14 @@ export class BarChartComponent implements OnChanges {
   gradient = false;
   showLegend = false;
   showXAxisLabel = true;
-  @Input() xAxisLabel = ''; // Default X-axis label, can be overridden
+  @Input() xAxisLabel = '';
   showYAxisLabel = true;
-  @Input() yAxisLabel = ''; // Default Y-axis label, can be overridden
+  @Input() yAxisLabel = '';
   colorScheme = {
     name: 'cool',
     selectable: true,
     group: ScaleType.Ordinal,
-    domain: ['#5AA454', '#A10A28', '#C7B42C', '#AAAAAA', '#FAC500', '#1F77B4']
+    domain: ['#0014E6', '#6E14DC', '#DC005A', '#F050FA', '#00F0A0', '#F0F500']
   };
 
   /**
