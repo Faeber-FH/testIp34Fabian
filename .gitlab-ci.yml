@@ -4,7 +4,7 @@ stages:
   - build
   - lint
   - test
-  # - e2e
+  - e2e
   - docker
   - deploy
 
@@ -52,25 +52,28 @@ test-frontend-job:
   only: [merge_requests, main, dev]
 
 # End-to-end testing on deployed instance
-# e2e-tests:
-  # stage: e2e
-  # image: cypress/browsers:22.16.0
-  # variables:
-    # CYPRESS_baseUrl: "http://${DEPLOY_HOST}"
-    # DEBUG: "cypress:*"
-  # before_script:
-    # - apt-get update && apt-get install -y curl bash
-  # script:
-    # - npm install typescript
-    # - npx cypress install
-    # - npx cypress run --browser chrome
-  # needs: [build-frontend-job]
-  # only: [merge_requests, main, dev]
-  # artifacts:
-    # paths:
-      # - /builds/ip34-25bb/ip34-25bb_itstrategycontrolling/itstrategycontrolling-frontend/cypress/screenshots/**/*.png
-    # expire_in: 2 hrs
-    # when: on_failure
+e2e-tests:
+  stage: e2e
+  image: cypress/browsers:22.16.0
+  variables:
+    CYPRESS_baseUrl: "http://${DEPLOY_HOST}"
+    DEBUG: "cypress:*"
+    CYPRESS_video: true
+    CYPRESS_screenshotOnRunFailure: true
+  before_script:
+    - apt-get update && apt-get install -y curl bash
+  script:
+    - npm install typescript
+    - npx cypress install
+     npx cypress run --browser chrome
+  needs: [build-frontend-job]
+  only: [merge_requests, main, dev]
+  artifacts:
+    when: always
+    paths:
+      - /builds/ip34-25bb/ip34-25bb_itstrategycontrolling/itstrategycontrolling-frontend/cypress/videos/**/*.*
+      - /builds/ip34-25bb/ip34-25bb_itstrategycontrolling/itstrategycontrolling-frontend/cypress/screenshots/**/*.png
+    expire_in: 2 hour
 
 # Build Docker image
 build-frontend-docker-job:
