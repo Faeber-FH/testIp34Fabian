@@ -11,16 +11,13 @@ import { DashboardData } from '../../models/dashboard.model';
 })
 export class DashboardService {
   private readonly dashboardsSignal = signal<DashboardData[]>([]);
-  public readonly dashboards = this.dashboardsSignal.asReadonly();
-
   private readonly currentDashboardSignal = signal<DashboardData | null>(null);
-  public readonly currentDashboard = this.currentDashboardSignal.asReadonly();
 
   /**
    * Gets all dashboards.
    */
   getDashboards() {
-    return this.dashboards;
+    return this.dashboardsSignal.asReadonly();
   }
 
   /**
