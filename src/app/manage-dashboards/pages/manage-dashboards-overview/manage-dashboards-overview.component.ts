@@ -50,6 +50,8 @@ import { DashboardStateService } from '../../../services/dashboard/dashboard-sta
   ]
 })
 export class ManageDashboardsOverviewComponent implements OnInit, OnDestroy {
+  protected readonly AppState = AppState;
+
   private readonly focusTopicService = inject(FocusTopicService);
   private readonly projectService = inject(ProjectService);
   private readonly workItemService = inject(WorkItemService);
@@ -266,7 +268,7 @@ export class ManageDashboardsOverviewComponent implements OnInit, OnDestroy {
 
     if (!selectionType || !selectedItemId) return;
 
-    // First set the selected items
+    // Set the selected items
     switch (selectionType) {
       case 'program':
         this.selectedProgram = this.programs.find(p => p.idProgram === selectedItemId) || null;
@@ -282,7 +284,7 @@ export class ManageDashboardsOverviewComponent implements OnInit, OnDestroy {
         break;
     }
 
-    // Initialize currentDashboardData to track we're in dashboard creation mode
+    // Initialize currentDashboardData to track dashboard creation
     this.currentDashboardData = {
       name: '',
       selectionType: selectionType,
@@ -648,6 +650,4 @@ export class ManageDashboardsOverviewComponent implements OnInit, OnDestroy {
         break;
     }
   }
-
-  protected readonly AppState = AppState;
 }

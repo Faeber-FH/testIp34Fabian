@@ -1,18 +1,20 @@
 <div class="overview-container">
-  <!-- First Screen: Selection -->
+  <!-- Selection Screen -->
   <div *ngIf="currentScreen === 'selection'" class="selection-screen">
     <div class="content-wrapper">
       <h1 class="page-title">Create Dashboard</h1>
       <p class="page-subtitle">Select the data source for your dashboard</p>
 
+      <!-- Error Message -->
       <div *ngIf="appState === AppState.Error" class="error-message">
-        <p>Failed to load data. Please try again later.</p>
+        <p>Failed to load data. Please try again.</p>
         <button mat-raised-button (click)="loadDataForSelectionType(visualizationForm.get('selectionType')?.value || 'focusTopic')">Try Again</button>
       </div>
 
+      <!-- Form Container -->
       <div *ngIf="appState !== AppState.Error" class="form-container">
         <form [formGroup]="visualizationForm" class="visualization-configuration-form">
-          <!-- First dropdown: Selection Type -->
+          <!-- Selection Type -->
           <div class="form-section">
             <h3 class="section-title">1. Choose Data Source</h3>
             <mat-form-field appearance="fill" class="dropdown-field">
@@ -28,7 +30,7 @@
             </mat-form-field>
           </div>
 
-          <!-- Second dropdown: Selected Item -->
+          <!-- Selected Item -->
           <div class="form-section" *ngIf="visualizationForm.get('selectionType')?.value">
             <h3 class="section-title">2. Select
               {{ visualizationForm.get('selectionType')?.value === 'program' ? 'Program' :
@@ -69,7 +71,7 @@
             </mat-form-field>
           </div>
 
-          <!-- Third dropdown: Data Type (only for Focus Topic) -->
+          <!-- Data Type (only for Focus Topic) -->
           <div class="form-section" *ngIf="visualizationForm.get('selectionType')?.value === 'focusTopic' && !isLoadingData">
             <h3 class="section-title">3. Select Data Type</h3>
             <mat-form-field appearance="fill" class="dropdown-field">
@@ -85,7 +87,7 @@
             </mat-form-field>
           </div>
 
-          <!-- Fourth dropdown: Number of Visualizations -->
+          <!-- Number of Visualizations -->
           <div class="form-section" *ngIf="visualizationForm.get('selectedItem')?.value && !isLoadingData">
             <h3 class="section-title">{{ getDropdownCount() + 1 }}. Number of Visualizations</h3>
             <mat-form-field appearance="fill" class="dropdown-field">
