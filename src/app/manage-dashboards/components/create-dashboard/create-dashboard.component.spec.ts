@@ -336,16 +336,37 @@ describe('CreateDashboardComponent', () => {
    * Verifies that save button is enabled only when form is valid and all tiles are filled
    */
   it('should enable save only when form is valid and all tiles are filled', () => {
+    // Ensure visualizations start with empty attributes
+    visualizationsSubject.next([
+      { 
+        tileIndex: 0,
+        attribute: '', 
+        chartType: 'pie', 
+        chartData: { title: '', values: [], labels: [] },
+        dataType: 'project'
+      },
+      { 
+        tileIndex: 1,
+        attribute: '', 
+        chartType: 'bar', 
+        chartData: { title: '', values: [], labels: [] },
+        dataType: 'project'
+      }
+    ]);
+    fixture.detectChanges();
+    
     // Initially form is invalid and tiles have empty attributes
     expect(component.canSave).toBeFalsy();
 
     // Valid form but empty tiles
     component.dashboardForm.get('dashboardName')?.setValue('Valid Dashboard Name');
+    fixture.detectChanges();
     expect(component.canSave).toBeFalsy();
 
     // Valid form and all tiles filled
     component.visualizations[0].attribute = 'status';
     component.visualizations[1].attribute = 'priority';
+    fixture.detectChanges();
     expect(component.canSave).toBeTruthy();
   });
 
