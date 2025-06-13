@@ -246,16 +246,6 @@ export class ManageDashboardsOverviewComponent implements OnInit, OnDestroy {
           this.loadDataForSelectionType(selectionType);
         }
       });
-
-    // Listen to selected item changes only for focus topic
-    this.visualizationForm.get('selectedItem')?.valueChanges
-      .pipe(takeUntil(this.destroy$))
-      .subscribe((value) => {
-        if (value && this.selectedSelectionType === 'focusTopic') {
-          // Only clear data type for focus topic selection changes
-          this.visualizationForm.get('dataType')?.setValue(null, { emitEvent: false });
-        }
-      });
   }
 
   /**
@@ -565,7 +555,7 @@ export class ManageDashboardsOverviewComponent implements OnInit, OnDestroy {
   getDropdownCount(): number {
     const selectionType = this.visualizationForm.get('selectionType')?.value;
     if (!selectionType) return 1;
-    if (selectionType === 'focusTopic' && this.visualizationForm.get('selectedItem')?.value) {
+    if (selectionType === 'focusTopic') {
       return 3;
     }
     return 2;

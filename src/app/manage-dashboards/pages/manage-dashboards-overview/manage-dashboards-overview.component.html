@@ -32,15 +32,15 @@
 
           <!-- Selected Item -->
           <div class="form-section" *ngIf="visualizationForm.get('selectionType')?.value">
-            <h3 class="section-title">2. Select
-              {{ visualizationForm.get('selectionType')?.value === 'program' ? 'Program' :
-                visualizationForm.get('selectionType')?.value === 'actionField' ? 'Action Field' :
-                'Focus Topic' }}
-            </h3>
             <div *ngIf="isLoadingData" class="dropdown-loading">
               <mat-spinner diameter="30"></mat-spinner>
               <span>Loading...</span>
             </div>
+            <h3 *ngIf="!isLoadingData" class="section-title">2. Select
+              {{ visualizationForm.get('selectionType')?.value === 'program' ? 'Program' :
+                visualizationForm.get('selectionType')?.value === 'actionField' ? 'Action Field' :
+                'Focus Topic' }}
+            </h3>
             <mat-form-field *ngIf="!isLoadingData" appearance="fill" class="dropdown-field">
               <mat-label>
                 Choose a{{ visualizationForm.get('selectionType')?.value === 'actionField' ? 'n' : '' }}
@@ -88,7 +88,7 @@
           </div>
 
           <!-- Number of Visualizations -->
-          <div class="form-section" *ngIf="visualizationForm.get('selectedItem')?.value && !isLoadingData">
+          <div class="form-section" *ngIf="visualizationForm.get('selectionType')?.value && !isLoadingData">
             <h3 class="section-title">{{ getDropdownCount() + 1 }}. Number of Visualizations</h3>
             <mat-form-field appearance="fill" class="dropdown-field">
               <mat-label>Choose number of visualizations</mat-label>

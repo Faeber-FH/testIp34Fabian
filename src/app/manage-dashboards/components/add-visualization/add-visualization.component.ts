@@ -275,6 +275,8 @@ export class AddVisualizationComponent implements OnInit, OnDestroy {
           groupName = obj['title'];
         } else if ('description' in obj && typeof obj['description'] === 'string') {
           groupName = obj['description'];
+        } else if ('id' in obj) {
+          groupName = `${attribute} ID: ${obj['id']}`;
         }
       }
 
