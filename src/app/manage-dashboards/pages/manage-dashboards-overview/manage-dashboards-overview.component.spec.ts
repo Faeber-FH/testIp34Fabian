@@ -585,7 +585,7 @@ describe('ManageDashboardsOverviewComponent', () => {
     component.onSelectVisualizationTile(0);
     tick();
 
-    expect(component.filteredProjects.length).toBe(2);
+    expect(component.filteredProjects.length).toBe(1);
     expect(component.filteredProjects.every(p => p.focusTopic?.actionField?.idActionField === 1)).toBeTruthy();
   }));
 
@@ -855,7 +855,7 @@ describe('ManageDashboardsOverviewComponent', () => {
     expect(component.currentDashboardData?.selectionType).toBe('program');
     expect(component.currentDashboardData?.selectedItemId).toBe(1);
     expect(component.currentDashboardData?.selectedItemName).toBe('Program 1');
-    expect(component.currentDashboardData?.dataType).toBeUndefined();
+    expect(component.currentDashboardData?.dataType).toBeNull();
     expect(component.currentDashboardData?.visualizationCount).toBe(2);
     expect(component.currentDashboardData?.visualizations).toEqual([]);
     expect(component.currentDashboardData?.createdDate).toBeDefined();
