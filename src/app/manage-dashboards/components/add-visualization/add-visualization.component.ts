@@ -14,6 +14,11 @@ import { PieChartComponent } from '../pie-chart/pie-chart.component';
 import { StringListComponent } from '../string-list/string-list.component';
 import { BarChartComponent } from '../bar-chart/bar-chart.component';
 
+/**
+ * Component for adding visualizations to a dashboard.
+ * Allows users to select an attribute from a list of available attributes and generate a visualization based on the selected attribute.
+ * Supports pie charts, bar charts, and string lists.
+ */
 @Component({
   selector: 'app-add-visualization',
   templateUrl: './add-visualization.component.html',
@@ -114,7 +119,7 @@ export class AddVisualizationComponent implements OnInit, OnDestroy {
 
     if (value === null || value === undefined) return 'unknown';
 
-    // Check for reference types (objects with an id)
+    // Check for reference types
     if (typeof value === 'object' && value !== null) {
       return 'reference';
     }
@@ -262,7 +267,7 @@ export class AddVisualizationComponent implements OnInit, OnDestroy {
       let groupName = 'Undefined';
 
       if (value && typeof value === 'object' && value !== null) {
-        // Type guard to check if object has common properties
+        // Check if object has common properties
         const obj = value as unknown as Record<string, unknown>;
         if ('name' in obj && typeof obj['name'] === 'string') {
           groupName = obj['name'];
@@ -270,8 +275,6 @@ export class AddVisualizationComponent implements OnInit, OnDestroy {
           groupName = obj['title'];
         } else if ('description' in obj && typeof obj['description'] === 'string') {
           groupName = obj['description'];
-        } else if ('id' in obj) {
-          groupName = `${attribute} ID: ${obj['id']}`;
         }
       }
 
@@ -310,6 +313,11 @@ export class AddVisualizationComponent implements OnInit, OnDestroy {
   /**
    * Cleans up subscriptions when the component is destroyed.
    */
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
   /**
    * Handles the Add Visualization button click.
    */
@@ -375,11 +383,6 @@ export class AddVisualizationComponent implements OnInit, OnDestroy {
 
     console.log('Current chart data:', chartData);
     return chartData;
-  }
-
-  ngOnDestroy(): void {
-    this.destroy$.next();
-    this.destroy$.complete();
   }
 
   /**
@@ -474,7 +477,6 @@ export class AddVisualizationComponent implements OnInit, OnDestroy {
       const year = date.getFullYear();
 
       // Format time parts (convert to MEZ/CET timezone)
-      // Note: This is a simple conversion. For production, consider using a proper timezone library
       const hours = date.getHours().toString().padStart(2, '0');
       const minutes = date.getMinutes().toString().padStart(2, '0');
 

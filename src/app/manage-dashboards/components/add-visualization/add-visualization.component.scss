@@ -1,4 +1,3 @@
-/* Add Visualization Component Styles */
 .visualization-container {
   min-height: calc(100vh - 100px);
   background-color: #f5f5f5;
@@ -14,20 +13,20 @@
   padding: 20px;
   background: white;
   border-bottom: 1px solid #e0e0e0;
-  
+
   .back-button {
     display: flex;
     align-items: center;
     gap: 8px;
     color: #666;
     font-size: 16px;
-    
+
     mat-icon {
       font-size: 20px;
       width: 20px;
       height: 20px;
     }
-    
+
     &:hover {
       color: #333;
     }
@@ -99,15 +98,15 @@
 
 .dropdown-field {
   width: 100%;
-  
+
   ::ng-deep .mat-mdc-form-field {
     width: 100%;
   }
-  
+
   ::ng-deep .mat-mdc-form-field-flex {
     height: 56px;
   }
-  
+
   ::ng-deep .mat-mdc-select-trigger {
     font-size: 16px;
   }
@@ -125,7 +124,7 @@
   max-width: 600px;
   animation: fadeIn 0.3s ease-in;
   margin: 0 auto;
-  
+
   mat-icon {
     font-size: 64px;
     width: 64px;
@@ -133,20 +132,20 @@
     margin: 0 auto 24px;
     display: block;
   }
-  
+
   h3 {
     font-size: 24px;
     font-weight: 500;
     color: #333;
     margin: 0 0 16px 0;
   }
-  
+
   p {
     font-size: 16px;
     color: #666;
     margin: 0 0 12px 0;
     line-height: 1.6;
-    
+
     strong {
       color: #333;
       font-weight: normal;
@@ -154,7 +153,7 @@
       padding: 2px 6px;
       border-radius: 4px;
     }
-    
+
     &.hint-text {
       font-size: 14px;
       color: #999;
@@ -182,7 +181,7 @@
   justify-content: center;
   padding: 60px;
   gap: 16px;
-  
+
   p {
     font-size: 16px;
     color: #666;
@@ -193,7 +192,7 @@
 .visualization-section {
   width: 100%;
   animation: fadeIn 0.3s ease-in;
-  
+
   .visualization-preview-title {
     font-size: 24px;
     font-weight: 500;
@@ -208,12 +207,10 @@
   border-radius: 12px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
   padding: 40px;
-  padding-bottom: 40px; // More padding for legend
   width: 100%;
   margin-bottom: 24px;
-  overflow: visible; // Allow legend to show properly
-  min-height: 500px; // Ensure enough space for chart + legend
-  
+  min-height: 500px;
+
   .chart-title {
     font-size: 20px;
     font-weight: 500;
@@ -221,14 +218,14 @@
     margin: 0 0 24px 0;
     text-align: center;
   }
-  
+
   // Style for the pie chart component
   app-pie-chart {
     display: block;
     width: 100%;
     height: 100%;
     position: relative;
-    
+
     ::ng-deep {
       // Chart wrapper to contain everything
       .chart-wrapper {
@@ -237,12 +234,12 @@
         height: 100%;
         min-height: 420px;
       }
-      
+
       // Ensure the entire chart container fits
       .apexcharts-svg {
         overflow: visible !important;
       }
-      
+
       // Position legend properly with more space
       .apexcharts-legend {
         position: relative !important;
@@ -256,13 +253,13 @@
         border-radius: 8px;
         line-height: 1.8 !important;
       }
-      
+
       // Legend items spacing for multiple rows
       .apexcharts-legend-series {
         margin: 4px 12px !important;
         padding: 4px 8px !important;
       }
-      
+
       // Canvas sizing
       .apexcharts-canvas {
         margin: 0 auto;
@@ -270,13 +267,13 @@
       }
     }
   }
-  
+
   // Style for bar chart
   app-bar-chart {
     display: block;
     width: 100%;
     max-height: 400px; // Limit height like before
-    
+
     ::ng-deep {
       .apexcharts-canvas {
         max-height: 350px;
@@ -290,7 +287,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  
+
   mat-icon {
     font-size: 20px;
     width: 20px;
@@ -301,7 +298,7 @@
 .empty-state {
   text-align: center;
   padding: 60px 20px;
-  
+
   mat-icon {
     font-size: 64px;
     width: 64px;
@@ -310,7 +307,7 @@
     margin: 0 auto 16px;
     display: block;
   }
-  
+
   p {
     font-size: 16px;
     color: #999;
@@ -324,20 +321,20 @@
   .content-wrapper {
     padding: 20px;
   }
-  
+
   .page-title {
     font-size: 28px;
   }
-  
+
   .form-container,
   .no-data-card,
   .info-card {
     padding: 24px;
   }
-  
+
   .chart-card {
     padding: 24px;
-    
+
     .chart-title {
       font-size: 18px;
     }
