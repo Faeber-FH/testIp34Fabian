@@ -112,26 +112,14 @@
     grid-template-columns: 1fr;
     max-width: 800px;
     margin: 0 auto 24px;
-
-    .visualization-tile {
-      min-height: 500px;
-    }
   }
 
   &.grid-2 {
     grid-template-columns: repeat(2, 1fr);
-
-    .visualization-tile {
-      min-height: 400px;
-    }
   }
 
   &.grid-4 {
     grid-template-columns: repeat(2, 1fr);
-
-    .visualization-tile {
-      min-height: 350px;
-    }
   }
 }
 
@@ -141,6 +129,7 @@
   cursor: pointer;
   transition: all 0.3s ease;
   border: 2px solid #e0e0e0;
+  min-height: 400px;
 
   &:hover:not(.filled) {
     border-color: var(--primary-color);
@@ -221,24 +210,6 @@
       overflow: visible;
       min-height: 200px;
 
-      ::ng-deep {
-        // Ensure ApexCharts container fills the space
-        .apexcharts-canvas {
-          max-width: 100% !important;
-          max-height: 280px !important;
-        }
-
-        // For Chart.js canvases
-        canvas {
-          max-width: 100% !important;
-          max-height: 100% !important;
-        }
-
-        // Allow pie chart legend to wrap
-        .pie-chart-container {
-          overflow: visible !important;
-        }
-      }
     }
 
     .dashboard-list {
@@ -285,13 +256,6 @@
     padding: 24px;
   }
 
-  .visualization-grid {
-    &.grid-4 {
-      .visualization-tile {
-        min-height: 300px;
-      }
-    }
-  }
 }
 
 @media (max-width: 768px) {
@@ -316,11 +280,11 @@
     &.grid-2,
     &.grid-4 {
       grid-template-columns: 1fr;
-
-      .visualization-tile {
-        min-height: 350px;
-      }
     }
+  }
+
+  .visualization-tile {
+    min-height: 350px;
   }
 }
 
@@ -339,5 +303,9 @@
       width: 60px;
       height: 60px;
     }
+  }
+
+  .visualization-tile {
+    min-height: 300px;
   }
 }
