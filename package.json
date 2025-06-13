@@ -8,6 +8,7 @@
     "test": "nx test",
     "test:watch": "nx test --watch",
     "test:single-run": "nx test --watch=false",
+    "test:code-coverage": "nx test --no-watch --code-coverage",
     "lint": "nx lint"
   },
   "private": true,

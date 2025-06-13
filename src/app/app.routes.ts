@@ -52,4 +52,4 @@ export const routes: Routes = [
       { path: 'manage-dashboards', component: ManageDashboardsOverviewComponent }
   ]},
   { path: '**', component: NotFoundComponent }
-];
+] as const;
