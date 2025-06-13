@@ -2,6 +2,11 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { DashboardData } from '../../models/dashboard.model';
 
+/**
+ * Service for managing dashboards.
+ * Allows users to create, update, delete, and view dashboards.
+ * Supports persistence of dashboards in localStorage.
+ */
 @Injectable({
   providedIn: 'root'
 })
