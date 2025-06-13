@@ -4,7 +4,7 @@ import { CommonModule } from '@angular/common';
 import { BarChartData } from '../../../models/bar-chart-data.model';
 
 /**
- * BarChartComponent is a component that displays a bar chart.
+ * Component that displays a bar chart.
  */
 @Component({
   selector: 'app-bar-chart',

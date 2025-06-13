@@ -4,7 +4,7 @@ import { CommonModule } from '@angular/common';
 import { PieChartData } from '../../../models/pie-chart-data.model';
 
 /**
- * PieChartComponent is a component that displays a pie chart.
+ * Component that displays a pie chart.
  */
 @Component({
   selector: 'app-pie-chart',
