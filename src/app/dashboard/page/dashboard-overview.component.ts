@@ -46,10 +46,6 @@ export class DashboardOverviewComponent implements OnInit {
    */
   private loadLastDashboard(): void {
     this.dashboard = this.dashboardStateService.loadLastDashboard();
-
-    if (!this.dashboard) {
-      this.router.navigate(['/manage-dashboards']);
-    }
   }
 
   /**
