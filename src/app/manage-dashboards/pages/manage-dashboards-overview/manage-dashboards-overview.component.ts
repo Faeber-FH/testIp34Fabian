@@ -26,7 +26,11 @@ import { DashboardData, DashboardVisualization } from '../../../models/dashboard
 import { DashboardService } from '../../../services/dashboard/dashboard.service';
 import { DashboardStateService } from '../../../services/dashboard/dashboard-state.service';
 
-
+/**
+ * Component for managing dashboards.
+ * Allows users to create new dashboards and add visualizations to them.
+ * Supports pie charts, bar charts, and string lists.
+ */
 @Component({
   selector: 'app-manage-dashboards-overview',
   templateUrl: './manage-dashboards-overview.component.html',
