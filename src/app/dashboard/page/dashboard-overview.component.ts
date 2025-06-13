@@ -9,6 +9,8 @@ import { DashboardStateService } from '../../services/dashboard/dashboard-state.
 import { PieChartComponent } from '../../manage-dashboards/components/pie-chart/pie-chart.component';
 import { BarChartComponent } from '../../manage-dashboards/components/bar-chart/bar-chart.component';
 import { StringListComponent } from '../../manage-dashboards/components/string-list/string-list.component';
+import { AppState } from '../../models/app-state.model';
+import { ErrorDisplayComponent } from '../../error-handling/error-display/error-display.component';
 
 /**
  * Component for displaying a saved dashboard in read-only mode
@@ -25,19 +27,25 @@ import { StringListComponent } from '../../manage-dashboards/components/string-l
     MatIconModule,
     PieChartComponent,
     BarChartComponent,
-    StringListComponent
+    StringListComponent,
+    ErrorDisplayComponent
   ]
 })
 export class DashboardOverviewComponent implements OnInit {
+  protected readonly AppState = AppState;
+
   private readonly dashboardStateService = inject(DashboardStateService);
   private readonly router = inject(Router);
 
+  appState = AppState.Initializing;
   dashboard: DashboardData | null = null;
+  errorMessage = 'Error loading dashboard';
 
   /**
    * Initializes the component and loads the last saved dashboard
    */
   ngOnInit(): void {
+    this.appState = AppState.Loading;
     this.loadLastDashboard();
   }
 
@@ -45,7 +53,14 @@ export class DashboardOverviewComponent implements OnInit {
    * Loads the last saved dashboard from localStorage
    */
   private loadLastDashboard(): void {
-    this.dashboard = this.dashboardStateService.loadLastDashboard();
+    try {
+      this.dashboard = this.dashboardStateService.loadLastDashboard();
+      this.appState = AppState.Ready;
+    } catch (error) {
+      this.errorMessage = 'Error loading dashboard';
+      console.error(this.errorMessage, error);
+      this.appState = AppState.Error;
+    }
   }
 
   /**
