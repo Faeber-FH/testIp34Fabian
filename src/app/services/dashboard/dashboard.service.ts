@@ -1,5 +1,4 @@
-import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { Injectable, signal } from '@angular/core';
 import { DashboardData } from '../../models/dashboard.model';
 
 /**
@@ -11,34 +10,34 @@ import { DashboardData } from '../../models/dashboard.model';
   providedIn: 'root'
 })
 export class DashboardService {
-  private readonly dashboardsSubject = new BehaviorSubject<DashboardData[]>([]);
-  public dashboards$ = this.dashboardsSubject.asObservable();
+  private readonly dashboardsSignal = signal<DashboardData[]>([]);
+  public readonly dashboards = this.dashboardsSignal.asReadonly();
 
-  private readonly currentDashboardSubject = new BehaviorSubject<DashboardData | null>(null);
-  public currentDashboard$ = this.currentDashboardSubject.asObservable();
+  private readonly currentDashboardSignal = signal<DashboardData | null>(null);
+  public readonly currentDashboard = this.currentDashboardSignal.asReadonly();
 
   /**
    * Gets all dashboards.
    */
-  getDashboards(): Observable<DashboardData[]> {
-    return this.dashboards$;
+  getDashboards() {
+    return this.dashboards;
   }
 
   /**
    * Gets all dashboards as array.
    */
   getDashboardsArray(): DashboardData[] {
-    return this.dashboardsSubject.value;
+    return this.dashboardsSignal();
   }
 
   /**
    * Saves a new dashboard.
    */
   saveDashboard(dashboard: DashboardData): void {
-    const currentDashboards = this.dashboardsSubject.value;
+    const currentDashboards = this.dashboardsSignal();
     const updatedDashboards = [...currentDashboards, dashboard];
-    this.dashboardsSubject.next(updatedDashboards);
-    this.currentDashboardSubject.next(dashboard);
+    this.dashboardsSignal.set(updatedDashboards);
+    this.currentDashboardSignal.set(dashboard);
 
     // Store in localStorage for persistence
     this.saveDashboardsToLocalStorage(updatedDashboards);
@@ -48,10 +47,10 @@ export class DashboardService {
    * Updates an existing dashboard.
    */
   updateDashboard(index: number, dashboard: DashboardData): void {
-    const currentDashboards = this.dashboardsSubject.value;
+    const currentDashboards = this.dashboardsSignal();
     if (index >= 0 && index < currentDashboards.length) {
       currentDashboards[index] = dashboard;
-      this.dashboardsSubject.next([...currentDashboards]);
+      this.dashboardsSignal.set([...currentDashboards]);
       this.saveDashboardsToLocalStorage(currentDashboards);
     }
   }
@@ -60,10 +59,10 @@ export class DashboardService {
    * Deletes a dashboard.
    */
   deleteDashboard(index: number): void {
-    const currentDashboards = this.dashboardsSubject.value;
+    const currentDashboards = this.dashboardsSignal();
     if (index >= 0 && index < currentDashboards.length) {
       currentDashboards.splice(index, 1);
-      this.dashboardsSubject.next([...currentDashboards]);
+      this.dashboardsSignal.set([...currentDashboards]);
       this.saveDashboardsToLocalStorage(currentDashboards);
     }
   }
@@ -72,7 +71,7 @@ export class DashboardService {
    * Gets a specific dashboard by index.
    */
   getDashboard(index: number): DashboardData | null {
-    const dashboards = this.dashboardsSubject.value;
+    const dashboards = this.dashboardsSignal();
     return dashboards[index] || null;
   }
 
@@ -80,14 +79,14 @@ export class DashboardService {
    * Sets the current dashboard being edited/viewed.
    */
   setCurrentDashboard(dashboard: DashboardData | null): void {
-    this.currentDashboardSubject.next(dashboard);
+    this.currentDashboardSignal.set(dashboard);
   }
 
   /**
    * Gets the current dashboard.
    */
   getCurrentDashboard(): DashboardData | null {
-    return this.currentDashboardSubject.value;
+    return this.currentDashboardSignal();
   }
 
   /**
@@ -98,7 +97,7 @@ export class DashboardService {
     if (savedDashboards) {
       try {
         const dashboards = JSON.parse(savedDashboards);
-        this.dashboardsSubject.next(dashboards);
+        this.dashboardsSignal.set(dashboards);
       } catch (error) {
         console.error('Error loading dashboards from localStorage:', error);
       }
@@ -120,8 +119,8 @@ export class DashboardService {
    * Clears all dashboards.
    */
   clearAllDashboards(): void {
-    this.dashboardsSubject.next([]);
-    this.currentDashboardSubject.next(null);
+    this.dashboardsSignal.set([]);
+    this.currentDashboardSignal.set(null);
     localStorage.removeItem('itsc_dashboards');
   }
 
@@ -129,7 +128,7 @@ export class DashboardService {
    * Finds dashboards by selection criteria.
    */
   findDashboardsBySelection(selectionType: string, selectedItemId: number): DashboardData[] {
-    return this.dashboardsSubject.value.filter(dashboard =>
+    return this.dashboardsSignal().filter(dashboard =>
       dashboard.selectionType === selectionType &&
       dashboard.selectedItemId === selectedItemId
     );

@@ -2,12 +2,12 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ReactiveFormsModule } from '@angular/forms';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { By } from '@angular/platform-browser';
+import { signal } from '@angular/core';
 import { CreateDashboardComponent } from './create-dashboard.component';
 import { DashboardStateService } from '../../../services/dashboard/dashboard-state.service';
 import { DashboardData, DashboardVisualization } from '../../../models/dashboard.model';
 import { Project } from '../../../models/project.model';
 import { WorkItem } from '../../../models/work-item.model';
-import { BehaviorSubject } from 'rxjs';
 
 /**
  * Test suite for CreateDashboardComponent
@@ -26,8 +26,8 @@ describe('CreateDashboardComponent', () => {
   let component: CreateDashboardComponent;
   let fixture: ComponentFixture<CreateDashboardComponent>;
   let dashboardStateService: jasmine.SpyObj<DashboardStateService>;
-  let visualizationsSubject: BehaviorSubject<DashboardVisualization[]>;
-  let currentDashboardSubject: BehaviorSubject<DashboardData | null>;
+  const visualizationsSignal = signal<DashboardVisualization[]>([]);
+  const currentDashboardSignal = signal<DashboardData | null>(null);
 
   // Mock data for testing
   const mockState = { idState: 1, name: 'Active' };
@@ -132,15 +132,14 @@ describe('CreateDashboardComponent', () => {
    * Creates mock services and configures the testing module
    */
   beforeEach(async () => {
-    visualizationsSubject = new BehaviorSubject<DashboardVisualization[]>(mockVisualizations);
-    currentDashboardSubject = new BehaviorSubject<DashboardData | null>(null);
+    visualizationsSignal.set(mockVisualizations);
+    currentDashboardSignal.set(null);
 
     const dashboardStateServiceSpy = jasmine.createSpyObj('DashboardStateService', 
       ['updateDashboardName', 'removeVisualizationFromTile'],
       {
-        visualizations$: visualizationsSubject.asObservable(),
-        currentDashboard$: currentDashboardSubject.asObservable(),
-        currentDashboard: mockDashboard
+        visualizations: visualizationsSignal,
+        currentDashboard: currentDashboardSignal
       }
     );
 
@@ -174,8 +173,7 @@ describe('CreateDashboardComponent', () => {
    * Clean up after each test
    */
   afterEach(() => {
-    visualizationsSubject.complete();
-    currentDashboardSubject.complete();
+    // Signals don't need to be completed like observables
   });
 
   /**
@@ -249,7 +247,7 @@ describe('CreateDashboardComponent', () => {
       }
     ];
 
-    visualizationsSubject.next(newVisualizations);
+    visualizationsSignal.set(newVisualizations);
     fixture.detectChanges();
 
     expect(component.visualizations).toEqual(newVisualizations);
@@ -337,7 +335,7 @@ describe('CreateDashboardComponent', () => {
    */
   it('should enable save only when form is valid and all tiles are filled', () => {
     // Ensure visualizations start with empty attributes
-    visualizationsSubject.next([
+    visualizationsSignal.set([
       { 
         tileIndex: 0,
         attribute: '', 
@@ -456,7 +454,7 @@ describe('CreateDashboardComponent', () => {
       name: 'Preserved Dashboard Name'
     };
 
-    currentDashboardSubject.next(savedDashboard);
+    currentDashboardSignal.set(savedDashboard);
     fixture.detectChanges();
 
     expect(component.dashboardForm.get('dashboardName')?.value).toBe('Preserved Dashboard Name');
@@ -741,7 +739,7 @@ describe('CreateDashboardComponent', () => {
    * Verifies component handles null dashboard state correctly
    */
   it('should handle null dashboard state gracefully', () => {
-    currentDashboardSubject.next(null);
+    currentDashboardSignal.set(null);
     fixture.detectChanges();
     
     expect(component.dashboardForm.get('dashboardName')?.value).toBe('');
@@ -752,7 +750,7 @@ describe('CreateDashboardComponent', () => {
    * Verifies component handles empty visualizations array
    */
   it('should handle empty visualizations array', () => {
-    visualizationsSubject.next([]);
+    visualizationsSignal.set([]);
     fixture.detectChanges();
     
     expect(component.visualizations.length).toBe(0);

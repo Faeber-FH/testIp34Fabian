@@ -1,5 +1,4 @@
-import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { Injectable, signal } from '@angular/core';
 import { DashboardData, DashboardVisualization } from '../../models/dashboard.model';
 
 /**
@@ -10,61 +9,47 @@ import { DashboardData, DashboardVisualization } from '../../models/dashboard.mo
 })
 export class DashboardStateService {
   private readonly LAST_DASHBOARD_KEY = 'lastSavedDashboard';
-  private readonly currentDashboardSubject = new BehaviorSubject<DashboardData | null>(null);
-  private readonly visualizationsSubject = new BehaviorSubject<DashboardVisualization[]>([]);
+  private readonly currentDashboardSignal = signal<DashboardData | null>(null);
+  private readonly visualizationsSignal = signal<DashboardVisualization[]>([]);
 
   /**
-   * Gets the current dashboard data as an observable
+   * Gets the current dashboard data
    */
-  get currentDashboard$(): Observable<DashboardData | null> {
-    return this.currentDashboardSubject.asObservable();
+  get currentDashboard() {
+    return this.currentDashboardSignal.asReadonly();
   }
 
   /**
-   * Gets the current dashboard data value
+   * Gets the visualizations
    */
-  get currentDashboard(): DashboardData | null {
-    return this.currentDashboardSubject.value;
-  }
-
-  /**
-   * Gets the visualizations as an observable
-   */
-  get visualizations$(): Observable<DashboardVisualization[]> {
-    return this.visualizationsSubject.asObservable();
-  }
-
-  /**
-   * Gets the current visualizations value
-   */
-  get visualizations(): DashboardVisualization[] {
-    return this.visualizationsSubject.value;
+  get visualizations() {
+    return this.visualizationsSignal.asReadonly();
   }
 
   /**
    * Sets the current dashboard data
    */
   setCurrentDashboard(dashboard: DashboardData): void {
-    this.currentDashboardSubject.next(dashboard);
-    this.visualizationsSubject.next(dashboard.visualizations || []);
+    this.currentDashboardSignal.set(dashboard);
+    this.visualizationsSignal.set(dashboard.visualizations || []);
   }
 
   /**
    * Adds a visualization to a specific tile
    */
   addVisualizationToTile(visualization: DashboardVisualization): void {
-    const currentVisualizations = [...this.visualizationsSubject.value];
+    const currentVisualizations = [...this.visualizationsSignal()];
     const tileIndex = visualization.tileIndex;
 
     if (tileIndex >= 0 && tileIndex < currentVisualizations.length) {
       currentVisualizations[tileIndex] = visualization;
-      this.visualizationsSubject.next(currentVisualizations);
+      this.visualizationsSignal.set(currentVisualizations);
 
       // Update the dashboard data
-      const currentDashboard = this.currentDashboardSubject.value;
+      const currentDashboard = this.currentDashboardSignal();
       if (currentDashboard) {
         currentDashboard.visualizations = currentVisualizations;
-        this.currentDashboardSubject.next({...currentDashboard});
+        this.currentDashboardSignal.set({...currentDashboard});
       }
     }
   }
@@ -73,7 +58,7 @@ export class DashboardStateService {
    * Removes a visualization from a specific tile
    */
   removeVisualizationFromTile(tileIndex: number): void {
-    const currentVisualizations = [...this.visualizationsSubject.value];
+    const currentVisualizations = [...this.visualizationsSignal()];
 
     if (tileIndex >= 0 && tileIndex < currentVisualizations.length) {
       currentVisualizations[tileIndex] = {
@@ -83,13 +68,13 @@ export class DashboardStateService {
         chartData: {},
         dataType: currentVisualizations[tileIndex].dataType
       };
-      this.visualizationsSubject.next(currentVisualizations);
+      this.visualizationsSignal.set(currentVisualizations);
 
       // Update the dashboard data
-      const currentDashboard = this.currentDashboardSubject.value;
+      const currentDashboard = this.currentDashboardSignal();
       if (currentDashboard) {
         currentDashboard.visualizations = currentVisualizations;
-        this.currentDashboardSubject.next({...currentDashboard});
+        this.currentDashboardSignal.set({...currentDashboard});
       }
     }
   }
@@ -105,25 +90,25 @@ export class DashboardStateService {
       chartData: {},
       dataType: dataType
     }));
-    this.visualizationsSubject.next(visualizations);
+    this.visualizationsSignal.set(visualizations);
   }
 
   /**
    * Clears the current dashboard state
    */
   clearDashboard(): void {
-    this.currentDashboardSubject.next(null);
-    this.visualizationsSubject.next([]);
+    this.currentDashboardSignal.set(null);
+    this.visualizationsSignal.set([]);
   }
 
   /**
    * Updates the dashboard name
    */
   updateDashboardName(name: string): void {
-    const currentDashboard = this.currentDashboardSubject.value;
+    const currentDashboard = this.currentDashboardSignal();
     if (currentDashboard) {
       const updatedDashboard = { ...currentDashboard, name };
-      this.currentDashboardSubject.next(updatedDashboard);
+      this.currentDashboardSignal.set(updatedDashboard);
     }
   }
 
