@@ -16,6 +16,11 @@ import { WorkItem } from '../../../models/work-item.model';
 import { DashboardStateService } from '../../../services/dashboard/dashboard-state.service';
 import { DashboardData, DashboardVisualization } from '../../../models/dashboard.model';
 
+/**
+ * Component for creating a new dashboard.
+ * Allows users to create a new dashboard with a name and visualizations.
+ * Supports pie charts, bar charts, and string lists.
+ */
 @Component({
   selector: 'app-create-dashboard',
   templateUrl: './create-dashboard.component.html',
@@ -89,7 +94,7 @@ export class CreateDashboardComponent implements OnInit, OnDestroy {
    */
   private initializeForm(): void {
     this.dashboardForm = this.fb.group({
-      dashboardName: ['', [Validators.required, Validators.minLength(3)]]
+      dashboardName: ['', [Validators.required, Validators.minLength(2)]]
     });
 
     // Save dashboard name to state service when it changes
@@ -126,7 +131,6 @@ export class CreateDashboardComponent implements OnInit, OnDestroy {
     }
   }
 
-
   /**
    * Handles tile selection for adding visualization.
    */
@@ -136,7 +140,6 @@ export class CreateDashboardComponent implements OnInit, OnDestroy {
       this.selectVisualizationTile.emit(tileIndex);
     }
   }
-
 
   /**
    * Checks if all tiles have visualizations.
