@@ -1,7 +1,8 @@
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
-import { NgxChartsModule, ScaleType, LegendPosition } from '@swimlane/ngx-charts';
+import { NgxChartsModule, LegendPosition } from '@swimlane/ngx-charts';
 import { CommonModule } from '@angular/common';
 import { PieChartData } from '../../../models/pie-chart-data.model';
+import { standardColorScheme } from '../../../models/color-scheme.model';
 
 /**
  * Component that displays a pie chart.
@@ -37,12 +38,7 @@ export class PieChartComponent implements OnChanges {
   showLabels = true;
   isDoughnut = false;
   legendPosition: LegendPosition = LegendPosition.Below;
-  colorScheme = {
-    name: 'cool',
-    selectable: true,
-    group: ScaleType.Ordinal,
-    domain: ['#0014E6', '#6E14DC', '#DC005A', '#F050FA', '#00F0A0', '#F0F500']
-  };
+  colorScheme = standardColorScheme;
 
   /**
    * Lifecycle hook that is called when any data-bound property of a directive changes.

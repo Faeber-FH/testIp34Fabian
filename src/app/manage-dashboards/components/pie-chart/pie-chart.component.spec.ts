@@ -4,6 +4,7 @@ import { PieChartComponent } from './pie-chart.component';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { By } from '@angular/platform-browser';
+import { standardColorScheme } from '../../../models/color-scheme.model';
 
 /**
  * Test suite for PieChartComponent
@@ -57,8 +58,7 @@ describe('PieChartComponent', () => {
     expect(component.showLegend).toBe(false);
     expect(component.showLabels).toBe(true);
     expect(component.isDoughnut).toBe(false);
-    expect(component.colorScheme.name).toBe('cool');
-    expect(component.colorScheme.domain.length).toBe(16);
+    expect(component.colorScheme).toEqual(standardColorScheme);
   });
 
   /**

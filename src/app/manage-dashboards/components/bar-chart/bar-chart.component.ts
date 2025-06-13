@@ -1,7 +1,8 @@
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
-import { NgxChartsModule, ScaleType } from '@swimlane/ngx-charts';
+import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { CommonModule } from '@angular/common';
 import { BarChartData } from '../../../models/bar-chart-data.model';
+import { standardColorScheme } from '../../../models/color-scheme.model';
 
 /**
  * Component that displays a bar chart.
@@ -40,12 +41,7 @@ export class BarChartComponent implements OnChanges {
   @Input() xAxisLabel = '';
   showYAxisLabel = true;
   @Input() yAxisLabel = '';
-  colorScheme = {
-    name: 'cool',
-    selectable: true,
-    group: ScaleType.Ordinal,
-    domain: ['#0014E6', '#6E14DC', '#DC005A', '#F050FA', '#00F0A0', '#F0F500']
-  };
+  colorScheme = standardColorScheme;
 
   /**
    * Lifecycle hook that is called when any data-bound property of a directive changes.
