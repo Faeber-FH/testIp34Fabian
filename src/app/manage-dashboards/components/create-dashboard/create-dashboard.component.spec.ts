@@ -387,6 +387,11 @@ describe('CreateDashboardComponent', () => {
   it('should save dashboard when form is valid and all tiles are filled', () => {
     spyOn(component.saveDashboard, 'emit');
     
+    // Mock the currentDashboard signal to return mockDashboard
+    Object.defineProperty(dashboardStateService, 'currentDashboard', {
+      value: jasmine.createSpy('currentDashboard').and.returnValue(mockDashboard)
+    });
+    
     // Set up valid form and filled tiles
     component.dashboardForm.get('dashboardName')?.setValue('Test Dashboard');
     component.visualizations[0].attribute = 'status';
@@ -462,9 +467,9 @@ describe('CreateDashboardComponent', () => {
 
   /**
    * Test component cleanup
-   * Verifies that subscriptions are properly cleaned up on destroy
+   * Verifies that cleanup is properly handled on destroy
    */
-  it('should unsubscribe on component destroy', () => {
+  it('should handle component destroy', () => {
     spyOn(component['destroy$'], 'next');
     spyOn(component['destroy$'], 'complete');
 
