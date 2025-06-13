@@ -192,6 +192,9 @@
 
 .visualization-section {
   width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   animation: fadeIn 0.3s ease-in;
 
   .visualization-preview-title {
