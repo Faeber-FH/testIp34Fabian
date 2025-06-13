@@ -5,9 +5,6 @@ describe('Project List - Manage Data View', () => {
   });
 
   it('should load and display the project list', () => {
-    cy.request('http://86.119.47.206:8080/api/projects').then((resp) => {
-      console.log('CI response:', resp.status);
-    });
     cy.get('table').should('exist');
     cy.get('table tbody tr').should('have.length.greaterThan', 0);
   });
