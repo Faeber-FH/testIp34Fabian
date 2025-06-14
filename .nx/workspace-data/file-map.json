@@ -13,11 +13,11 @@
         },
         {
           "file": ".gitignore",
-          "hash": "16958940922548174163"
+          "hash": "13834717276201872508"
         },
         {
           "file": ".gitlab-ci.yml",
-          "hash": "14693756259903374700"
+          "hash": "4686598615223647542"
         },
         {
           "file": ".vscode/extensions.json",
@@ -37,11 +37,35 @@
         },
         {
           "file": "README.md",
-          "hash": "6939479087858438979"
+          "hash": "6099931555155610018"
+        },
+        {
+          "file": "cypress.config.ts",
+          "hash": "3906397172335432055"
+        },
+        {
+          "file": "cypress/e2e/action-field-form.spec.cy.ts",
+          "hash": "3900045987199325946"
+        },
+        {
+          "file": "cypress/e2e/choose-data-screen.spec.cy.ts",
+          "hash": "908748133342049085"
+        },
+        {
+          "file": "cypress/e2e/manage-data-overview.spec.cy.ts",
+          "hash": "10414787759571693098"
+        },
+        {
+          "file": "cypress/e2e/sidebar.spec.cy.ts",
+          "hash": "248230081203494673"
+        },
+        {
+          "file": "cypress/e2e/track-progress-overview.spec.cy.ts",
+          "hash": "8183582708650118173"
         },
         {
           "file": "e2e/docker-compose.yml",
-          "hash": "3047312051086104988"
+          "hash": "7238690557440121269"
         },
         {
           "file": "eslint.config.js",
@@ -88,11 +112,11 @@
         },
         {
           "file": "package-lock.json",
-          "hash": "1133348945883216547"
+          "hash": "7769106309584871800"
         },
         {
           "file": "package.json",
-          "hash": "1216907746972983991",
+          "hash": "9356514821418469367",
           "deps": [
             "npm:@angular-devkit/build-angular",
             "npm:@angular-devkit/core",
@@ -105,6 +129,7 @@
             "npm:@schematics/angular",
             "npm:@types/jasmine",
             "npm:angular-eslint",
+            "npm:cypress",
             "npm:eslint",
             "npm:jasmine-core",
             "npm:karma",
@@ -851,11 +876,11 @@
         },
         {
           "file": "tsconfig.app.json",
-          "hash": "15036339480653642285"
+          "hash": "12929778915383714624"
         },
         {
           "file": "tsconfig.json",
-          "hash": "1476166317376245403"
+          "hash": "13053287483012083415"
         },
         {
           "file": "tsconfig.spec.json",
