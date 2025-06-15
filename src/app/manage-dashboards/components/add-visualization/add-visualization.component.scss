@@ -1,5 +1,5 @@
 .visualization-container {
-  min-height: calc(100vh - 100px);
+  min-height: calc(100vh - 6rem); // 4rem topbar + 2rem app-content padding
   background-color: #f5f5f5;
 
   .visualization-screen {

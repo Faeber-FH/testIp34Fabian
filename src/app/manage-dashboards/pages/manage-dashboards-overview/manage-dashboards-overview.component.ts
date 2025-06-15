@@ -127,7 +127,7 @@ export class ManageDashboardsOverviewComponent implements OnInit, OnDestroy {
       selectionType: [null, Validators.required],
       selectedItem: [null, Validators.required],
       dataType: [null],
-      visualizationCount: [4, Validators.required]
+      visualizationCount: [null, Validators.required]
     });
 
     this.setupFormListeners();
