@@ -47,14 +47,16 @@ describe('Action Field Form - Edit Mode', () => {
     cy.get('input[formcontrolname="name"]').should('have.value', 'People & Organisation');
     cy.get('textarea[formcontrolname="goal"]').should('have.value', 'Mock Goal');
 
-    cy.get('input[formcontrolname="name"]').clear().type('tesw');
+    cy.get('input[formcontrolname="name"]').clear().type('E2E Updated Action Field Name');
     cy.get('textarea[formcontrolname="goal"]').clear().type('Updated Goal');
 
     cy.get('button[type="submit"]').should('contain.text', 'Save Changes').click();
 
     cy.url().should('include', '/manage-data');
     cy.url().should('not.include', '/action-field');
-    cy.get('#data-search').type('tesw');
+    cy.get('mat-select').first().click();
+    cy.get('mat-option').contains('ActionField').click();
+    cy.get('#data-search').type('E2E Updated Action Field Name');
     cy.get('table tbody tr').should('have.length', 1);
   });
 });

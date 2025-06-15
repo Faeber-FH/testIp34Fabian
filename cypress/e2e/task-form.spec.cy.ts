@@ -1,0 +1,3 @@
+import { generateWorkItemTests } from './shared/work-item-tests';
+
+generateWorkItemTests("task", "Task", 1);
