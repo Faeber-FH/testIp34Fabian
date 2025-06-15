@@ -78,7 +78,7 @@ describe('Track Progress - Project View Mode', () => {
     cy.visit(`/track-progress/view/${projectId}`);
   });
 
-  it('should load and display the project list', () => {
+  it('should display the progress of project in read-only mode', () => {
     // Test all fields and checks if disabled
     cy.get('input[formcontrolname="name"]').should('be.disabled').should('have.value', 'Projekt Alpha');
 
