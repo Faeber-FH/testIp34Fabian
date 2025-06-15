@@ -2,8 +2,8 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ReactiveFormsModule } from '@angular/forms';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { AddVisualizationComponent } from './add-visualization.component';
-import { Project } from '../../../models/project.model';
-import { WorkItem } from '../../../models/work-item.model';
+import { Project, projectAttributes } from '../../../models/project.model';
+import { WorkItem, workItemAttributes } from '../../../models/work-item.model';
 import { State } from '../../../models/state.model';
 import { Phase } from '../../../models/phase.model';
 import { Category } from '../../../models/category.model';
@@ -242,7 +242,7 @@ describe('AddVisualizationComponent', () => {
     component.ngOnInit();
     fixture.detectChanges();
 
-    expect(component.currentAttributes).toEqual(component.projectAttributes);
+    expect(component.currentAttributes).toEqual(projectAttributes);
     expect(component.currentAttributes).toContain('name');
     expect(component.currentAttributes).toContain('budget');
     expect(component.currentAttributes).toContain('focusTopic');
@@ -258,7 +258,7 @@ describe('AddVisualizationComponent', () => {
     component.ngOnInit();
     fixture.detectChanges();
 
-    expect(component.currentAttributes).toEqual(component.workItemAttributes);
+    expect(component.currentAttributes).toEqual(workItemAttributes);
     expect(component.currentAttributes).toContain('identifier');
     expect(component.currentAttributes).toContain('category');
     expect(component.currentAttributes).not.toContain('budget');
@@ -661,12 +661,12 @@ describe('AddVisualizationComponent', () => {
   it('should handle null and undefined values gracefully', () => {
     // Create test data
     const testProjects: Project[] = mockProjects;
-    
+
     component.dataType = 'project';
     component.projects = testProjects;
     component.ngOnInit();
     fixture.detectChanges();
-    
+
     // Verify the component initializes correctly
     expect(component.hasData).toBe(true);
   });

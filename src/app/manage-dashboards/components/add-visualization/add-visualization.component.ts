@@ -8,8 +8,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
-import { Project } from '../../../models/project.model';
-import { WorkItem } from '../../../models/work-item.model';
+import { Project, projectAttributes } from '../../../models/project.model';
+import { WorkItem, workItemAttributes } from '../../../models/work-item.model';
 import { PieChartComponent } from '../pie-chart/pie-chart.component';
 import { StringListComponent } from '../string-list/string-list.component';
 import { BarChartComponent } from '../bar-chart/bar-chart.component';
@@ -49,18 +49,20 @@ export class AddVisualizationComponent implements OnInit, OnDestroy {
   @Input() showAddButton = false;
   @Input() selectionType?: 'focusTopic' | 'program' | 'actionField';
   @Output() cancelVisualization = new EventEmitter<void>();
-  @Output() addVisualization = new EventEmitter<{ attribute: string; chartType: 'pie' | 'bar' | 'list'; chartData: { labels?: string[]; values?: number[]; items?: string[]; xAxisLabel?: string; yAxisLabel?: string; title?: string } }>();
+  @Output() addVisualization = new EventEmitter<{
+    attribute: string;
+    chartType: 'pie' | 'bar' | 'list';
+    chartData: {
+      labels?: string[];
+      values?: number[];
+      items?: string[];
+      xAxisLabel?: string;
+      yAxisLabel?: string;
+      title?: string
+    }
+  }>();
 
   visualizationForm!: FormGroup;
-  projectAttributes: string[] = [
-    'name', 'description', 'owner', 'created', 'startDate', 'endDate', 'strategic',
-    'effortDay', 'dayCost', 'budget', 'points', 'progress',
-    'state', 'phase', 'focusTopic', 'program', 'projectClass', 'provider', 'projectType', 'color', 'scheduleType'
-  ];
-  workItemAttributes: string[] = [
-    'identifier', 'name', 'description', 'owner', 'progress', 'points',
-    'state', 'focusTopic', 'category'
-  ];
 
   chartLabels: string[] = [];
   chartValues: number[] = [];
@@ -400,7 +402,7 @@ export class AddVisualizationComponent implements OnInit, OnDestroy {
   get currentAttributes(): string[] {
     if (this.dataType === 'project') {
       // Filter out attributes based on selectionType
-      let attributes = [...this.projectAttributes];
+      let attributes = [...projectAttributes];
 
       if (this.selectionType === 'focusTopic') {
         // Remove focusTopic when showing projects for a focus topic
@@ -413,7 +415,7 @@ export class AddVisualizationComponent implements OnInit, OnDestroy {
       return attributes;
     }
 
-    return this.workItemAttributes;
+    return workItemAttributes;
   }
 
   /**

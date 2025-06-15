@@ -37,3 +37,11 @@ export interface WorkItemFormValues {
  * Represents the type of a work item.
  */
 export type WorkItemType = 'task' | 'deferred-topic' | 'initiative';
+
+/**
+ * Represents the attributes of a work item.
+ */
+export const workItemAttributes: string[] = [
+  'identifier', 'name', 'description', 'owner', 'progress', 'points',
+  'state', 'focusTopic', 'category'
+];

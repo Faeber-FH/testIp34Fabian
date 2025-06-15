@@ -35,3 +35,12 @@ export interface Project {
   color?: Color;
   scheduleType?: ScheduleType;
 }
+
+/**
+ * Represents the attributes of a project.
+ */
+export const projectAttributes: string[] = [
+  'name', 'owner', 'created', 'startDate', 'endDate', 'strategic',
+  'effortDay', 'dayCost', 'budget', 'points', 'progress',
+  'state', 'phase', 'focusTopic', 'program', 'projectClass', 'provider', 'projectType', 'color', 'scheduleType'
+];
