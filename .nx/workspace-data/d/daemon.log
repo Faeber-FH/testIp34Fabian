@@ -767,3 +767,1072 @@
 [NX v21.1.2 Daemon Server] - 2025-06-05T15:18:46.880Z - [WATCHER]: Stopping the watcher for C:\Users\Manuel\WebstormProjects\itstrategycontrolling-frontend (sources)
 [NX v21.1.2 Daemon Server] - 2025-06-05T15:18:46.880Z - [WATCHER]: Stopping the watcher for C:\Users\Manuel\WebstormProjects\itstrategycontrolling-frontend (outputs)
 [NX v21.1.2 Daemon Server] - 2025-06-05T15:18:46.881Z - Server stopped because: "Request to shutdown"
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:07.277Z - Started listening on: /var/folders/80/j757sh8x7r75c28hl1zz1x7m0000gn/T/fdaefe920907647103bc/d.sock
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:07.279Z - [WATCHER]: Subscribed to changes within: /Users/luca/Development/IP34/itstrategycontrolling-frontend (native)
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:07.280Z - Established a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:07.281Z - Established a connection. Number of open connections: 2
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:07.282Z - Closed a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:07.284Z - [REQUEST]: Client Request for Project Graph Received
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:07.290Z - Time taken for 'loadSpecifiedNxPlugins' 0.955167000000003ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:07.340Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:07.390Z - Time taken for 'Load Nx Plugin: /Users/luca/Development/IP34/itstrategycontrolling-frontend/node_modules/nx/src/plugins/project-json/build-nodes/project-json' 101.27099999999999ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:07.391Z - Time taken for 'Load Nx Plugin: /Users/luca/Development/IP34/itstrategycontrolling-frontend/node_modules/nx/src/plugins/package-json' 102.80245900000001ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:07.398Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:07.398Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:07.398Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:07.404Z - Time taken for 'loadDefaultNxPlugins' 109.379167ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:07.430Z - Time taken for 'build-project-configs' 20.849458ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:07.512Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:07.513Z - [REQUEST]: Responding to the client. project-graph
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:07.513Z - Time taken for 'total for creating and serializing project graph' 229.053917ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:07.517Z - Done responding to the client project-graph
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:07.517Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 229. Response time: 4.
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:07.520Z - [REQUEST]: Responding to the client. handleRunPreTasksExecution
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:07.520Z - Done responding to the client handleRunPreTasksExecution
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:07.520Z - Handled PRE_TASKS_EXECUTION. Handling time: 1. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:07.520Z - Time taken for 'preTasksExecution' 0.17516699999998764ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:07.579Z - [REQUEST]: Responding to the client. handleHashTasks
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:07.579Z - Done responding to the client handleHashTasks
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:07.579Z - Handled HASH_TASKS. Handling time: 8. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:07.657Z - [REQUEST]: Responding to the client. handleGetEstimatedTaskTimings
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:07.657Z - Done responding to the client handleGetEstimatedTaskTimings
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:07.657Z - Handled GET_ESTIMATED_TASK_TIMINGS. Handling time: 26. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:08.069Z - Established a connection. Number of open connections: 2
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:08.069Z - Closed a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:08.070Z - Established a connection. Number of open connections: 2
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:08.070Z - [REQUEST]: Client Request for Project Graph Received
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:08.071Z - [REQUEST]: Responding to the client. project-graph
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:08.071Z - Time taken for 'total for creating and serializing project graph' 0.10750000000007276ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:08.072Z - Done responding to the client project-graph
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:08.072Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 1. Response time: 1.
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:08.629Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:08.689Z - Closed a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:08.699Z - [REQUEST]: Responding to the client. recordOutputsHash
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:08.699Z - Done responding to the client recordOutputsHash
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:08.699Z - Handled RECORD_OUTPUTS_HASH. Handling time: 1. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:08.701Z - [REQUEST]: Responding to the client. handleRecordTaskRuns
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:08.701Z - Done responding to the client handleRecordTaskRuns
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:08.701Z - Handled RECORD_TASK_RUNS. Handling time: 1. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:08.701Z - [REQUEST]: Responding to the client. handleGetFlakyTasks
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:08.701Z - Done responding to the client handleGetFlakyTasks
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:08.701Z - Handled GET_FLAKY_TASKS. Handling time: 0. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:08.848Z - [REQUEST]: Responding to the client. handleRunPostTasksExecution
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:08.848Z - Done responding to the client handleRunPostTasksExecution
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:08.848Z - Handled POST_TASKS_EXECUTION. Handling time: 0. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:08.848Z - Time taken for 'postTasksExecution' 0.0940410000000611ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:08.857Z - Closed a connection. Number of open connections: 0
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:40.373Z - [WATCHER]: package-lock.json was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:40.373Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:40.474Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:40.474Z - [REQUEST]: package-lock.json
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:40.474Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:40.476Z - Time taken for 'hash changed files from watcher' 0.23270899999624817ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:40.486Z - Time taken for 'build-project-configs' 8.568041999998968ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:40.500Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:40.500Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:40.500Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:37:40.500Z - Time taken for 'total execution time for createProjectGraph()' 11.655124999997497ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:39:51.259Z - [WATCHER]: package-lock.json was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:39:51.259Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:39:51.461Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:39:51.462Z - [REQUEST]: package-lock.json
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:39:51.462Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:39:51.465Z - Time taken for 'hash changed files from watcher' 0.773709000000963ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:39:51.490Z - Time taken for 'build-project-configs' 24.55029100002139ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:39:51.507Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:39:51.507Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:39:51.507Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:39:51.507Z - Time taken for 'total execution time for createProjectGraph()' 14.7376660000009ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:40:30.847Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:40:30.847Z - [WATCHER]: Stopping the watcher for /Users/luca/Development/IP34/itstrategycontrolling-frontend (sources)
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:40:30.848Z - [WATCHER]: Stopping the watcher for /Users/luca/Development/IP34/itstrategycontrolling-frontend (outputs)
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:40:30.849Z - Server stopped because: "LOCK_FILES_CHANGED"
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:42:12.351Z - Started listening on: /var/folders/80/j757sh8x7r75c28hl1zz1x7m0000gn/T/fdaefe920907647103bc/d.sock
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:42:12.353Z - [WATCHER]: Subscribed to changes within: /Users/luca/Development/IP34/itstrategycontrolling-frontend (native)
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:42:12.354Z - Established a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:42:12.354Z - Established a connection. Number of open connections: 2
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:42:12.355Z - Closed a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:42:12.355Z - [REQUEST]: Responding to the client. Shutdown initiated
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:42:12.355Z - Done responding to the client Shutdown initiated
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:42:12.355Z - Handled FORCE_SHUTDOWN. Handling time: 0. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:42:12.357Z - [WATCHER]: Stopping the watcher for /Users/luca/Development/IP34/itstrategycontrolling-frontend (sources)
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:42:12.357Z - Closed a connection. Number of open connections: 0
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:42:12.357Z - [WATCHER]: Stopping the watcher for /Users/luca/Development/IP34/itstrategycontrolling-frontend (outputs)
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:42:12.357Z - Server stopped because: "Request to shutdown"
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:43:37.570Z - Started listening on: /var/folders/80/j757sh8x7r75c28hl1zz1x7m0000gn/T/fdaefe920907647103bc/d.sock
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:43:37.573Z - [WATCHER]: Subscribed to changes within: /Users/luca/Development/IP34/itstrategycontrolling-frontend (native)
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:43:37.574Z - Established a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:43:37.574Z - Established a connection. Number of open connections: 2
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:43:37.575Z - Closed a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:43:37.575Z - [REQUEST]: Client Request for Project Graph Received
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:43:37.578Z - Time taken for 'loadSpecifiedNxPlugins' 0.47179200000000776ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:43:37.632Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:43:37.711Z - Time taken for 'Load Nx Plugin: /Users/luca/Development/IP34/itstrategycontrolling-frontend/node_modules/nx/src/plugins/project-json/build-nodes/project-json' 134.78612500000003ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:43:37.716Z - Time taken for 'Load Nx Plugin: /Users/luca/Development/IP34/itstrategycontrolling-frontend/node_modules/nx/src/plugins/package-json' 140.03812499999998ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:43:37.743Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:43:37.743Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:43:37.743Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:43:37.748Z - Time taken for 'loadDefaultNxPlugins' 166.480458ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:43:37.774Z - Time taken for 'build-project-configs' 18.685791999999992ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:43:37.832Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:43:37.832Z - [REQUEST]: Responding to the client. project-graph
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:43:37.832Z - Time taken for 'total for creating and serializing project graph' 256.681209ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:43:37.843Z - Done responding to the client project-graph
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:43:37.843Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 257. Response time: 11.
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:43:37.846Z - [REQUEST]: Responding to the client. handleRunPreTasksExecution
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:43:37.846Z - Done responding to the client handleRunPreTasksExecution
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:43:37.846Z - Handled PRE_TASKS_EXECUTION. Handling time: 1. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:43:37.846Z - Time taken for 'preTasksExecution' 0.1974999999999909ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:43:37.917Z - [REQUEST]: Responding to the client. handleHashTasks
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:43:37.918Z - Done responding to the client handleHashTasks
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:43:37.918Z - Handled HASH_TASKS. Handling time: 12. Response time: 1.
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:43:37.980Z - [REQUEST]: Responding to the client. handleGetEstimatedTaskTimings
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:43:37.980Z - Done responding to the client handleGetEstimatedTaskTimings
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:43:37.980Z - Handled GET_ESTIMATED_TASK_TIMINGS. Handling time: 16. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:43:38.440Z - Established a connection. Number of open connections: 2
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:43:38.440Z - Closed a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:43:38.441Z - Established a connection. Number of open connections: 2
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:43:38.441Z - [REQUEST]: Client Request for Project Graph Received
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:43:38.442Z - [REQUEST]: Responding to the client. project-graph
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:43:38.442Z - Time taken for 'total for creating and serializing project graph' 0.1039579999999205ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:43:38.443Z - Done responding to the client project-graph
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:43:38.443Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 2.
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:43:41.309Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:43:41.665Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:43:43.735Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:43:44.510Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:44:01.668Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:44:05.988Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:47:56.297Z - [REQUEST]: Responding to the client. recordOutputsHash
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:47:56.297Z - Done responding to the client recordOutputsHash
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:47:56.297Z - Handled RECORD_OUTPUTS_HASH. Handling time: 1. Response time: 1.
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:47:56.305Z - [REQUEST]: Responding to the client. handleRecordTaskRuns
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:47:56.305Z - Done responding to the client handleRecordTaskRuns
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:47:56.305Z - Handled RECORD_TASK_RUNS. Handling time: 3. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:47:56.307Z - [REQUEST]: Responding to the client. handleGetFlakyTasks
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:47:56.307Z - Done responding to the client handleGetFlakyTasks
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:47:56.307Z - Handled GET_FLAKY_TASKS. Handling time: 0. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:47:56.351Z - Closed a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:47:56.453Z - [REQUEST]: Responding to the client. handleRunPostTasksExecution
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:47:56.453Z - Done responding to the client handleRunPostTasksExecution
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:47:56.453Z - Handled POST_TASKS_EXECUTION. Handling time: 0. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:47:56.454Z - Time taken for 'postTasksExecution' 0.2882920000120066ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:47:56.459Z - Closed a connection. Number of open connections: 0
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:48:29.657Z - [WATCHER]: package-lock.json was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:48:29.657Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:48:29.758Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:48:29.758Z - [REQUEST]: package-lock.json
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:48:29.758Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:48:29.760Z - Time taken for 'hash changed files from watcher' 0.23633300000801682ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:48:29.771Z - Time taken for 'build-project-configs' 10.984166999987792ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:48:29.785Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:48:29.786Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:48:29.786Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:48:29.786Z - Time taken for 'total execution time for createProjectGraph()' 11.757584000006318ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:48:33.338Z - Established a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:48:33.338Z - Closed a connection. Number of open connections: 0
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:48:33.338Z - Established a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:48:33.339Z - [REQUEST]: Client Request for Project Graph Received
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:48:33.339Z - [REQUEST]: Responding to the client. project-graph
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:48:33.340Z - Time taken for 'total for creating and serializing project graph' 0.1047079999698326ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:48:33.341Z - Done responding to the client project-graph
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:48:33.341Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 2.
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:48:33.344Z - [REQUEST]: Responding to the client. handleRunPreTasksExecution
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:48:33.344Z - Done responding to the client handleRunPreTasksExecution
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:48:33.344Z - Handled PRE_TASKS_EXECUTION. Handling time: 0. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:48:33.344Z - Time taken for 'preTasksExecution' 0.27079099998809397ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:48:33.382Z - [REQUEST]: Responding to the client. handleHashTasks
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:48:33.382Z - Done responding to the client handleHashTasks
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:48:33.382Z - Handled HASH_TASKS. Handling time: 8. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:48:33.417Z - [REQUEST]: Responding to the client. handleGetEstimatedTaskTimings
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:48:33.417Z - Done responding to the client handleGetEstimatedTaskTimings
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:48:33.417Z - Handled GET_ESTIMATED_TASK_TIMINGS. Handling time: 1. Response time: 0.
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:48:33.731Z - Established a connection. Number of open connections: 2
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:48:33.731Z - Closed a connection. Number of open connections: 1
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:48:33.731Z - Established a connection. Number of open connections: 2
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:48:33.732Z - [REQUEST]: Client Request for Project Graph Received
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:48:33.732Z - [REQUEST]: Responding to the client. project-graph
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:48:33.732Z - Time taken for 'total for creating and serializing project graph' 0.12279200000921264ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:48:33.733Z - Done responding to the client project-graph
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:48:33.733Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 1.
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:48:36.457Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:49:08.193Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:53:55.849Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T11:54:24.755Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:00:33.611Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:01:42.866Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:01:42.867Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:01:42.968Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:01:42.968Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:01:42.968Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:01:42.970Z - Time taken for 'hash changed files from watcher' 0.1938749998807907ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:01:42.985Z - Time taken for 'build-project-configs' 11.489040999906138ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:01:43.006Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:01:43.007Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:01:43.007Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:01:43.007Z - Time taken for 'total execution time for createProjectGraph()' 18.975707999896258ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:01:43.829Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:03:36.793Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:03:36.796Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:03:36.996Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:03:36.997Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:03:36.997Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:03:36.998Z - Time taken for 'hash changed files from watcher' 0.1947500000242144ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:03:37.015Z - Time taken for 'build-project-configs' 15.417708000168204ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:03:37.035Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:03:37.035Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:03:37.035Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:03:37.035Z - Time taken for 'total execution time for createProjectGraph()' 13.375791999977082ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:03:37.269Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:03:59.427Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:03:59.427Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:03:59.833Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:03:59.834Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:03:59.834Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:03:59.836Z - Time taken for 'hash changed files from watcher' 0.2789169999305159ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:03:59.902Z - Time taken for 'build-project-configs' 48.76154200010933ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:03:59.926Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:03:59.927Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:03:59.927Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:03:59.927Z - Time taken for 'total execution time for createProjectGraph()' 36.62820799998008ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:04:00.079Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:04:10.023Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:04:10.023Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:04:10.451Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:04:10.824Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:04:10.824Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:04:10.824Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:04:10.825Z - Time taken for 'hash changed files from watcher' 0.09974999981932342ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:04:10.833Z - Time taken for 'build-project-configs' 6.6079579999204725ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:04:10.846Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:04:10.846Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:04:10.846Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:04:10.846Z - Time taken for 'total execution time for createProjectGraph()' 10.198749999981374ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:04:46.425Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:04:46.425Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:04:46.940Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:04:48.027Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:04:48.027Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:04:48.027Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:04:48.028Z - Time taken for 'hash changed files from watcher' 0.243250000057742ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:04:48.041Z - Time taken for 'build-project-configs' 11.783374999882653ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:04:48.059Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:04:48.059Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:04:48.059Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:04:48.059Z - Time taken for 'total execution time for createProjectGraph()' 14.689083999954164ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:04:50.279Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:04:50.280Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:04:50.641Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:04:53.480Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:04:53.480Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:04:53.480Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:04:53.482Z - Time taken for 'hash changed files from watcher' 0.14279099996201694ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:04:53.490Z - Time taken for 'build-project-configs' 7.267792000202462ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:04:53.505Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:04:53.505Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:04:53.505Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:04:53.505Z - Time taken for 'total execution time for createProjectGraph()' 12.091875000158325ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:04:54.793Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:06:05.254Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:06:05.258Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:06:05.683Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:06:11.659Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:06:11.659Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:06:11.659Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:06:11.660Z - Time taken for 'hash changed files from watcher' 0.17554199998266995ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:06:11.672Z - Time taken for 'build-project-configs' 10.51016700011678ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:06:11.692Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:06:11.692Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:06:11.692Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:06:11.693Z - Time taken for 'total execution time for createProjectGraph()' 16.66204099985771ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:07:22.194Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:07:22.194Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:07:22.596Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:07:28.597Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:07:28.597Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:07:28.597Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:07:28.598Z - Time taken for 'hash changed files from watcher' 0.2132920001167804ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:07:28.611Z - Time taken for 'build-project-configs' 11.049124999903142ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:07:28.626Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:07:28.626Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:07:28.626Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:07:28.626Z - Time taken for 'total execution time for createProjectGraph()' 12.854957999894395ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:08:00.928Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:08:00.929Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:08:01.438Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:08:07.331Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:08:07.332Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:08:07.332Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:08:07.336Z - Time taken for 'hash changed files from watcher' 0.8259159999433905ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:08:07.377Z - Time taken for 'build-project-configs' 40.50124999997206ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:08:07.394Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:08:07.395Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:08:07.395Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:08:07.395Z - Time taken for 'total execution time for createProjectGraph()' 15.197416999842972ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:01.995Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:02.000Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:02.505Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:08.400Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:08.400Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:08.400Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:08.403Z - Time taken for 'hash changed files from watcher' 0.3688330000732094ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:08.418Z - Time taken for 'build-project-configs' 13.593667000066489ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:08.435Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:08.435Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:08.435Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:08.435Z - Time taken for 'total execution time for createProjectGraph()' 13.941000000108033ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:13.618Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:13.618Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:13.973Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:20.018Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:20.018Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:20.018Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:20.019Z - Time taken for 'hash changed files from watcher' 0.10945799993351102ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:20.028Z - Time taken for 'build-project-configs' 6.622541999910027ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:20.045Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:20.045Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:20.045Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:20.045Z - Time taken for 'total execution time for createProjectGraph()' 14.595708000008017ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:24.270Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:24.271Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:24.641Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:30.672Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:30.673Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:30.673Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:30.675Z - Time taken for 'hash changed files from watcher' 0.5319159999489784ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:30.691Z - Time taken for 'build-project-configs' 12.80087499995716ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:30.709Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:30.709Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:30.710Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:30.710Z - Time taken for 'total execution time for createProjectGraph()' 16.340874999994412ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:52.666Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:52.679Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:53.151Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:59.083Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:59.083Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:59.084Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:59.089Z - Time taken for 'hash changed files from watcher' 0.7394159999676049ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:59.108Z - Time taken for 'build-project-configs' 18.879707999993116ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:59.129Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:59.129Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:59.129Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:12:59.129Z - Time taken for 'total execution time for createProjectGraph()' 18.63950000004843ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:15:51.531Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:15:51.531Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:15:51.954Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:15:57.935Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:15:57.935Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:15:57.935Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:15:57.939Z - Time taken for 'hash changed files from watcher' 0.6497919999528676ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:15:57.960Z - Time taken for 'build-project-configs' 20.20175000000745ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:15:57.982Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:15:57.982Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:15:57.982Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:15:57.982Z - Time taken for 'total execution time for createProjectGraph()' 16.927625000011176ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:16:00.740Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:16:00.745Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:16:01.122Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:16:07.146Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:16:07.147Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:16:07.147Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:16:07.150Z - Time taken for 'hash changed files from watcher' 0.2522090000566095ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:16:07.159Z - Time taken for 'build-project-configs' 7.901458000065759ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:16:07.179Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:16:07.179Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:16:07.179Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:16:07.179Z - Time taken for 'total execution time for createProjectGraph()' 16.295833999989554ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:18:03.361Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:18:03.362Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:18:03.759Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:18:09.769Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:18:09.769Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:18:09.769Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:18:09.773Z - Time taken for 'hash changed files from watcher' 1.2153749999124557ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:18:09.795Z - Time taken for 'build-project-configs' 20.612915999954566ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:18:09.814Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:18:09.814Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:18:09.814Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:18:09.814Z - Time taken for 'total execution time for createProjectGraph()' 15.975582999875769ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:18:35.428Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:18:35.428Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:18:35.817Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:18:41.831Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:18:41.832Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:18:41.832Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:18:41.833Z - Time taken for 'hash changed files from watcher' 0.2170839998871088ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:18:41.853Z - Time taken for 'build-project-configs' 18.681124999653548ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:18:41.869Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:18:41.869Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:18:41.869Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:18:41.869Z - Time taken for 'total execution time for createProjectGraph()' 13.532957999967039ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:18:44.034Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:18:44.034Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:18:44.489Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:18:50.436Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:18:50.437Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:18:50.437Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:18:50.440Z - Time taken for 'hash changed files from watcher' 0.1109170001000166ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:18:50.450Z - Time taken for 'build-project-configs' 9.869208000134677ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:18:50.470Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:18:50.470Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:18:50.470Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:18:50.470Z - Time taken for 'total execution time for createProjectGraph()' 17.083290999755263ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:19:34.686Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:19:34.687Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:19:35.134Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:19:39.686Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:19:39.686Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:19:40.186Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:19:41.088Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:19:41.088Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:19:41.088Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:19:41.089Z - Time taken for 'hash changed files from watcher' 0.1782909999601543ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:19:41.100Z - Time taken for 'build-project-configs' 9.170458999928087ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:19:41.118Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:19:41.118Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:19:41.119Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:19:41.119Z - Time taken for 'total execution time for createProjectGraph()' 14.131708000320941ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:20:26.618Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:20:26.619Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:20:27.234Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:20:33.021Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:20:33.021Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:20:33.021Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:20:33.023Z - Time taken for 'hash changed files from watcher' 0.23733399994671345ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:20:33.042Z - Time taken for 'build-project-configs' 18.465915999840945ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:20:33.059Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:20:33.059Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:20:33.059Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:20:33.059Z - Time taken for 'total execution time for createProjectGraph()' 11.408582999836653ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:20:33.293Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:20:33.294Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:20:33.665Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:20:39.695Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:20:39.695Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:20:39.695Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:20:39.696Z - Time taken for 'hash changed files from watcher' 0.14670899976044893ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:20:39.704Z - Time taken for 'build-project-configs' 5.456832999829203ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:20:39.724Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:20:39.724Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:20:39.724Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:20:39.724Z - Time taken for 'total execution time for createProjectGraph()' 18.61154199996963ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:21:42.960Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:21:42.961Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:21:43.359Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:21:49.365Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:21:49.365Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:21:49.365Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:21:49.369Z - Time taken for 'hash changed files from watcher' 0.7152920002117753ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:21:49.387Z - Time taken for 'build-project-configs' 17.320875000208616ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:21:49.406Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:21:49.407Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:21:49.407Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:21:49.407Z - Time taken for 'total execution time for createProjectGraph()' 16.363082999829203ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:21:52.679Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:21:52.679Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:21:53.090Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:21:59.079Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:21:59.079Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:21:59.079Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:21:59.080Z - Time taken for 'hash changed files from watcher' 0.1515000001527369ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:21:59.090Z - Time taken for 'build-project-configs' 8.494291999842972ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:21:59.107Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:21:59.108Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:21:59.108Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:21:59.108Z - Time taken for 'total execution time for createProjectGraph()' 13.84429100016132ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:22:01.138Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:22:01.138Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:22:01.512Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:22:07.540Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:22:07.540Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:22:07.541Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:22:07.543Z - Time taken for 'hash changed files from watcher' 0.5529999998398125ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:22:07.561Z - Time taken for 'build-project-configs' 15.03616699995473ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:22:07.580Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:22:07.580Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:22:07.580Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:22:07.580Z - Time taken for 'total execution time for createProjectGraph()' 17.243125000037253ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:22:10.722Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:22:10.722Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:22:11.095Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:22:17.122Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:22:17.122Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:22:17.122Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:22:17.124Z - Time taken for 'hash changed files from watcher' 0.2098330003209412ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:22:17.136Z - Time taken for 'build-project-configs' 10.245500000193715ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:22:17.155Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:22:17.155Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:22:17.155Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:22:17.155Z - Time taken for 'total execution time for createProjectGraph()' 15.597250000108033ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:22:35.267Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:22:35.269Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:22:35.657Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:22:41.671Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:22:41.672Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:22:41.672Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:22:41.674Z - Time taken for 'hash changed files from watcher' 0.31025000009685755ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:22:41.685Z - Time taken for 'build-project-configs' 9.739041999913752ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:22:41.705Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:22:41.705Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:22:41.705Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:22:41.705Z - Time taken for 'total execution time for createProjectGraph()' 16.269249999895692ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:22:59.406Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:22:59.406Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:22:59.767Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:23:05.809Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:23:05.809Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:23:05.809Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:23:05.812Z - Time taken for 'hash changed files from watcher' 0.3996660001575947ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:23:05.828Z - Time taken for 'build-project-configs' 13.768583999946713ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:23:05.850Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:23:05.850Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:23:05.850Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:23:05.850Z - Time taken for 'total execution time for createProjectGraph()' 18.774709000252187ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:24:14.678Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:24:14.678Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:24:15.211Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:24:21.080Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:24:21.080Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:24:21.080Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:24:21.082Z - Time taken for 'hash changed files from watcher' 0.5891670002602041ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:24:21.094Z - Time taken for 'build-project-configs' 11.441416999790817ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:24:21.110Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:24:21.110Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:24:21.110Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:24:21.110Z - Time taken for 'total execution time for createProjectGraph()' 12.399500000290573ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:25:29.757Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:25:29.758Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:25:30.166Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:25:30.837Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:25:36.159Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:25:36.159Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:25:36.159Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:25:36.160Z - Time taken for 'hash changed files from watcher' 0.16929199965670705ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:25:36.171Z - Time taken for 'build-project-configs' 9.406084000132978ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:25:36.191Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:25:36.191Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:25:36.191Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:25:36.191Z - Time taken for 'total execution time for createProjectGraph()' 15.624540999997407ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:25:36.353Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:25:39.622Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:25:40.759Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:25:40.819Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:26:10.993Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:28:06.820Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:28:06.821Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:28:07.241Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:28:07.721Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:28:10.980Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:28:13.222Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:28:13.222Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:28:13.222Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:28:13.224Z - Time taken for 'hash changed files from watcher' 0.20837500039488077ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:28:13.245Z - Time taken for 'build-project-configs' 19.45933400001377ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:28:13.262Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:28:13.262Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:28:13.262Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:28:13.262Z - Time taken for 'total execution time for createProjectGraph()' 13.838042000308633ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:28:24.227Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:28:25.390Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:28:51.043Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:29:23.691Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:29:23.692Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:29:24.162Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:29:30.100Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:29:30.101Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:29:30.101Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:29:30.102Z - Time taken for 'hash changed files from watcher' 0.20966699998825788ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:29:30.116Z - Time taken for 'build-project-configs' 12.208499999716878ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:29:30.138Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:29:30.138Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:29:30.138Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:29:30.138Z - Time taken for 'total execution time for createProjectGraph()' 18.63845800003037ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:32:22.975Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:32:51.298Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:32:51.298Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:32:51.739Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:32:57.700Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:32:57.700Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:32:57.700Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:32:57.702Z - Time taken for 'hash changed files from watcher' 0.27795800007879734ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:32:57.715Z - Time taken for 'build-project-configs' 12.633958999998868ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:32:57.735Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:32:57.735Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:32:57.735Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:32:57.735Z - Time taken for 'total execution time for createProjectGraph()' 12.901707999873906ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:33:05.172Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:33:05.172Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:33:05.535Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:33:08.401Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:33:11.572Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:33:11.573Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:33:11.573Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:33:11.573Z - Time taken for 'hash changed files from watcher' 0.12804199988022447ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:33:11.582Z - Time taken for 'build-project-configs' 7.516249999869615ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:33:11.600Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:33:11.600Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:33:11.600Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:33:11.600Z - Time taken for 'total execution time for createProjectGraph()' 14.859457999933511ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:33:19.641Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:33:19.641Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:33:20.005Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:33:21.625Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:33:21.625Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:33:22.026Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:33:26.042Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:33:26.042Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:33:26.043Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:33:26.044Z - Time taken for 'hash changed files from watcher' 0.1382499998435378ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:33:26.053Z - Time taken for 'build-project-configs' 7.8149159997701645ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:33:26.068Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:33:26.068Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:33:26.068Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:33:26.068Z - Time taken for 'total execution time for createProjectGraph()' 11.928499999921769ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:33:34.537Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:33:34.537Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:33:34.897Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:33:39.947Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:33:40.939Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:33:40.939Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:33:40.939Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:33:40.942Z - Time taken for 'hash changed files from watcher' 0.1982919997535646ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:33:40.954Z - Time taken for 'build-project-configs' 8.695084000006318ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:33:40.975Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:33:40.976Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:33:40.976Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:33:40.976Z - Time taken for 'total execution time for createProjectGraph()' 20.417624999769032ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:33:44.712Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:33:44.763Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:34:06.885Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:34:44.745Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:34:44.745Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:34:45.234Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:34:51.147Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:34:51.148Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:34:51.148Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:34:51.149Z - Time taken for 'hash changed files from watcher' 0.1761249997653067ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:34:51.162Z - Time taken for 'build-project-configs' 11.8217079997994ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:34:51.177Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:34:51.177Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:34:51.177Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:34:51.177Z - Time taken for 'total execution time for createProjectGraph()' 12.333291999995708ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:35:09.420Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:35:09.421Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:35:09.795Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:35:12.946Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:35:12.946Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:35:13.354Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:35:15.822Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:35:15.823Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:35:15.823Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:35:15.825Z - Time taken for 'hash changed files from watcher' 0.310374999884516ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:35:15.834Z - Time taken for 'build-project-configs' 8.056541999801993ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:35:15.849Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:35:15.849Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:35:15.849Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:35:15.849Z - Time taken for 'total execution time for createProjectGraph()' 13.5376670002006ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:35:25.286Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:35:25.286Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:35:25.785Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:35:31.687Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:35:31.687Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:35:31.687Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:35:31.688Z - Time taken for 'hash changed files from watcher' 0.1192080001346767ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:35:31.696Z - Time taken for 'build-project-configs' 6.270291999913752ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:35:31.709Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:35:31.709Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:35:31.709Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:35:31.709Z - Time taken for 'total execution time for createProjectGraph()' 10.739374999888241ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:35:35.889Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:35:35.889Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:35:36.245Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:35:39.501Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:35:42.292Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:35:42.292Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:35:42.293Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:35:42.295Z - Time taken for 'hash changed files from watcher' 0.5208749999292195ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:35:42.309Z - Time taken for 'build-project-configs' 12.435915999580175ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:35:42.331Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:35:42.331Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:35:42.331Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:35:42.331Z - Time taken for 'total execution time for createProjectGraph()' 18.194750000257045ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:35:48.650Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:36:05.589Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:36:05.589Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:36:05.988Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:36:11.990Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:36:11.990Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:36:11.990Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:36:11.991Z - Time taken for 'hash changed files from watcher' 0.09924999997019768ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:36:11.999Z - Time taken for 'build-project-configs' 6.291417000349611ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:36:12.013Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:36:12.013Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:36:12.013Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:36:12.013Z - Time taken for 'total execution time for createProjectGraph()' 11.653874999843538ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:36:17.933Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:36:17.933Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:36:18.295Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:36:19.096Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:36:19.096Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:36:19.456Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:36:24.335Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:36:24.335Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:36:24.335Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:36:24.337Z - Time taken for 'hash changed files from watcher' 0.24495900003239512ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:36:24.350Z - Time taken for 'build-project-configs' 10.99066699994728ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:36:24.369Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:36:24.369Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:36:24.369Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:36:24.370Z - Time taken for 'total execution time for createProjectGraph()' 16.93250000011176ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:39:54.187Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:39:56.550Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:40:19.010Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:40:19.010Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:40:19.447Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:40:20.460Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:40:25.413Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:40:25.413Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:40:25.413Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:40:25.417Z - Time taken for 'hash changed files from watcher' 0.5917080002836883ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:40:25.437Z - Time taken for 'build-project-configs' 19.287458000238985ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:40:25.456Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:40:25.456Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:40:25.456Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:40:25.456Z - Time taken for 'total execution time for createProjectGraph()' 15.551665999926627ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:40:36.957Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:40:36.957Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:40:37.323Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:40:43.360Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:40:43.360Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:40:43.360Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:40:43.364Z - Time taken for 'hash changed files from watcher' 0.6003749999217689ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:40:43.381Z - Time taken for 'build-project-configs' 15.647249999921769ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:40:43.403Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:40:43.403Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:40:43.403Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:40:43.403Z - Time taken for 'total execution time for createProjectGraph()' 19.38958299998194ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:41:03.533Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:41:06.013Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:41:17.759Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:41:23.487Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:41:30.094Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:41:36.561Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:41:46.750Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:41:47.782Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:42:11.191Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:42:11.191Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:42:11.612Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:42:13.249Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:42:15.474Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:42:17.596Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:42:17.596Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:42:17.596Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:42:17.600Z - Time taken for 'hash changed files from watcher' 0.6475829998962581ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:42:17.620Z - Time taken for 'build-project-configs' 19.627665999811143ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:42:17.639Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:42:17.639Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:42:17.639Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:42:17.639Z - Time taken for 'total execution time for createProjectGraph()' 15.202832999639213ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:42:26.468Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:42:26.468Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:42:26.826Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:42:32.871Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:42:32.871Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:42:32.871Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:42:32.875Z - Time taken for 'hash changed files from watcher' 0.5169589999131858ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:42:32.894Z - Time taken for 'build-project-configs' 16.132375000044703ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:42:32.915Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:42:32.915Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:42:32.915Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:42:32.915Z - Time taken for 'total execution time for createProjectGraph()' 20.4939580000937ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:04.220Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:04.220Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:04.645Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:10.622Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:10.622Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:10.622Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:10.625Z - Time taken for 'hash changed files from watcher' 0.546000000089407ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:10.641Z - Time taken for 'build-project-configs' 15.580417000222951ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:10.656Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:10.656Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:10.657Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:10.657Z - Time taken for 'total execution time for createProjectGraph()' 12.008415999822319ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:17.268Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:17.268Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:17.642Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:23.669Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:23.669Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:23.669Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:23.670Z - Time taken for 'hash changed files from watcher' 0.09304200019687414ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:23.676Z - Time taken for 'build-project-configs' 5.7531249998137355ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:23.692Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:23.692Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:23.692Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:23.692Z - Time taken for 'total execution time for createProjectGraph()' 12.82866600016132ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:26.990Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:26.990Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:27.343Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:33.390Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:33.391Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:33.391Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:33.391Z - Time taken for 'hash changed files from watcher' 0.09533299971371889ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:33.398Z - Time taken for 'build-project-configs' 5.234375ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:33.412Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:33.412Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:33.412Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:33.412Z - Time taken for 'total execution time for createProjectGraph()' 10.825375000014901ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:36.895Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:36.895Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:37.281Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:43.296Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:43.296Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:43.296Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:43.299Z - Time taken for 'hash changed files from watcher' 0.35241599986329675ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:43.307Z - Time taken for 'build-project-configs' 7.535709000192583ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:43.324Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:43.324Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:43.324Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:43.324Z - Time taken for 'total execution time for createProjectGraph()' 14.264957999810576ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:48.154Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:48.154Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:48.526Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:53.226Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:53.226Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:53.622Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:54.556Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:54.556Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:54.556Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:54.558Z - Time taken for 'hash changed files from watcher' 0.24987500021234155ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:54.572Z - Time taken for 'build-project-configs' 11.961499999742955ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:54.591Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:54.591Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:54.591Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:54.591Z - Time taken for 'total execution time for createProjectGraph()' 16.350541000254452ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:44:55.731Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:45:47.725Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:45:47.726Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:45:48.177Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:45:54.127Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:45:54.127Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:45:54.127Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:45:54.128Z - Time taken for 'hash changed files from watcher' 0.14712500013411045ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:45:54.141Z - Time taken for 'build-project-configs' 8.857291999738663ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:45:54.158Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:45:54.159Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:45:54.159Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:45:54.159Z - Time taken for 'total execution time for createProjectGraph()' 16.478250000160187ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:46:04.536Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:46:04.536Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:46:04.902Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:46:05.731Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:46:07.549Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:46:09.293Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:46:10.936Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:46:10.936Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:46:10.936Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:46:10.937Z - Time taken for 'hash changed files from watcher' 0.09808300016447902ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:46:10.945Z - Time taken for 'build-project-configs' 6.466707999818027ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:46:10.961Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:46:10.961Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:46:10.961Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:46:10.961Z - Time taken for 'total execution time for createProjectGraph()' 10.847792000044137ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:46:27.845Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:46:32.827Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:46:32.896Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:46:39.305Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:46:39.581Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:49:14.194Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:49:17.117Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:49:26.594Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T12:55:26.845Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:02:43.082Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:15.791Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:15.791Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:16.230Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:22.192Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:22.193Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:22.193Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:22.194Z - Time taken for 'hash changed files from watcher' 0.23587500024586916ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:22.206Z - Time taken for 'build-project-configs' 9.94458300061524ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:22.232Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:22.232Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:22.232Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:22.232Z - Time taken for 'total execution time for createProjectGraph()' 24.023333000019193ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:28.070Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:28.070Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:28.459Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:34.470Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:34.470Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:34.470Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:34.471Z - Time taken for 'hash changed files from watcher' 0.104415999725461ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:34.480Z - Time taken for 'build-project-configs' 7.027625000104308ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:34.494Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:34.494Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:34.495Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:34.495Z - Time taken for 'total execution time for createProjectGraph()' 11.484999999403954ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:35.271Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:35.271Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:35.631Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:41.672Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:41.672Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:41.672Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:41.674Z - Time taken for 'hash changed files from watcher' 0.1477909991517663ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:41.682Z - Time taken for 'build-project-configs' 7.444166999310255ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:41.700Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:41.700Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:41.700Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:41.700Z - Time taken for 'total execution time for createProjectGraph()' 14.95679199974984ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:41.947Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:41.947Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:42.329Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:48.347Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:48.347Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:48.347Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:48.348Z - Time taken for 'hash changed files from watcher' 0.1313749998807907ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:48.357Z - Time taken for 'build-project-configs' 7.336333000101149ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:48.372Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:48.372Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:48.372Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:03:48.372Z - Time taken for 'total execution time for createProjectGraph()' 12.270583000034094ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:04:38.363Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:04:49.344Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:04:49.345Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:04:49.717Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:04:51.301Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:04:55.748Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:04:55.748Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:04:55.748Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:04:55.751Z - Time taken for 'hash changed files from watcher' 0.4777499996125698ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:04:55.767Z - Time taken for 'build-project-configs' 14.836542000062764ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:04:55.788Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:04:55.788Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:04:55.788Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:04:55.788Z - Time taken for 'total execution time for createProjectGraph()' 17.848249999806285ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:05:07.974Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:05:07.974Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:05:08.351Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:05:13.683Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:05:13.683Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:05:14.036Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:05:14.376Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:05:14.376Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:05:14.376Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:05:14.377Z - Time taken for 'hash changed files from watcher' 0.13216600008308887ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:05:14.387Z - Time taken for 'build-project-configs' 8.159500000067055ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:05:14.403Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:05:14.403Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:05:14.403Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:05:14.403Z - Time taken for 'total execution time for createProjectGraph()' 13.319209000095725ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:05:14.916Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:06:22.930Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:06:31.615Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:06:51.457Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:06:51.457Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:06:51.850Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:06:52.625Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:06:57.860Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:06:57.861Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:06:57.861Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:06:57.865Z - Time taken for 'hash changed files from watcher' 0.6941660000011325ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:06:57.886Z - Time taken for 'build-project-configs' 19.847207999788225ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:06:57.907Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:06:57.907Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:06:57.907Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:06:57.907Z - Time taken for 'total execution time for createProjectGraph()' 18.974291999824345ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:10:40.481Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:10:54.410Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:10:55.441Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:11:26.143Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:15:00.349Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:18:51.518Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:18:51.519Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:18:51.882Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:18:57.920Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:18:57.920Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:18:57.920Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:18:57.921Z - Time taken for 'hash changed files from watcher' 0.19879200030118227ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:18:57.932Z - Time taken for 'build-project-configs' 9.687459000386298ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:18:57.947Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:18:57.947Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:18:57.947Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:18:57.947Z - Time taken for 'total execution time for createProjectGraph()' 11.643749999813735ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:18:59.766Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:18:59.766Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:19:00.118Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:19:02.083Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:19:06.167Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:19:06.167Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:19:06.167Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:19:06.169Z - Time taken for 'hash changed files from watcher' 0.2008330002427101ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:19:06.178Z - Time taken for 'build-project-configs' 8.471917000599205ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:19:06.197Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:19:06.197Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:19:06.197Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:19:06.197Z - Time taken for 'total execution time for createProjectGraph()' 16.295040999539196ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:19:26.487Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:19:33.302Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:19:40.355Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:19:41.387Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:19:58.708Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:31:33.809Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:32:56.685Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:32:56.686Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:32:57.093Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:33:00.446Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:33:00.446Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:33:00.837Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:33:03.089Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:33:03.089Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:33:03.090Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:33:03.094Z - Time taken for 'hash changed files from watcher' 0.6845000004395843ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:33:03.110Z - Time taken for 'build-project-configs' 15.439500000327826ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:33:03.132Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:33:03.133Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:33:03.133Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:33:03.133Z - Time taken for 'total execution time for createProjectGraph()' 18.67666699923575ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:33:11.968Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:33:11.968Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:33:12.321Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:33:16.648Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:33:16.648Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:33:17.015Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:33:17.182Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:33:18.369Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:33:18.370Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:33:18.370Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:33:18.380Z - Time taken for 'hash changed files from watcher' 0.16620799992233515ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:33:18.428Z - Time taken for 'build-project-configs' 54.695875000208616ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:33:18.467Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:33:18.468Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:33:18.468Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:33:18.468Z - Time taken for 'total execution time for createProjectGraph()' 32.42483399994671ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:33:51.521Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:33:51.595Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:33:56.836Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:33:56.898Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:34:15.117Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:34:15.117Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:34:15.546Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:34:21.254Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:34:21.519Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:34:21.519Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:34:21.519Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:34:21.521Z - Time taken for 'hash changed files from watcher' 0.22387500014156103ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:34:21.533Z - Time taken for 'build-project-configs' 10.933666999451816ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:34:21.549Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:34:21.550Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:34:21.550Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:34:21.550Z - Time taken for 'total execution time for createProjectGraph()' 13.837708000093699ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:34:30.731Z - [WATCHER]: cypress/e2e/track-progress-overview.spec.cy.ts was modified
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:34:30.731Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:34:31.100Z - [WATCHER]: Processing file changes in outputs
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:34:37.134Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:34:37.134Z - [REQUEST]: cypress/e2e/track-progress-overview.spec.cy.ts
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:34:37.134Z - [REQUEST]: 
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:34:37.135Z - Time taken for 'hash changed files from watcher' 0.14054200053215027ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:34:37.144Z - Time taken for 'build-project-configs' 7.097540999762714ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:34:37.160Z - [SYNC]: collect registered sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:34:37.160Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:34:37.160Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:34:37.160Z - Time taken for 'total execution time for createProjectGraph()' 13.879332999698818ms
+[NX v21.1.2 Daemon Server] - 2025-06-15T13:40:11.990Z - [WATCHER]: Processing file changes in outputs

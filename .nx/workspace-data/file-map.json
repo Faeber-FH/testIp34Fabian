@@ -9,67 +9,75 @@
       "itstrategycontrolling-frontend": [
         {
           "file": ".editorconfig",
-          "hash": "8037249353422744134"
+          "hash": "4165385352547808172"
         },
         {
           "file": ".gitignore",
-          "hash": "13834717276201872508"
+          "hash": "10743689011459652714"
         },
         {
           "file": ".gitlab-ci.yml",
-          "hash": "4686598615223647542"
+          "hash": "6831942373602792261"
         },
         {
           "file": ".vscode/extensions.json",
-          "hash": "14701720406116889546"
+          "hash": "13983056485023002568"
         },
         {
           "file": ".vscode/launch.json",
-          "hash": "1170392260318913068"
+          "hash": "1191180411461717565"
         },
         {
           "file": ".vscode/tasks.json",
-          "hash": "7211953684996181004"
+          "hash": "5672307325458089449"
         },
         {
           "file": "Dockerfile",
-          "hash": "9766182933458780570"
+          "hash": "11317406387204670742"
         },
         {
           "file": "README.md",
-          "hash": "6099931555155610018"
+          "hash": "16006062180747609851"
         },
         {
           "file": "cypress.config.ts",
-          "hash": "3906397172335432055"
+          "hash": "6009336916803173128"
         },
         {
           "file": "cypress/e2e/action-field-form.spec.cy.ts",
-          "hash": "3900045987199325946"
+          "hash": "4721395746570211400"
         },
         {
           "file": "cypress/e2e/choose-data-screen.spec.cy.ts",
-          "hash": "908748133342049085"
+          "hash": "9041387729318635408"
+        },
+        {
+          "file": "cypress/e2e/focus-topic-form.spec.cy.ts",
+          "hash": "11430993751277218369"
         },
         {
           "file": "cypress/e2e/manage-data-overview.spec.cy.ts",
-          "hash": "10414787759571693098"
+          "hash": "17424478495525653110"
+        },
+        {
+          "file": "cypress/e2e/program-form.spec.cy.ts",
+          "hash": "4590652053329480046"
         },
         {
           "file": "cypress/e2e/sidebar.spec.cy.ts",
-          "hash": "248230081203494673"
+          "hash": "16790231236179972836"
         },
         {
           "file": "cypress/e2e/track-progress-overview.spec.cy.ts",
-          "hash": "8183582708650118173"
+          "hash": "13694264096241502179"
         },
         {
           "file": "e2e/docker-compose.yml",
-          "hash": "7238690557440121269"
+          "hash": "4548265070021460503"
         },
         {
           "file": "eslint.config.js",
-          "hash": "4545716270721301994",
+          "hash": "2274627192338089404",
           "deps": [
             "npm:@eslint/js",
             "npm:typescript-eslint",
@@ -78,7 +86,7 @@
         },
         {
           "file": "karma.conf.js",
-          "hash": "3465179153907916346",
+          "hash": "3803403110973749650",
           "deps": [
             [
               "npm:karma-jasmine",
@@ -104,19 +112,19 @@
         },
         {
           "file": "nginx.conf",
-          "hash": "10339663672491375258"
+          "hash": "12066813161264903209"
         },
         {
           "file": "nx.json",
-          "hash": "2733180675441076916"
+          "hash": "15925692045913726771"
         },
         {
           "file": "package-lock.json",
-          "hash": "7769106309584871800"
+          "hash": "14230270138964801077"
         },
         {
           "file": "package.json",
-          "hash": "9356514821418469367",
+          "hash": "1790627777980365120",
           "deps": [
             "npm:@angular-devkit/build-angular",
             "npm:@angular-devkit/core",
@@ -159,7 +167,7 @@
         },
         {
           "file": "project.json",
-          "hash": "8916871831210866006"
+          "hash": "1018164215200821459"
         },
         {
           "file": "public/favicon.ico",
@@ -167,11 +175,11 @@
         },
         {
           "file": "src/app/app.component.html",
-          "hash": "17385897758380840601"
+          "hash": "17816966185630879015"
         },
         {
           "file": "src/app/app.component.ts",
-          "hash": "6658084944292474435",
+          "hash": "17990791488467514665",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/router",
@@ -180,22 +188,22 @@
         },
         {
           "file": "src/app/app.routes.ts",
-          "hash": "2161170869075152608",
+          "hash": "11310274546832978342",
           "deps": [
             "npm:@angular/router"
           ]
         },
         {
           "file": "src/app/error-handling/error-display/error-display.component.html",
-          "hash": "12217535883058994241"
+          "hash": "12802424648733563853"
         },
         {
           "file": "src/app/error-handling/error-display/error-display.component.scss",
-          "hash": "6378150257680170249"
+          "hash": "3833950515012535351"
         },
         {
           "file": "src/app/error-handling/error-display/error-display.component.ts",
-          "hash": "8109893293563668448",
+          "hash": "10643798388264187732",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/common",
@@ -204,15 +212,15 @@
         },
         {
           "file": "src/app/error-handling/error-not-found/not-found.component.html",
-          "hash": "15037115903753678040"
+          "hash": "16343635804726492214"
         },
         {
           "file": "src/app/error-handling/error-not-found/not-found.component.scss",
-          "hash": "17501860233710096069"
+          "hash": "16654600875674769419"
         },
         {
           "file": "src/app/error-handling/error-not-found/not-found.component.ts",
-          "hash": "3254469049860948475",
+          "hash": "8823628775479193482",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/router",
@@ -221,15 +229,15 @@
         },
         {
           "file": "src/app/manage-data/components/action-field-form/action-field-form.component.html",
-          "hash": "6649107426593204386"
+          "hash": "7689904151234388449"
         },
         {
           "file": "src/app/manage-data/components/action-field-form/action-field-form.component.scss",
-          "hash": "8485059109234034856"
+          "hash": "1672631409754475560"
         },
         {
           "file": "src/app/manage-data/components/action-field-form/action-field-form.component.spec.ts",
-          "hash": "5106604068674396711",
+          "hash": "11178579854019165040",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/forms",
@@ -240,7 +248,7 @@
         },
         {
           "file": "src/app/manage-data/components/action-field-form/action-field-form.component.ts",
-          "hash": "17410201192513237154",
+          "hash": "17537039220731099348",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/forms",
@@ -252,15 +260,15 @@
         },
         {
           "file": "src/app/manage-data/components/choose-data-screen/choose-data-screen.component.html",
-          "hash": "17407861448199501860"
+          "hash": "9997687628621487836"
         },
         {
           "file": "src/app/manage-data/components/choose-data-screen/choose-data-screen.component.scss",
-          "hash": "4042705687188927396"
+          "hash": "8182621447016711880"
         },
         {
           "file": "src/app/manage-data/components/choose-data-screen/choose-data-screen.component.spec.ts",
-          "hash": "7018121878737643051",
+          "hash": "1582529872648632445",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/router",
@@ -269,7 +277,7 @@
         },
         {
           "file": "src/app/manage-data/components/choose-data-screen/choose-data-screen.component.ts",
-          "hash": "14572648258338481189",
+          "hash": "9317432594889320194",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/router",
@@ -279,15 +287,15 @@
         },
         {
           "file": "src/app/manage-data/components/focus-topic-form/focus-topic-form.component.html",
-          "hash": "472658173351948384"
+          "hash": "6620565823905967591"
         },
         {
           "file": "src/app/manage-data/components/focus-topic-form/focus-topic-form.component.scss",
-          "hash": "2932835174477500797"
+          "hash": "14747894163399536420"
         },
         {
           "file": "src/app/manage-data/components/focus-topic-form/focus-topic-form.component.spec.ts",
-          "hash": "12775168150496507555",
+          "hash": "12387664658050465612",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/forms",
@@ -298,7 +306,7 @@
         },
         {
           "file": "src/app/manage-data/components/focus-topic-form/focus-topic-form.component.ts",
-          "hash": "4006073911030778672",
+          "hash": "14672368180149709540",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/forms",
@@ -310,15 +318,15 @@
         },
         {
           "file": "src/app/manage-data/components/program-form/program-form.component.html",
-          "hash": "17057743685169943114"
+          "hash": "9695207736636379436"
         },
         {
           "file": "src/app/manage-data/components/program-form/program-form.component.scss",
-          "hash": "6337506951049955730"
+          "hash": "4942055858609044107"
         },
         {
           "file": "src/app/manage-data/components/program-form/program-form.component.spec.ts",
-          "hash": "15780855268997780674",
+          "hash": "18353466594026482578",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/forms",
@@ -329,7 +337,7 @@
         },
         {
           "file": "src/app/manage-data/components/program-form/program-form.component.ts",
-          "hash": "9737233959203044749",
+          "hash": "983521881370654156",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/forms",
@@ -341,15 +349,15 @@
         },
         {
           "file": "src/app/manage-data/components/project-form/project-form.component.html",
-          "hash": "5420291730493159961"
+          "hash": "12651637079985909715"
         },
         {
           "file": "src/app/manage-data/components/project-form/project-form.component.scss",
-          "hash": "11211390529961841095"
+          "hash": "8734259338482795210"
         },
         {
           "file": "src/app/manage-data/components/project-form/project-form.component.spec.ts",
-          "hash": "7581069184420516496",
+          "hash": "16400793225689276367",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/forms",
@@ -360,7 +368,7 @@
         },
         {
           "file": "src/app/manage-data/components/project-form/project-form.component.ts",
-          "hash": "899094187814428605",
+          "hash": "14024111627786479310",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/forms",
@@ -373,15 +381,15 @@
         },
         {
           "file": "src/app/manage-data/components/work-item-form/work-item-form.component.html",
-          "hash": "14063207349590646153"
+          "hash": "6104262966253700748"
         },
         {
           "file": "src/app/manage-data/components/work-item-form/work-item-form.component.scss",
-          "hash": "12392993910068904391"
+          "hash": "8519071992382063157"
         },
         {
           "file": "src/app/manage-data/components/work-item-form/work-item-form.component.spec.ts",
-          "hash": "16879767831437513603",
+          "hash": "17691217222131378411",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/forms",
@@ -392,7 +400,7 @@
         },
         {
           "file": "src/app/manage-data/components/work-item-form/work-item-form.component.ts",
-          "hash": "10449016542708187916",
+          "hash": "3522564242088546664",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/forms",
@@ -404,15 +412,15 @@
         },
         {
           "file": "src/app/manage-data/pages/overview/manage-data-overview.component.html",
-          "hash": "15009258010066343334"
+          "hash": "5547404781714651958"
         },
         {
           "file": "src/app/manage-data/pages/overview/manage-data-overview.component.scss",
-          "hash": "18391639797414811849"
+          "hash": "11549685514452186225"
         },
         {
           "file": "src/app/manage-data/pages/overview/manage-data-overview.component.spec.ts",
-          "hash": "1240981684686372375",
+          "hash": "10251619145059509551",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/router",
@@ -422,7 +430,7 @@
         },
         {
           "file": "src/app/manage-data/pages/overview/manage-data-overview.component.ts",
-          "hash": "16022284693585859142",
+          "hash": "12631447148048014455",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/router",
@@ -433,71 +441,71 @@
         },
         {
           "file": "src/app/models/action-field.model.ts",
-          "hash": "221915126314749762"
+          "hash": "9958580016035416240"
         },
         {
           "file": "src/app/models/app-state.model.ts",
-          "hash": "532492196884840452"
+          "hash": "13256659470970192565"
         },
         {
           "file": "src/app/models/category.model.ts",
-          "hash": "7147606674911967926"
+          "hash": "13305757448234318236"
         },
         {
           "file": "src/app/models/class-entity.model.ts",
-          "hash": "6371654519722446195"
+          "hash": "12799454886080302688"
         },
         {
           "file": "src/app/models/color.model.ts",
-          "hash": "12286838733096911887"
+          "hash": "11703232982343136761"
         },
         {
           "file": "src/app/models/focus-topic.model.ts",
-          "hash": "9406622149666822418"
+          "hash": "16919191449074962748"
         },
         {
           "file": "src/app/models/phase.model.ts",
-          "hash": "9525319277410628702"
+          "hash": "18360167563064379654"
         },
         {
           "file": "src/app/models/program.model.ts",
-          "hash": "3907028733172159160"
+          "hash": "833029653045348665"
         },
         {
           "file": "src/app/models/project-type.model.ts",
-          "hash": "10456048843737326907"
+          "hash": "14106184045581241978"
         },
         {
           "file": "src/app/models/project.model.ts",
-          "hash": "1369425516480612873"
+          "hash": "790493951047184852"
         },
         {
           "file": "src/app/models/provider.model.ts",
-          "hash": "7691515250853471663"
+          "hash": "10607226399685426415"
         },
         {
           "file": "src/app/models/schedule-type.model.ts",
-          "hash": "7220447850510360585"
+          "hash": "3986955030875267308"
         },
         {
           "file": "src/app/models/state.model.ts",
-          "hash": "282640085399709791"
+          "hash": "16977993715982996055"
         },
         {
           "file": "src/app/models/work-item.model.ts",
-          "hash": "10604685344309080402"
+          "hash": "11594779367291250126"
         },
         {
           "file": "src/app/navigation/components/sidebar/sidebar.component.html",
-          "hash": "3668827645030220413"
+          "hash": "13192619388744957388"
         },
         {
           "file": "src/app/navigation/components/sidebar/sidebar.component.scss",
-          "hash": "15885583432180835008"
+          "hash": "8476728579492147776"
         },
         {
           "file": "src/app/navigation/components/sidebar/sidebar.component.spec.ts",
-          "hash": "11373674595750844383",
+          "hash": "12523186408196794172",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/router",
@@ -506,7 +514,7 @@
         },
         {
           "file": "src/app/navigation/components/sidebar/sidebar.component.ts",
-          "hash": "149632366038224140",
+          "hash": "16902037319485371968",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/material",
@@ -516,15 +524,15 @@
         },
         {
           "file": "src/app/navigation/components/topbar/topbar.component.html",
-          "hash": "11005491889027567025"
+          "hash": "11458712008372247765"
         },
         {
           "file": "src/app/navigation/components/topbar/topbar.component.scss",
-          "hash": "10570087770086875683"
+          "hash": "2201985597489957065"
         },
         {
           "file": "src/app/navigation/components/topbar/topbar.component.spec.ts",
-          "hash": "9759358483416403547",
+          "hash": "8805703530950320244",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/platform-browser"
@@ -532,7 +540,7 @@
         },
         {
           "file": "src/app/navigation/components/topbar/topbar.component.ts",
-          "hash": "18377456562362075215",
+          "hash": "1458857707496990034",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/material"
@@ -540,15 +548,15 @@
         },
         {
           "file": "src/app/navigation/pages/layout/layout.component.html",
-          "hash": "707723657486749773"
+          "hash": "8899121630483211331"
         },
         {
           "file": "src/app/navigation/pages/layout/layout.component.scss",
-          "hash": "7881165562863117778"
+          "hash": "1322186351379936039"
         },
         {
           "file": "src/app/navigation/pages/layout/layout.component.ts",
-          "hash": "3701702095083169821",
+          "hash": "15400475735759379341",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/material",
@@ -557,7 +565,7 @@
         },
         {
           "file": "src/app/services/action-field/action-field.service.spec.ts",
-          "hash": "16331578019018822972",
+          "hash": "11921108353690206309",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/common"
@@ -565,7 +573,7 @@
         },
         {
           "file": "src/app/services/action-field/action-field.service.ts",
-          "hash": "17393385495339004498",
+          "hash": "14408314272822110657",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/common",
@@ -574,7 +582,7 @@
         },
         {
           "file": "src/app/services/category/category.service.spec.ts",
-          "hash": "16019328253597704653",
+          "hash": "15690466392563518880",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/common"
@@ -582,7 +590,7 @@
         },
         {
           "file": "src/app/services/category/category.service.ts",
-          "hash": "14144532652676196291",
+          "hash": "13596107755921309203",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/common",
@@ -591,7 +599,7 @@
         },
         {
           "file": "src/app/services/class-entity/class-entity.service.spec.ts",
-          "hash": "13926193378748286441",
+          "hash": "1107387250151575847",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/common"
@@ -599,7 +607,7 @@
         },
         {
           "file": "src/app/services/class-entity/class-entity.service.ts",
-          "hash": "12153324339236702460",
+          "hash": "13044302618868509698",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/common",
@@ -608,7 +616,7 @@
         },
         {
           "file": "src/app/services/color/color.service.spec.ts",
-          "hash": "10453559478653300322",
+          "hash": "14160900487808722148",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/common"
@@ -616,7 +624,7 @@
         },
         {
           "file": "src/app/services/color/color.service.ts",
-          "hash": "15508717360307699255",
+          "hash": "11424845309793864443",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/common",
@@ -625,7 +633,7 @@
         },
         {
           "file": "src/app/services/focus-topic/focus-topic.service.spec.ts",
-          "hash": "7950331755323118818",
+          "hash": "7923541558791985915",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/common"
@@ -633,7 +641,7 @@
         },
         {
           "file": "src/app/services/focus-topic/focus-topic.service.ts",
-          "hash": "16030859434479025536",
+          "hash": "6170593325045098107",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/common",
@@ -642,7 +650,7 @@
         },
         {
           "file": "src/app/services/phase/phase.service.spec.ts",
-          "hash": "15771701580326377506",
+          "hash": "11445261970652695009",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/common"
@@ -650,7 +658,7 @@
         },
         {
           "file": "src/app/services/phase/phase.service.ts",
-          "hash": "4744202542305125205",
+          "hash": "13532011647275856450",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/common",
@@ -659,7 +667,7 @@
         },
         {
           "file": "src/app/services/program/program.service.spec.ts",
-          "hash": "16824828521249569718",
+          "hash": "1982137275147822782",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/common"
@@ -667,7 +675,7 @@
         },
         {
           "file": "src/app/services/program/program.service.ts",
-          "hash": "244450409820732307",
+          "hash": "2776319342699978678",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/common",
@@ -676,7 +684,7 @@
         },
         {
           "file": "src/app/services/project-type/project-type.service.spec.ts",
-          "hash": "3611272844142086874",
+          "hash": "10545906820543805124",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/common"
@@ -684,7 +692,7 @@
         },
         {
           "file": "src/app/services/project-type/project-type.service.ts",
-          "hash": "3801797193201494255",
+          "hash": "1048031921531710425",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/common",
@@ -693,7 +701,7 @@
         },
         {
           "file": "src/app/services/project/project.service.spec.ts",
-          "hash": "3024431942390641950",
+          "hash": "6708348580263842528",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/common"
@@ -701,7 +709,7 @@
         },
         {
           "file": "src/app/services/project/project.service.ts",
-          "hash": "8768791051459947813",
+          "hash": "3581424208074455238",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/common",
@@ -710,7 +718,7 @@
         },
         {
           "file": "src/app/services/provider/provider.service.spec.ts",
-          "hash": "6906124660182862697",
+          "hash": "18107838408596954171",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/common"
@@ -718,7 +726,7 @@
         },
         {
           "file": "src/app/services/provider/provider.service.ts",
-          "hash": "15586160313624634854",
+          "hash": "4202616002782016213",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/common",
@@ -727,7 +735,7 @@
         },
         {
           "file": "src/app/services/schedule-type/schedule-type.service.spec.ts",
-          "hash": "7806201121381213518",
+          "hash": "7524686378028064078",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/common"
@@ -735,7 +743,7 @@
         },
         {
           "file": "src/app/services/schedule-type/schedule-type.service.ts",
-          "hash": "4688750891527935163",
+          "hash": "13832192648292897765",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/common",
@@ -744,7 +752,7 @@
         },
         {
           "file": "src/app/services/state/state.service.spec.ts",
-          "hash": "9800675579513723437",
+          "hash": "2357134807322558034",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/common"
@@ -752,7 +760,7 @@
         },
         {
           "file": "src/app/services/state/state.service.ts",
-          "hash": "297353418542666131",
+          "hash": "352458743978889885",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/common",
@@ -761,7 +769,7 @@
         },
         {
           "file": "src/app/services/work-item/work-item.service.spec.ts",
-          "hash": "11490468419288743321",
+          "hash": "16023631543089326801",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/common"
@@ -769,7 +777,7 @@
         },
         {
           "file": "src/app/services/work-item/work-item.service.ts",
-          "hash": "12614430609321953355",
+          "hash": "11513176074730914126",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/common",
@@ -778,15 +786,15 @@
         },
         {
           "file": "src/app/track-progress/components/track-form/track-form.component.html",
-          "hash": "6514182482038126026"
+          "hash": "16419171975501259380"
         },
         {
           "file": "src/app/track-progress/components/track-form/track-form.component.scss",
-          "hash": "7688904167784028565"
+          "hash": "17939351651560777949"
         },
         {
           "file": "src/app/track-progress/components/track-form/track-form.component.spec.ts",
-          "hash": "11037871206970076387",
+          "hash": "15378724253404180606",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/forms",
@@ -797,7 +805,7 @@
         },
         {
           "file": "src/app/track-progress/components/track-form/track-form.component.ts",
-          "hash": "6624508040137753784",
+          "hash": "1461039025117549041",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/router",
@@ -809,15 +817,15 @@
         },
         {
           "file": "src/app/track-progress/pages/overview/track-progress-overview.component.html",
-          "hash": "6991091290338290114"
+          "hash": "4294823492847683872"
         },
         {
           "file": "src/app/track-progress/pages/overview/track-progress-overview.component.scss",
-          "hash": "4103468822465562116"
+          "hash": "181264720943673838"
         },
         {
           "file": "src/app/track-progress/pages/overview/track-progress-overview.component.spec.ts",
-          "hash": "2324252796809494269",
+          "hash": "12120822037187088872",
           "deps": [
             "npm:@angular/core",
             "npm:rxjs",
@@ -827,7 +835,7 @@
         },
         {
           "file": "src/app/track-progress/pages/overview/track-progress-overview.component.ts",
-          "hash": "10290384519722788411",
+          "hash": "17271173688678846012",
           "deps": [
             "npm:@angular/core",
             "npm:@angular/router",
@@ -842,19 +850,19 @@
         },
         {
           "file": "src/environments/environment.development.ts",
-          "hash": "4779175456905194031"
+          "hash": "11310059302819721324"
         },
         {
           "file": "src/environments/environment.ts",
-          "hash": "4445211826990953338"
+          "hash": "17053675957084260637"
         },
         {
           "file": "src/index.html",
-          "hash": "15063493540684803804"
+          "hash": "6731070599344146719"
         },
         {
           "file": "src/main.ts",
-          "hash": "10345446545534904179",
+          "hash": "13285740556657933194",
           "deps": [
             "npm:@angular/platform-browser",
             "npm:@angular/common",
@@ -863,11 +871,11 @@
         },
         {
           "file": "src/styles.scss",
-          "hash": "14584994353041373966"
+          "hash": "16048519478377504624"
         },
         {
           "file": "src/test.ts",
-          "hash": "10271057361517093637",
+          "hash": "15370456686776210925",
           "deps": [
             "npm:zone.js",
             "npm:@angular/core",
@@ -876,15 +884,15 @@
         },
         {
           "file": "tsconfig.app.json",
-          "hash": "12929778915383714624"
+          "hash": "13364157456361539112"
         },
         {
           "file": "tsconfig.json",
-          "hash": "13053287483012083415"
+          "hash": "12779107831247243013"
         },
         {
           "file": "tsconfig.spec.json",
-          "hash": "8459257746562642497"
+          "hash": "14787274169820015365"
         }
       ]
     }

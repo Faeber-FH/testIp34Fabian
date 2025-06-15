@@ -1,21 +1,21 @@
 {
   "run": {
-    "command": "nx test --no-watch --code-coverage",
-    "startTime": "2025-06-01T19:22:00.471Z",
-    "endTime": "2025-06-01T19:22:16.011Z",
+    "command": "nx serve",
+    "startTime": "2025-06-15T11:43:37.920Z",
+    "endTime": "2025-06-15T11:47:56.299Z",
     "inner": false
   },
   "tasks": [
     {
-      "taskId": "itstrategycontrolling-frontend:test",
-      "target": "test",
+      "taskId": "itstrategycontrolling-frontend:serve:development",
+      "target": "serve",
       "projectName": "itstrategycontrolling-frontend",
-      "hash": "3878793016669364270",
-      "startTime": "2025-06-01T19:22:00.486Z",
-      "endTime": "2025-06-01T19:22:16.003Z",
+      "hash": "591363603538499380",
+      "startTime": "2025-06-15T11:43:37.981Z",
+      "endTime": "2025-06-15T11:47:56.291Z",
       "params": "",
       "cacheStatus": "cache-miss",
-      "status": 0
+      "status": 1
     }
   ]
 }
