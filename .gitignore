@@ -49,5 +49,6 @@ Thumbs.db
 # Nx Cache
 .nx/
 
+# Cypress
 cypress/screenshots
 cypress/videos

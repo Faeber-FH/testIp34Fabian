@@ -9,8 +9,11 @@
 
     <!-- Search Functionality -->
     <div class="search-wrapper">
-      <label for="project-search" class="search-label">Search by Name, Parent, or Points</label>
-      <input id="project-search" class="search-input" matInput (keyup)="applyFilter($event)" placeholder="Ex. Workplace Concept" #input>
+      <mat-form-field appearance="outline">
+        <mat-label>Filter by Search</mat-label>
+        <input matInput id="project-search" (keyup)="applyFilter($event)"
+          placeholder="Search by name, parent, or points">
+      </mat-form-field>
     </div>
 
     <!-- Projects Table -->
@@ -51,11 +54,13 @@
       <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
 
       <!-- Table Data Rows -->
-      <tr mat-row  *matRowDef="let row; columns: displayedColumns;" (dblclick)="viewData(row)"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;" (dblclick)="viewData(row)"></tr>
 
       <!-- No Data Row -->
       <tr class="mat-row" *matNoDataRow>
-        <td class="mat-cell" [attr.colspan]="displayedColumns.length">No data matching the filter "{{input.value}}"</td>
+        <td class="mat-cell" [attr.colspan]="displayedColumns.length">
+          No data matching the filter "{{projects.filter || ''}}"
+        </td>
       </tr>
     </table>
   </div>
