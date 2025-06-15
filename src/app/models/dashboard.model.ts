@@ -1,4 +1,6 @@
-
+/**
+ * Represents a visualization for a dashboard with its basic details.
+ */
 export interface DashboardVisualization {
   tileIndex: number;
   attribute: string;
@@ -14,6 +16,9 @@ export interface DashboardVisualization {
   dataType: 'project' | 'workItem';
 }
 
+/**
+ * Represents a dashboard with its basic details.
+ */
 export interface DashboardData {
   name: string;
   selectionType: string;

@@ -14,10 +14,9 @@ import {ScheduleType} from './schedule-type.model';
 export interface Project {
   idProject: number;
   name: string;
-  description?: string;
   owner: string;
   created: string;
-  id?: string;
+  id: string;
   startDate: string;
   endDate: string;
   strategic: boolean;

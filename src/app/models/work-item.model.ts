@@ -2,6 +2,9 @@ import {State} from './state.model';
 import {Category} from './category.model';
 import {FocusTopic} from './focus-topic.model';
 
+/**
+ * Represents a work item with its basic details.
+ */
 export interface WorkItem {
   idWorkItem: number;
   identifier: string;
@@ -15,6 +18,9 @@ export interface WorkItem {
   category: Category;
 }
 
+/**
+ * Represents the form values for a work item.
+ */
 export interface WorkItemFormValues {
   identifier: string;
   name: string;
@@ -27,4 +33,7 @@ export interface WorkItemFormValues {
   category: number;
 }
 
+/**
+ * Represents the type of a work item.
+ */
 export type WorkItemType = 'task' | 'deferred-topic' | 'initiative';
