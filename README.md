@@ -74,8 +74,6 @@ This will compile your project and store the build artifacts in the dist directo
 cypress
 ├── e2e/               #Contains the end to end tests
 │
-e2e/
-│
 public/                #Contains the favicon
 │
 src/
