@@ -8,6 +8,9 @@ import {ProjectType} from './project-type.model';
 import {Color} from './color.model';
 import {ScheduleType} from './schedule-type.model';
 
+/**
+ * Represents a project with its basic details.
+ */
 export interface Project {
   idProject: number;
   name: string;
@@ -32,3 +35,12 @@ export interface Project {
   color?: Color;
   scheduleType?: ScheduleType;
 }
+
+/**
+ * Represents the attributes of a project.
+ */
+export const projectAttributes: string[] = [
+  'name', 'owner', 'created', 'startDate', 'endDate', 'strategic',
+  'effortDay', 'dayCost', 'budget', 'points', 'progress',
+  'state', 'phase', 'focusTopic', 'program', 'projectClass', 'provider', 'projectType', 'color', 'scheduleType'
+];

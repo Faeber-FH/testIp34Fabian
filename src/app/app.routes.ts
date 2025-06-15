@@ -10,6 +10,8 @@ import {ChooseDataScreenComponent} from './manage-data/components/choose-data-sc
 import {TrackProgressOverviewComponent} from './track-progress/pages/overview/track-progress-overview.component';
 import {TrackFormComponent} from './track-progress/components/track-form/track-form.component';
 import { NotFoundComponent } from './error-handling/error-not-found/not-found.component';
+import { ManageDashboardsOverviewComponent } from './manage-dashboards/pages/manage-dashboards-overview/manage-dashboards-overview.component';
+import { DashboardOverviewComponent } from './dashboard/page/dashboard-overview.component';
 
 /**
  * Defines the application's routes.
@@ -20,6 +22,7 @@ export const routes: Routes = [
     component: LayoutComponent,
     children: [
       { path: '', redirectTo: 'manage-data', pathMatch: 'full' },
+      { path: 'dashboard', component: DashboardOverviewComponent },
       { path: 'manage-data', component: ManageDataOverviewComponent },
       { path: 'manage-data/add', component: ChooseDataScreenComponent },
       { path: 'manage-data/project/add', component: ProjectFormComponent },
@@ -46,6 +49,7 @@ export const routes: Routes = [
       { path: 'track-progress', component: TrackProgressOverviewComponent },
       { path: 'track-progress/update/:id', component: TrackFormComponent },
       { path: 'track-progress/view/:id', component: TrackFormComponent },
+      { path: 'manage-dashboards', component: ManageDashboardsOverviewComponent }
   ]},
   { path: '**', component: NotFoundComponent }
-];
+] as const;
