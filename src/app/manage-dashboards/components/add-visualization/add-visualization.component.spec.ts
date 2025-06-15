@@ -79,8 +79,8 @@ describe('AddVisualizationComponent', () => {
   const mockProjects: Project[] = [
     {
       idProject: 1,
+      id: 'PROJ001',
       name: 'Project Alpha',
-      description: 'First test project',
       owner: 'John Doe',
       created: '2024-01-15T10:30:00Z',
       startDate: '2024-01-20',
@@ -103,8 +103,8 @@ describe('AddVisualizationComponent', () => {
     },
     {
       idProject: 2,
+      id: 'PROJ002',
       name: 'Project Beta',
-      description: 'Second test project',
       owner: 'Jane Smith',
       created: '2024-02-01T14:45:00Z',
       startDate: '2024-02-15',
@@ -127,8 +127,8 @@ describe('AddVisualizationComponent', () => {
     },
     {
       idProject: 3,
+      id: 'PROJ003',
       name: 'Project Gamma',
-      description: 'Third test project',
       owner: 'John Doe',
       created: '2024-03-10T09:15:00Z',
       startDate: '2024-03-15',
@@ -353,7 +353,7 @@ describe('AddVisualizationComponent', () => {
 
   /**
    * Test string list generation for string attributes
-   * Verifies that string list is displayed for string attributes like description
+   * Verifies that string list is displayed for string attributes like owner
    */
   it('should generate string list for string attributes', (done) => {
     component.dataType = 'project';
@@ -361,9 +361,9 @@ describe('AddVisualizationComponent', () => {
     component.ngOnInit();
     fixture.detectChanges();
 
-    // Select description attribute
+    // Select owner attribute
     component.visualizationForm.patchValue({
-      selectedProjectAttribute: 'description'
+      selectedProjectAttribute: 'owner'
     });
 
     // Wait for visualization generation
@@ -371,9 +371,8 @@ describe('AddVisualizationComponent', () => {
       fixture.detectChanges();
 
       expect(component.showList).toBe(true);
-      expect(component.listItems).toContain('First test project');
-      expect(component.listItems).toContain('Second test project');
-      expect(component.listItems).toContain('Third test project');
+      expect(component.listItems).toContain('John Doe');
+      expect(component.listItems).toContain('Jane Smith');
       expect(component.isLoadingChartData).toBe(false);
       done();
     }, 100);

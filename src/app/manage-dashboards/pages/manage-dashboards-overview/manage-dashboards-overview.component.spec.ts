@@ -61,8 +61,8 @@ describe('ManageDashboardsOverviewComponent', () => {
   const mockProjects: Project[] = [
     {
       idProject: 1,
+      id: 'PROJ001',
       name: 'Project 1',
-      description: 'Project description',
       owner: 'Owner 1',
       created: '2024-01-01',
       startDate: '2024-01-01',
@@ -80,8 +80,8 @@ describe('ManageDashboardsOverviewComponent', () => {
     },
     {
       idProject: 2,
+      id: 'PROJ002',
       name: 'Project 2',
-      description: 'Project description 2',
       owner: 'Owner 2',
       created: '2024-01-01',
       startDate: '2024-01-01',

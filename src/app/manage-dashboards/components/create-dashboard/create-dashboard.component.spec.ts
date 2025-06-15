@@ -39,6 +39,7 @@ describe('CreateDashboardComponent', () => {
   const mockProjects: Project[] = [
     {
       idProject: 1,
+      id: 'PROJ001',
       name: 'Project 1',
       owner: 'Test Owner',
       created: '2024-01-01',
@@ -56,6 +57,7 @@ describe('CreateDashboardComponent', () => {
     },
     {
       idProject: 2,
+      id: 'PROJ002',
       name: 'Project 2',
       owner: 'Test Owner 2',
       created: '2024-02-01',
