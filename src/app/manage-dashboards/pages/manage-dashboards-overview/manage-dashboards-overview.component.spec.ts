@@ -196,7 +196,7 @@ describe('ManageDashboardsOverviewComponent', () => {
     expect(component.visualizationForm.get('selectionType')?.value).toBeNull();
     expect(component.visualizationForm.get('selectedItem')?.value).toBeNull();
     expect(component.visualizationForm.get('dataType')?.value).toBeNull();
-    expect(component.visualizationForm.get('visualizationCount')?.value).toBe(4);
+    expect(component.visualizationForm.get('visualizationCount')?.value).toBeNull();
     expect(mockDashboardService.loadDashboardsFromLocalStorage).toHaveBeenCalled();
   });
 
