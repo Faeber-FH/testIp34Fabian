@@ -34,6 +34,7 @@ import { MatNativeDateModule, MAT_DATE_LOCALE, MAT_DATE_FORMATS, DateAdapter } f
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { forkJoin, EMPTY, catchError, Subject, takeUntil } from 'rxjs';
 import { ErrorDisplayComponent } from '../../../error-handling/error-display/error-display.component';
+import { noWhitespaceValidator } from '../../../../utils/no-whitespace-validator';
 
 const MY_DATE_FORMAT = {
   parse: {
@@ -172,9 +173,9 @@ export class ProjectFormComponent implements OnInit, OnDestroy {
     this.projectForm = this.fb.group({
       idProject: [{ value: project?.idProject ?? null, disabled: true }],
       created: [{ value: project?.created ?? null, disabled: true }],
-      id: [{ value: project?.id ?? '', disabled: this.isViewMode }, Validators.required],
-      name: [{ value: project?.name ?? '', disabled: this.isViewMode }, Validators.required],
-      owner: [{ value: project?.owner ?? '', disabled: this.isViewMode }, Validators.required],
+      id: [{ value: project?.id ?? '', disabled: this.isViewMode }, [Validators.required, noWhitespaceValidator]],
+      name: [{ value: project?.name ?? '', disabled: this.isViewMode }, [Validators.required, noWhitespaceValidator]],
+      owner: [{ value: project?.owner ?? '', disabled: this.isViewMode }, [Validators.required, noWhitespaceValidator]],
       startDate: [{ value: project?.startDate ?? null, disabled: this.isViewMode }, Validators.required],
       endDate: [{ value: project?.endDate ?? null, disabled: this.isViewMode }, Validators.required],
       strategic: [{ value: project?.strategic ?? false, disabled: this.isViewMode }],

@@ -11,6 +11,7 @@ import { NgIf } from '@angular/common';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { ErrorDisplayComponent } from '../../../error-handling/error-display/error-display.component';
+import { noWhitespaceValidator } from '../../../../utils/no-whitespace-validator';
 
 /**
  * Program Form Component
@@ -105,7 +106,7 @@ export class ProgramFormComponent implements OnInit, OnDestroy {
   private initializeForm(program?: Program): void {
     this.programForm = this.fb.group({
       idProgram: [{ value: program?.idProgram ?? null, disabled: true }],
-      name: [{ value: program?.name ?? '', disabled: this.isViewMode }, Validators.required],
+      name: [{ value: program?.name ?? '', disabled: this.isViewMode }, [Validators.required, noWhitespaceValidator]],
     });
   }
 
