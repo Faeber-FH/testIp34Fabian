@@ -48,7 +48,7 @@ Frontend application for IT Strategy Controlling. This project provides the user
 
 4. Open your browser and navigate to:
 
-   ```
+   ```text
    http://localhost:4200/
    ```
 
@@ -70,23 +70,25 @@ This will compile your project and store the build artifacts in the dist directo
 
 ## Project Structure
 
-```
+```text
 cypress
-├── e2e/               #Contains the end to end tests
+├── e2e/                   #Contains the end to end tests
 │
-public/                #Contains the favicon
+public/                    #Contains the favicon
 │
 src/
 ├── app/
-│   ├── error-handling/# Components for errror handling
-│   ├── manage-data/   # Components for the manage-data screens
-│   ├── models/        # TypeScript interfaces/models
-│   ├── navigation/    # Nav bar components and layout
-│   ├── services/      # Data and business logic services
-│   └── track-progress/# Components for the track-progress screens
-├── assets/            # Static assets
-├── environments/      # Environment configurations
-└── utils/             # Util functions
+│   ├── dashboard/         # Components for displaying the saved dashboard
+│   ├── error-handling/    # Components for errror handling
+│   ├── manage-dashboards/ # Components for the screens for creating a dashboard
+│   ├── manage-data/       # Components for the manage-data screens
+│   ├── models/            # TypeScript interfaces/models
+│   ├── navigation/        # Nav bar components and layout
+│   ├── services/          # Data and business logic services
+│   └── track-progress/    # Components for the track-progress screens
+├── assets/                # Static assets
+├── environments/          # Environment configurations
+└── utils/                 # Util functions
 ```
 
 -----
