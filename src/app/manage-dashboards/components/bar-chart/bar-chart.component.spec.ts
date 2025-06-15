@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { SimpleChange, SimpleChanges } from '@angular/core';
+import { SimpleChange, SimpleChanges, ElementRef } from '@angular/core';
 import { BarChartComponent } from './bar-chart.component';
 import { By } from '@angular/platform-browser';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
@@ -16,6 +16,9 @@ import { standardColorScheme } from '../../../models/color-scheme.model';
  * - Lifecycle hooks (ngOnChanges)
  * - Event handlers (select, activate, deactivate)
  * - Error handling for mismatched data/labels
+ * - Chart rendering with view dimensions
+ * - Resize observer setup and handling
+ * - Edge cases and error handling
  */
 describe('BarChartComponent', () => {
   let component: BarChartComponent;
@@ -217,6 +220,7 @@ describe('BarChartComponent', () => {
   it('should render ngx-charts-bar-vertical component', () => {
     component.data = [10, 20];
     component.labels = ['A', 'B'];
+    component.view = [800, 600]; // Set view to enable rendering
     component.ngOnChanges({
       data: new SimpleChange(null, component.data, true)
     });
@@ -314,5 +318,169 @@ describe('BarChartComponent', () => {
     component.ngOnChanges(changes);
 
     expect(component['formatChartData']).not.toHaveBeenCalled();
+  });
+
+  /**
+   * Test AfterViewInit lifecycle hook
+   * Verifies that resize observer is set up and initial size is calculated
+   */
+  it('should set up resize observer and calculate initial size on afterViewInit', (done) => {
+    const mockElement = {
+      nativeElement: {
+        getBoundingClientRect: () => ({ width: 800, height: 600 })
+      }
+    };
+    component.chartContainer = mockElement as ElementRef;
+
+    // Mock ResizeObserver
+    const mockResizeObserver = jasmine.createSpy('ResizeObserver');
+    mockResizeObserver.and.returnValue({
+      observe: jasmine.createSpy('observe'),
+      disconnect: jasmine.createSpy('disconnect')
+    });
+    (window as unknown as Record<string, unknown>)['ResizeObserver'] = mockResizeObserver;
+
+    component.ngAfterViewInit();
+
+    // Wait for setTimeout to complete
+    setTimeout(() => {
+      expect(mockResizeObserver).toHaveBeenCalled();
+      expect(component.view).toEqual([800, 600]);
+      done();
+    }, 10);
+  });
+
+  /**
+   * Test view dimensions initialization
+   * Verifies that view property is initially undefined
+   */
+  it('should have undefined view dimensions initially', () => {
+    expect(component.view).toBeUndefined();
+  });
+
+  /**
+   * Test updateChartSize method
+   * Verifies that chart size is calculated correctly based on container dimensions
+   */
+  it('should update chart size based on container dimensions', () => {
+    const mockElement = {
+      nativeElement: {
+        getBoundingClientRect: () => ({ width: 600, height: 450 })
+      }
+    };
+    component.chartContainer = mockElement as ElementRef;
+
+    component['updateChartSize']();
+
+    expect(component.view).toEqual([600, 450]);
+  });
+
+  /**
+   * Test updateChartSize with small height
+   * Verifies that minimum height of 400px is enforced
+   */
+  it('should enforce minimum height of 400px', () => {
+    const mockElement = {
+      nativeElement: {
+        getBoundingClientRect: () => ({ width: 500, height: 200 })
+      }
+    };
+    component.chartContainer = mockElement as ElementRef;
+
+    component['updateChartSize']();
+
+    expect(component.view).toEqual([500, 400]);
+  });
+
+  /**
+   * Test updateChartSize with zero dimensions
+   * Verifies that view is not updated when dimensions are zero
+   */
+  it('should not update view when dimensions are zero', () => {
+    const mockElement = {
+      nativeElement: {
+        getBoundingClientRect: () => ({ width: 0, height: 0 })
+      }
+    };
+    component.chartContainer = mockElement as ElementRef;
+    component.view = [100, 100]; // Set initial value
+
+    component['updateChartSize']();
+
+    expect(component.view).toEqual([100, 100]); // Should remain unchanged
+  });
+
+  /**
+   * Test window resize event handler
+   * Verifies that chart size is updated on window resize
+   */
+  it('should handle window resize events', () => {
+    spyOn(component as unknown as Record<string, () => void>, 'updateChartSize');
+
+    component.onResize();
+
+    expect(component['updateChartSize']).toHaveBeenCalled();
+  });
+
+  /**
+   * Test ngOnDestroy lifecycle hook
+   * Verifies that resize observer is disconnected on component destruction
+   */
+  it('should disconnect resize observer on destroy', () => {
+    const mockDisconnect = jasmine.createSpy('disconnect');
+    component['resizeObserver'] = {
+      observe: jasmine.createSpy('observe'),
+      unobserve: jasmine.createSpy('unobserve'),
+      disconnect: mockDisconnect
+    } as unknown as ResizeObserver;
+
+    component.ngOnDestroy();
+
+    expect(mockDisconnect).toHaveBeenCalled();
+  });
+
+  /**
+   * Test ngOnDestroy without resize observer
+   * Verifies that destroy works when resize observer is not initialized
+   */
+  it('should handle destroy when resize observer is not initialized', () => {
+    component['resizeObserver'] = undefined;
+
+    expect(() => component.ngOnDestroy()).not.toThrow();
+  });
+
+  /**
+   * Test ResizeObserver setup when not available
+   * Verifies graceful handling when ResizeObserver is not supported
+   */
+  it('should handle browsers without ResizeObserver support', (done) => {
+    const originalResizeObserver = (window as unknown as Record<string, unknown>)['ResizeObserver'];
+    delete (window as unknown as Record<string, unknown>)['ResizeObserver'];
+
+    component.ngAfterViewInit();
+
+    setTimeout(() => {
+      expect(component['resizeObserver']).toBeUndefined();
+      (window as unknown as Record<string, unknown>)['ResizeObserver'] = originalResizeObserver;
+      done();
+    }, 10);
+  });
+
+  /**
+   * Test chart rendering with view dimensions
+   * Verifies that ngx-charts receives the view property
+   */
+  it('should render chart with view dimensions when available', () => {
+    component.data = [10, 20];
+    component.labels = ['A', 'B'];
+    component.view = [800, 600];
+    component.ngOnChanges({
+      data: new SimpleChange(null, component.data, true)
+    });
+    fixture.detectChanges();
+
+    const chartElement = fixture.debugElement.query(By.css('ngx-charts-bar-vertical'));
+    expect(chartElement).toBeTruthy();
+    expect(chartElement.nativeElement.getAttribute('ng-reflect-view')).toBeTruthy();
   });
 });

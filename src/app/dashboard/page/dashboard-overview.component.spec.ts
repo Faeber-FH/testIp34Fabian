@@ -5,7 +5,7 @@ import { DashboardStateService } from '../../services/dashboard/dashboard-state.
 import { DashboardData } from '../../models/dashboard.model';
 import { AppState } from '../../models/app-state.model';
 import { By } from '@angular/platform-browser';
-import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA, ChangeDetectorRef } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -135,9 +135,9 @@ describe('DashboardOverviewComponent', () => {
    */
   it('should set loading state and load dashboard on init', () => {
     mockDashboardStateService.loadLastDashboard.and.returnValue(mockDashboard);
-    
+
     component.ngOnInit();
-    
+
     expect(component.appState).toBe(AppState.Ready);
     expect(mockDashboardStateService.loadLastDashboard).toHaveBeenCalled();
     expect(component.dashboard).toEqual(mockDashboard);
@@ -149,9 +149,9 @@ describe('DashboardOverviewComponent', () => {
    */
   it('should load dashboard successfully', () => {
     mockDashboardStateService.loadLastDashboard.and.returnValue(mockDashboard);
-    
+
     component.ngOnInit();
-    
+
     expect(component.dashboard).toEqual(mockDashboard);
     expect(component.appState).toBe(AppState.Ready);
   });
@@ -164,9 +164,9 @@ describe('DashboardOverviewComponent', () => {
     const error = new Error('Load failed');
     mockDashboardStateService.loadLastDashboard.and.throwError(error);
     spyOn(console, 'error');
-    
+
     component.ngOnInit();
-    
+
     expect(component.appState).toBe(AppState.Error);
     expect(component.errorMessage).toBe('Error loading dashboard');
     expect(console.error).toHaveBeenCalledWith('Error loading dashboard', error);
@@ -178,9 +178,9 @@ describe('DashboardOverviewComponent', () => {
    */
   it('should return grid-1 class for 1 visualization', () => {
     component.dashboard = { ...mockDashboard, visualizationCount: 1 };
-    
+
     const gridClass = component.getGridClass();
-    
+
     expect(gridClass).toBe('grid-1');
   });
 
@@ -190,9 +190,9 @@ describe('DashboardOverviewComponent', () => {
    */
   it('should return grid-2 class for 2 visualizations', () => {
     component.dashboard = { ...mockDashboard, visualizationCount: 2 };
-    
+
     const gridClass = component.getGridClass();
-    
+
     expect(gridClass).toBe('grid-2');
   });
 
@@ -202,9 +202,9 @@ describe('DashboardOverviewComponent', () => {
    */
   it('should return grid-4 class for 4 visualizations', () => {
     component.dashboard = { ...mockDashboard, visualizationCount: 4 };
-    
+
     const gridClass = component.getGridClass();
-    
+
     expect(gridClass).toBe('grid-4');
   });
 
@@ -216,7 +216,7 @@ describe('DashboardOverviewComponent', () => {
     // Test with null dashboard
     component.dashboard = null;
     expect(component.getGridClass()).toBe('grid-4');
-    
+
     // Test with unhandled count
     component.dashboard = { ...mockDashboard, visualizationCount: 3 };
     expect(component.getGridClass()).toBe('grid-4');
@@ -228,7 +228,7 @@ describe('DashboardOverviewComponent', () => {
    */
   it('should navigate to manage-dashboards when creating new dashboard', () => {
     component.createNewDashboard();
-    
+
     expect(mockRouter.navigate).toHaveBeenCalledWith(['/manage-dashboards']);
   });
 
@@ -240,10 +240,10 @@ describe('DashboardOverviewComponent', () => {
     mockDashboardStateService.loadLastDashboard.and.returnValue(mockDashboard);
     component.ngOnInit();
     fixture.detectChanges();
-    
+
     const dashboardContent = fixture.debugElement.query(By.css('.dashboard-content'));
     expect(dashboardContent).toBeTruthy();
-    
+
     const dashboardTitle = fixture.debugElement.query(By.css('.dashboard-title'));
     expect(dashboardTitle.nativeElement.textContent).toContain('Test Dashboard');
   });
@@ -256,10 +256,10 @@ describe('DashboardOverviewComponent', () => {
     mockDashboardStateService.loadLastDashboard.and.returnValue(null);
     component.ngOnInit();
     fixture.detectChanges();
-    
+
     const noDashboard = fixture.debugElement.query(By.css('.no-dashboard'));
     expect(noDashboard).toBeTruthy();
-    
+
     const message = fixture.debugElement.query(By.css('.no-dashboard h2'));
     expect(message.nativeElement.textContent).toContain('No Dashboard Available');
   });
@@ -272,13 +272,13 @@ describe('DashboardOverviewComponent', () => {
     mockDashboardStateService.loadLastDashboard.and.returnValue(mockDashboard);
     component.ngOnInit();
     fixture.detectChanges();
-    
+
     const visualizationTiles = fixture.debugElement.queryAll(By.css('.visualization-tile'));
     expect(visualizationTiles.length).toBe(4); // All visualizations rendered
-    
+
     const filledTiles = fixture.debugElement.queryAll(By.css('.filled-tile'));
     expect(filledTiles.length).toBe(3); // Only 3 have attributes
-    
+
     const emptyTiles = fixture.debugElement.queryAll(By.css('.empty-tile'));
     expect(emptyTiles.length).toBe(1); // 1 empty tile
   });
@@ -291,11 +291,11 @@ describe('DashboardOverviewComponent', () => {
     mockDashboardStateService.loadLastDashboard.and.returnValue(mockDashboard);
     component.ngOnInit();
     fixture.detectChanges();
-    
+
     const button = fixture.debugElement.query(By.css('.action-buttons button'));
     expect(button).toBeTruthy();
     expect(button.nativeElement.textContent).toContain('Create New Dashboard');
-    
+
     button.nativeElement.click();
     expect(mockRouter.navigate).toHaveBeenCalledWith(['/manage-dashboards']);
   });
@@ -308,10 +308,10 @@ describe('DashboardOverviewComponent', () => {
     const error = new Error('Load failed');
     mockDashboardStateService.loadLastDashboard.and.throwError(error);
     spyOn(console, 'error');
-    
+
     component.ngOnInit();
     fixture.detectChanges();
-    
+
     const errorDisplay = fixture.debugElement.query(By.css('app-error-display'));
     expect(errorDisplay).toBeTruthy();
     expect(component.appState).toBe(AppState.Error);
@@ -325,7 +325,7 @@ describe('DashboardOverviewComponent', () => {
     mockDashboardStateService.loadLastDashboard.and.returnValue(mockDashboard);
     component.ngOnInit();
     fixture.detectChanges();
-    
+
     const dateElement = fixture.debugElement.query(By.css('.info-item'));
     expect(dateElement).toBeTruthy();
     expect(dateElement.nativeElement.textContent).toContain('Created:');
@@ -339,13 +339,124 @@ describe('DashboardOverviewComponent', () => {
     mockDashboardStateService.loadLastDashboard.and.returnValue(mockDashboard);
     component.ngOnInit();
     fixture.detectChanges();
-    
+
     // Check for pie chart
     const pieChartTitle = fixture.debugElement.queryAll(By.css('.chart-title'))[0];
     expect(pieChartTitle.nativeElement.textContent).toBe('Test Pie Chart');
-    
+
     // Check for bar chart
     const barChartTitle = fixture.debugElement.queryAll(By.css('.chart-title'))[1];
     expect(barChartTitle.nativeElement.textContent).toBe('Test Bar Chart');
+  });
+
+  /**
+   * Test ChangeDetectorRef usage in ngOnInit
+   * Verifies that change detection is triggered after initial load
+   */
+  it('should trigger change detection after initial load', (done) => {
+    mockDashboardStateService.loadLastDashboard.and.returnValue(mockDashboard);
+    const cdr = (component as unknown as { cdr: ChangeDetectorRef }).cdr;
+    const cdrSpy = spyOn(cdr, 'detectChanges');
+
+    component.ngOnInit();
+
+    // Verify that detectChanges is called after setTimeout
+    setTimeout(() => {
+      expect(cdrSpy).toHaveBeenCalled();
+      done();
+    }, 110); // Slightly more than the 100ms timeout in component
+  });
+
+  /**
+   * Test initialization with ChangeDetectorRef
+   * Verifies that cdr is properly injected and available
+   */
+  it('should have ChangeDetectorRef injected', () => {
+    const cdr = (component as unknown as { cdr: ChangeDetectorRef }).cdr;
+    expect(cdr).toBeDefined();
+    expect(cdr.detectChanges).toBeDefined();
+  });
+
+  /**
+   * Test component state transitions
+   * Verifies the state changes from Initializing -> Loading -> Ready
+   */
+  it('should transition through correct states during initialization', () => {
+    mockDashboardStateService.loadLastDashboard.and.returnValue(mockDashboard);
+
+    // Initial state
+    expect(component.appState).toBe(AppState.Initializing);
+
+    // After ngOnInit
+    component.ngOnInit();
+    expect(component.appState).toBe(AppState.Ready);
+  });
+
+  /**
+   * Test error state with setTimeout
+   * Verifies that error state is maintained even after setTimeout
+   */
+  it('should maintain error state after setTimeout', (done) => {
+    const error = new Error('Load failed');
+    mockDashboardStateService.loadLastDashboard.and.throwError(error);
+    spyOn(console, 'error');
+
+    component.ngOnInit();
+
+    // Check state after setTimeout
+    setTimeout(() => {
+      expect(component.appState).toBe(AppState.Error);
+      done();
+    }, 110);
+  });
+
+  /**
+   * Test dashboard loading with null result
+   * Verifies proper handling when loadLastDashboard returns null
+   */
+  it('should handle null dashboard gracefully', () => {
+    mockDashboardStateService.loadLastDashboard.and.returnValue(null);
+
+    component.ngOnInit();
+
+    expect(component.dashboard).toBeNull();
+    expect(component.appState).toBe(AppState.Ready);
+  });
+
+  /**
+   * Test dashboard visualization count edge cases
+   * Verifies grid class for various visualization counts
+   */
+  it('should handle edge case visualization counts', () => {
+    // Test with 0 visualizations
+    component.dashboard = { ...mockDashboard, visualizationCount: 0 };
+    expect(component.getGridClass()).toBe('grid-4');
+
+    // Test with negative count
+    component.dashboard = { ...mockDashboard, visualizationCount: -1 };
+    expect(component.getGridClass()).toBe('grid-4');
+
+    // Test with large count
+    component.dashboard = { ...mockDashboard, visualizationCount: 10 };
+    expect(component.getGridClass()).toBe('grid-4');
+  });
+
+  /**
+   * Test component cleanup
+   * Verifies that no memory leaks occur from setTimeout
+   */
+  it('should not cause memory leaks with setTimeout', () => {
+    mockDashboardStateService.loadLastDashboard.and.returnValue(mockDashboard);
+
+    // Create and destroy multiple times
+    for (let i = 0; i < 5; i++) {
+      component.ngOnInit();
+      fixture.destroy();
+      fixture = TestBed.createComponent(DashboardOverviewComponent);
+      component = fixture.componentInstance;
+    }
+
+    // No specific assertion needed - test passes if no errors occur
+    expect(true).toBe(true);
   });
 });

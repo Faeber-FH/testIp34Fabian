@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
@@ -36,6 +36,7 @@ export class DashboardOverviewComponent implements OnInit {
 
   private readonly dashboardStateService = inject(DashboardStateService);
   private readonly router = inject(Router);
+  private readonly cdr = inject(ChangeDetectorRef);
 
   appState = AppState.Initializing;
   dashboard: DashboardData | null = null;
@@ -47,6 +48,11 @@ export class DashboardOverviewComponent implements OnInit {
   ngOnInit(): void {
     this.appState = AppState.Loading;
     this.loadLastDashboard();
+    
+    // Force change detection after view stabilizes
+    setTimeout(() => {
+      this.cdr.detectChanges();
+    }, 100);
   }
 
   /**

@@ -1,5 +1,6 @@
-<div class="pie-chart-container">
+<div class="pie-chart-container" #chartContainer>
   <ngx-charts-pie-chart
+    *ngIf="view"
     [scheme]="colorScheme"
     [results]="chartData"
     [gradient]="gradient"
@@ -8,6 +9,7 @@
     [labels]="showLabels"
     [doughnut]="isDoughnut"
     [animations]="true"
+    [view]="view"
     (select)="onSelect($event)"
     (activate)="onActivate($event)"
     (deactivate)="onDeactivate($event)"

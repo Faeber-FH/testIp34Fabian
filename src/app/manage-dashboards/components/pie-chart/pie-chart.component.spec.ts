@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { SimpleChange, DebugElement } from '@angular/core';
+import { SimpleChange, DebugElement, ElementRef } from '@angular/core';
 import { PieChartComponent } from './pie-chart.component';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
@@ -15,6 +15,8 @@ import { standardColorScheme } from '../../../models/color-scheme.model';
  * - Input validation and error handling
  * - Event handling (select, activate, deactivate)
  * - Chart configuration and rendering
+ * - Resize observer setup and handling
+ * - Edge cases and error handling
  */
 describe('PieChartComponent', () => {
   let component: PieChartComponent;
@@ -191,6 +193,13 @@ describe('PieChartComponent', () => {
    * Verifies that the ngx-charts-pie-chart component is rendered
    */
   it('should render pie chart element', () => {
+    component.data = [50, 50];
+    component.labels = ['Part 1', 'Part 2'];
+    component.view = [600, 400]; // Set view to enable rendering
+    component.ngOnChanges({
+      data: new SimpleChange(null, component.data, true),
+      labels: new SimpleChange(null, component.labels, true)
+    });
     fixture.detectChanges();
     chartElement = fixture.debugElement.query(By.css('ngx-charts-pie-chart'));
 
@@ -204,6 +213,7 @@ describe('PieChartComponent', () => {
   it('should bind chart configuration properties correctly', () => {
     component.data = [25, 75];
     component.labels = ['Part A', 'Part B'];
+    component.view = [600, 400]; // Set view to enable rendering
     component.ngOnChanges({
       data: new SimpleChange(null, component.data, true),
       labels: new SimpleChange(null, component.labels, true)
@@ -212,6 +222,7 @@ describe('PieChartComponent', () => {
 
     chartElement = fixture.debugElement.query(By.css('ngx-charts-pie-chart'));
 
+    expect(chartElement).toBeTruthy();
     expect(chartElement.componentInstance.scheme).toEqual(component.colorScheme);
     expect(chartElement.componentInstance.gradient).toBe(component.gradient);
     expect(chartElement.componentInstance.legend).toBe(component.showLegend);
@@ -259,5 +270,189 @@ describe('PieChartComponent', () => {
     expect(component.chartData.length).toBe(100);
     expect(component.chartData[0]).toEqual({ name: 'Label1', value: 1 });
     expect(component.chartData[99]).toEqual({ name: 'Label100', value: 100 });
+  });
+
+  /**
+   * Test AfterViewInit lifecycle hook
+   * Verifies that resize observer is set up and initial size is calculated
+   */
+  it('should set up resize observer and calculate initial size on afterViewInit', (done) => {
+    const mockElement = {
+      nativeElement: {
+        getBoundingClientRect: () => ({ width: 700, height: 500 })
+      }
+    };
+    component.chartContainer = mockElement as ElementRef;
+
+    // Mock ResizeObserver
+    const mockResizeObserver = jasmine.createSpy('ResizeObserver');
+    mockResizeObserver.and.returnValue({
+      observe: jasmine.createSpy('observe'),
+      disconnect: jasmine.createSpy('disconnect')
+    });
+    (window as unknown as Record<string, unknown>)['ResizeObserver'] = mockResizeObserver;
+
+    component.ngAfterViewInit();
+
+    // Wait for setTimeout to complete
+    setTimeout(() => {
+      expect(mockResizeObserver).toHaveBeenCalled();
+      expect(component.view).toEqual([700, 500]);
+      done();
+    }, 10);
+  });
+
+  /**
+   * Test view dimensions initialization
+   * Verifies that view property is initially undefined
+   */
+  it('should have undefined view dimensions initially', () => {
+    expect(component.view).toBeUndefined();
+  });
+
+  /**
+   * Test updateChartSize method
+   * Verifies that chart size is calculated correctly based on container dimensions
+   */
+  it('should update chart size based on container dimensions', () => {
+    const mockElement = {
+      nativeElement: {
+        getBoundingClientRect: () => ({ width: 550, height: 480 })
+      }
+    };
+    component.chartContainer = mockElement as ElementRef;
+
+    component['updateChartSize']();
+
+    expect(component.view).toEqual([550, 480]);
+  });
+
+  /**
+   * Test updateChartSize with small height
+   * Verifies that minimum height of 400px is enforced
+   */
+  it('should enforce minimum height of 400px', () => {
+    const mockElement = {
+      nativeElement: {
+        getBoundingClientRect: () => ({ width: 600, height: 300 })
+      }
+    };
+    component.chartContainer = mockElement as ElementRef;
+
+    component['updateChartSize']();
+
+    expect(component.view).toEqual([600, 400]);
+  });
+
+  /**
+   * Test updateChartSize with zero dimensions
+   * Verifies that view is not updated when dimensions are zero
+   */
+  it('should not update view when dimensions are zero', () => {
+    const mockElement = {
+      nativeElement: {
+        getBoundingClientRect: () => ({ width: 0, height: 0 })
+      }
+    };
+    component.chartContainer = mockElement as ElementRef;
+    component.view = [200, 200]; // Set initial value
+
+    component['updateChartSize']();
+
+    expect(component.view).toEqual([200, 200]); // Should remain unchanged
+  });
+
+  /**
+   * Test window resize event handler
+   * Verifies that chart size is updated on window resize
+   */
+  it('should handle window resize events', () => {
+    spyOn(component as unknown as Record<string, () => void>, 'updateChartSize');
+
+    component.onResize();
+
+    expect(component['updateChartSize']).toHaveBeenCalled();
+  });
+
+  /**
+   * Test ngOnDestroy lifecycle hook
+   * Verifies that resize observer is disconnected on component destruction
+   */
+  it('should disconnect resize observer on destroy', () => {
+    const mockDisconnect = jasmine.createSpy('disconnect');
+    component['resizeObserver'] = {
+      observe: jasmine.createSpy('observe'),
+      unobserve: jasmine.createSpy('unobserve'),
+      disconnect: mockDisconnect
+    } as unknown as ResizeObserver;
+
+    component.ngOnDestroy();
+
+    expect(mockDisconnect).toHaveBeenCalled();
+  });
+
+  /**
+   * Test ngOnDestroy without resize observer
+   * Verifies that destroy works when resize observer is not initialized
+   */
+  it('should handle destroy when resize observer is not initialized', () => {
+    component['resizeObserver'] = undefined;
+
+    expect(() => component.ngOnDestroy()).not.toThrow();
+  });
+
+  /**
+   * Test ResizeObserver setup when not available
+   * Verifies graceful handling when ResizeObserver is not supported
+   */
+  it('should handle browsers without ResizeObserver support', (done) => {
+    const originalResizeObserver = (window as unknown as Record<string, unknown>)['ResizeObserver'];
+    delete (window as unknown as Record<string, unknown>)['ResizeObserver'];
+
+    component.ngAfterViewInit();
+
+    setTimeout(() => {
+      expect(component['resizeObserver']).toBeUndefined();
+      (window as unknown as Record<string, unknown>)['ResizeObserver'] = originalResizeObserver;
+      done();
+    }, 10);
+  });
+
+  /**
+   * Test chart rendering with view dimensions
+   * Verifies that ngx-charts receives the view property
+   */
+  it('should render chart with view dimensions when available', () => {
+    component.data = [25, 75];
+    component.labels = ['Part A', 'Part B'];
+    component.view = [700, 500];
+    component.ngOnChanges({
+      data: new SimpleChange(null, component.data, true),
+      labels: new SimpleChange(null, component.labels, true)
+    });
+    fixture.detectChanges();
+
+    chartElement = fixture.debugElement.query(By.css('ngx-charts-pie-chart'));
+    expect(chartElement).toBeTruthy();
+    // View should be passed to the chart component
+    expect(chartElement.nativeElement.getAttribute('ng-reflect-view')).toBeTruthy();
+  });
+
+  /**
+   * Test chart not rendering when view is undefined
+   * Verifies that chart is hidden when dimensions are not available
+   */
+  it('should not render chart when view is undefined', () => {
+    component.data = [50, 50];
+    component.labels = ['Half', 'Half'];
+    component.view = undefined;
+    component.ngOnChanges({
+      data: new SimpleChange(null, component.data, true),
+      labels: new SimpleChange(null, component.labels, true)
+    });
+    fixture.detectChanges();
+
+    chartElement = fixture.debugElement.query(By.css('ngx-charts-pie-chart'));
+    expect(chartElement).toBeFalsy();
   });
 });
