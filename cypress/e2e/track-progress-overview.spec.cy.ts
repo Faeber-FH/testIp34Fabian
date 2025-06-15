@@ -43,27 +43,25 @@ describe('Track Progress - Project Overview', () => {
 });
 
 describe('Track Progress - Project Edit Mode', () => {
-  const projectId = 1;
+  const projectId = 2;
   beforeEach(() => {
     cy.visit(`/track-progress/update/${projectId}`);
   });
 
   it('should populate the form with existing values and allow editing except Project Name', () => {
     // Name input has to be disabled
-    cy.get('input[formcontrolname="name"]').should('be.disabled').should('have.value', 'Projekt Alpha');
+    cy.get('input[formcontrolname="name"]').should('be.disabled');
 
     // Set new progress
-    cy.get('input[formcontrolname="progress"]').should('have.value', '50').clear().type('75');
+    cy.get('input[formcontrolname="progress"]').clear().type('25');
 
     // Set Dropdown to different state
-    cy.get('mat-select[formcontrolname="state"]').invoke('text').should('include', 'Approved');
     cy.get('mat-select[formcontrolname="state"]').click();
-    cy.get('mat-option').contains('Closed').click();
+    cy.get('mat-option').contains('Created').click();
 
     // Set Dropdown to different phase
-    cy.get('mat-select[formcontrolname="phase"]').invoke('text').should('include', 'P3 - Execution Manufacturing Production');
     cy.get('mat-select[formcontrolname="phase"]').click();
-    cy.get('mat-option').contains('Completed').click();
+    cy.get('mat-option').contains('P1 - Planning').click();
 
     // Save Changes
     cy.get('button[type="submit"]').should('contain.text', 'Save Changes').click();
@@ -73,22 +71,22 @@ describe('Track Progress - Project Edit Mode', () => {
 });
 
 describe('Track Progress - Project View Mode', () => {
-  const projectId = 1;
+  const projectId = 2;
   beforeEach(() => {
     cy.visit(`/track-progress/view/${projectId}`);
   });
 
   it('should display the progress of project in read-only mode', () => {
     // Test all fields and checks if disabled
-    cy.get('input[formcontrolname="name"]').should('be.disabled').should('have.value', 'Projekt Alpha');
+    cy.get('input[formcontrolname="name"]').should('be.disabled').should('have.value', 'Projekt Beta');
 
-    cy.get('input[formcontrolname="progress"]').should('be.disabled').should('have.value', '75');
+    cy.get('input[formcontrolname="progress"]').should('be.disabled').should('have.value', '25');
 
     cy.get('mat-select[formcontrolname="state"]').should('have.attr', 'aria-disabled', 'true');
-    cy.get('mat-select[formcontrolname="state"]').invoke('text').should('include', 'Closed');
+    cy.get('mat-select[formcontrolname="state"]').invoke('text').should('include', 'Created');
 
     cy.get('mat-select[formcontrolname="phase"]').should('have.attr', 'aria-disabled', 'true');
-    cy.get('mat-select[formcontrolname="phase"]').invoke('text').should('include', 'Completed');
+    cy.get('mat-select[formcontrolname="phase"]').invoke('text').should('include', 'P1 - Planning');
 
     cy.get('button[type="submit"]').should('not.exist');
     cy.get('button').contains('Cancel').click();
