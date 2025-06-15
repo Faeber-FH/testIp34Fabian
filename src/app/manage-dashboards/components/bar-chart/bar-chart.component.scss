@@ -1,0 +1,21 @@
+.bar-chart-container {
+  width: 100%;
+  height: auto;
+  min-height: 450px;
+  display: flex;
+  flex-direction: column;
+
+  ::ng-deep {
+    .x.axis .tick text {
+      font-size: 13px !important;
+      font-weight: 500 !important;
+      transform: rotate(-60deg);
+      text-anchor: end !important;
+    }
+
+    .y.axis .tick text {
+      font-size: 13px !important;
+      font-weight: 500 !important;
+    }
+  }
+}

@@ -111,7 +111,7 @@ describe('SidebarComponent', () => {
    * Verifies all expected route names are present in the routes array.
    */
   it('should have all expected navigation routes', () => {
-    const expectedRoutes = ['Dashboard', 'Manage Data', 'Manage Visualizations', 'Track Progress', 'Permissions'];
+    const expectedRoutes = ['Dashboard', 'Manage Data', 'Manage Dashboards', 'Track Progress', 'Permissions'];
     const routes = (component as unknown as { routes: Route[] }).routes;
     const actualRouteNames = routes.map((route: Route) => route.name);
     

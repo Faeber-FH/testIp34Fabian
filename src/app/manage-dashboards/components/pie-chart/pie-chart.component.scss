@@ -1,0 +1,14 @@
+.pie-chart-container {
+  width: 100%;
+  height: auto;
+  min-height: 450px;
+  display: flex;
+  flex-direction: column;
+
+  ::ng-deep {
+    .pie-label {
+      font-size: 13px !important; // important to override the default font size
+      font-weight: 500 !important; // important to override the default font weight
+    }
+  }
+}
