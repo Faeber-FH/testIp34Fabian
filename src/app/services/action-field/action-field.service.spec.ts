@@ -68,6 +68,7 @@ describe('ActionFieldService', () => {
     });
 
     const req = httpMock.expectOne(baseUrl);
+
     expect(req.request.method).toBe('GET');
     req.flush(dummyActionFields);
   });
@@ -84,6 +85,7 @@ describe('ActionFieldService', () => {
     });
 
     const req = httpMock.expectOne(baseUrl + '/1');
+
     expect(req.request.method).toBe('GET');
     req.flush(dummyActionField);
   });
@@ -100,6 +102,7 @@ describe('ActionFieldService', () => {
     });
 
     const req = httpMock.expectOne(baseUrl);
+
     expect(req.request.method).toBe('POST');
     expect(req.request.body).toEqual(newActionField);
     req.flush(newActionField);
@@ -117,6 +120,7 @@ describe('ActionFieldService', () => {
     });
 
     const req = httpMock.expectOne(baseUrl + '/' + idToDelete);
+
     expect(req.request.method).toBe('DELETE');
     expect(req.request.body).toBeNull();
     req.flush(null);
@@ -135,6 +139,7 @@ describe('ActionFieldService', () => {
     });
 
     const req = httpMock.expectOne(baseUrl + '/' + updatedActionField.idActionField);
+    
     expect(req.request.method).toBe('PUT');
     expect(req.request.body).toEqual(updatedActionField);
     req.flush(updatedActionField);

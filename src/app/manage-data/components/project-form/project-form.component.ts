@@ -36,6 +36,9 @@ import { forkJoin, EMPTY, catchError, Subject, takeUntil } from 'rxjs';
 import { ErrorDisplayComponent } from '../../../error-handling/error-display/error-display.component';
 import { noWhitespaceValidator } from '../../../utils/no-whitespace-validator';
 
+/**
+ * Date format for the project form.
+ */
 const MY_DATE_FORMAT = {
   parse: {
     dateInput: 'DD.MM.YYYY',

@@ -6,7 +6,7 @@ import { NO_ERRORS_SCHEMA } from '@angular/core';
 
 /**
  * Test suite for ChooseDataScreenComponent
- * 
+ *
  * Tests the functionality of the data type selection screen including:
  * - Component initialization
  * - Card rendering for each data type
@@ -50,6 +50,7 @@ describe('ChooseDataScreenComponent', () => {
    */
   it('should render a card for each item in the cards array', () => {
     const cards = fixture.debugElement.queryAll(By.css('.card'));
+
     expect(cards.length).toBe(component.cards.length);
   });
 
@@ -61,9 +62,9 @@ describe('ChooseDataScreenComponent', () => {
   it('should navigate to the correct route on card click', () => {
     const testCard = component.cards[2]; // Project card
     const expectedRoute = ['/manage-data', testCard.title.toLowerCase().replace(' ', '-'), 'add'];
-    
+
     component.goTo(testCard);
-    
+
     expect(routerSpy.navigate).toHaveBeenCalledWith(expectedRoute);
   });
 
@@ -74,9 +75,9 @@ describe('ChooseDataScreenComponent', () => {
   it('should format multi-word titles correctly in routes', () => {
     const actionFieldCard = component.cards[0]; // Action Field
     const expectedRoute = ['/manage-data', 'action-field', 'add'];
-    
+
     component.goTo(actionFieldCard);
-    
+
     expect(routerSpy.navigate).toHaveBeenCalledWith(expectedRoute);
   });
 
@@ -86,6 +87,7 @@ describe('ChooseDataScreenComponent', () => {
    */
   it('should navigate to /manage-data on onCancel()', () => {
     component.onCancel();
+
     expect(routerSpy.navigate).toHaveBeenCalledWith(['/manage-data']);
   });
 
@@ -99,6 +101,7 @@ describe('ChooseDataScreenComponent', () => {
       key: 'Escape'
     });
     document.dispatchEvent(event);
-    expect(cancelSpy).toHaveBeenCalled();
+
+    expect(cancelSpy).toHaveBeenCalledWith();
   });
 });

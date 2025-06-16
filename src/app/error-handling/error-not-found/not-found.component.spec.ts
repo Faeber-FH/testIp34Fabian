@@ -72,6 +72,7 @@ describe('NotFoundComponent', () => {
    */
   it('should have not-found-container element', () => {
     const container = debugElement.query(By.css('.not-found-container'));
+
     expect(container).toBeTruthy();
   });
 
@@ -81,6 +82,7 @@ describe('NotFoundComponent', () => {
    */
   it('should display 404 heading', () => {
     const heading = debugElement.query(By.css('h1'));
+
     expect(heading).toBeTruthy();
     expect(heading.nativeElement.textContent).toContain('404 - Page not found');
   });
@@ -91,6 +93,7 @@ describe('NotFoundComponent', () => {
    */
   it('should display error message', () => {
     const paragraph = debugElement.query(By.css('p'));
+
     expect(paragraph).toBeTruthy();
     expect(paragraph.nativeElement.textContent).toContain('The requested page does not exist.');
   });
@@ -101,6 +104,7 @@ describe('NotFoundComponent', () => {
    */
   it('should have a button to go to homepage', () => {
     const button = debugElement.query(By.css('button[mat-raised-button]'));
+
     expect(button).toBeTruthy();
     expect(button.nativeElement.textContent).toContain('Go to Homepage');
   });
@@ -111,6 +115,7 @@ describe('NotFoundComponent', () => {
    */
   it('should have routerLink to root on button', () => {
     const button = debugElement.query(By.css('button[routerLink="/"]'));
+
     expect(button).toBeTruthy();
     expect(button.nativeElement.getAttribute('routerLink')).toBe('/');
   });
@@ -121,6 +126,7 @@ describe('NotFoundComponent', () => {
    */
   it('should render Material button correctly', () => {
     const matButton = debugElement.query(By.css('button[mat-raised-button]'));
+
     expect(matButton).toBeTruthy();
     expect(matButton.nativeElement.classList.contains('mat-mdc-raised-button')).toBeTruthy();
   });
@@ -138,7 +144,8 @@ describe('NotFoundComponent', () => {
 
     await fixture.whenStable();
     
-    expect(router.navigateByUrl).toHaveBeenCalled();
+    // Ensure navigation to root URL occurred
+    expect(router.navigateByUrl).toHaveBeenCalledWith('/');
   });
 
   /**
@@ -184,6 +191,7 @@ describe('NotFoundComponent', () => {
    */
   it('should integrate template correctly', () => {
     const compiled = fixture.debugElement.nativeElement;
+
     expect(compiled.querySelector('.not-found-container')).toBeTruthy();
     expect(compiled.textContent).toContain('404 - Page not found');
     expect(compiled.textContent).toContain('The requested page does not exist.');
@@ -226,6 +234,7 @@ describe('NotFoundComponent', () => {
     expect(component).toBeTruthy();
     
     const container = debugElement.query(By.css('.not-found-container'));
+    
     expect(container).toBeTruthy();
     
     // All static content should be present

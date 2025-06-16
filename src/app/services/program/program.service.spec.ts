@@ -68,6 +68,7 @@ describe('ProgramService', () => {
     });
 
     const req = httpMock.expectOne(baseUrl);
+
     expect(req.request.method).toBe('GET');
     req.flush(dummyPrograms);
   });
@@ -84,6 +85,7 @@ describe('ProgramService', () => {
     });
 
     const req = httpMock.expectOne(baseUrl + '/1');
+
     expect(req.request.method).toBe('GET');
     req.flush(dummyProgram);
   });
@@ -100,6 +102,7 @@ describe('ProgramService', () => {
     });
 
     const req = httpMock.expectOne(baseUrl);
+
     expect(req.request.method).toBe('POST');
     expect(req.request.body).toEqual(newProgram);
     req.flush(newProgram);
@@ -117,6 +120,7 @@ describe('ProgramService', () => {
     });
 
     const req = httpMock.expectOne(baseUrl + '/' + idToDelete);
+
     expect(req.request.method).toBe('DELETE');
     expect(req.request.body).toBeNull();
     req.flush(null);
@@ -134,6 +138,7 @@ describe('ProgramService', () => {
     });
 
     const req = httpMock.expectOne(baseUrl + '/' + updatedProgram.idProgram);
+    
     expect(req.request.method).toBe('PUT');
     expect(req.request.body).toEqual(updatedProgram);
     req.flush(updatedProgram);

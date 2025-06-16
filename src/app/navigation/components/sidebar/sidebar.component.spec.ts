@@ -52,6 +52,7 @@ describe('SidebarComponent', () => {
    */
   it('should display the logo image', () => {
     const imgEl = fixture.debugElement.query(By.css('img'));
+
     expect(imgEl).toBeTruthy();
     expect(imgEl.attributes['src']).toBe('assets/psi.png');
     expect(imgEl.attributes['alt']).toBe('Logo');
@@ -64,7 +65,7 @@ describe('SidebarComponent', () => {
   it('should display icons for each route', () => {
     const icons = fixture.debugElement.queryAll(By.css('mat-icon'));
     const routes = (component as unknown as { routes: Route[] }).routes;
-    
+
     expect(icons.length).toBe(routes.length);
     icons.forEach((icon, index) => {
       expect(icon.nativeElement.textContent.trim()).toBe(routes[index].icon);
@@ -78,6 +79,7 @@ describe('SidebarComponent', () => {
   it('should render all route items', () => {
     const items = fixture.debugElement.queryAll(By.css('a[mat-list-item]'));
     const routes = (component as unknown as { routes: Route[] }).routes;
+
     expect(items.length).toBe(routes.length);
 
     items.forEach((el, index) => {
@@ -103,6 +105,7 @@ describe('SidebarComponent', () => {
    */
   it('should have 5 navigation routes', () => {
     const routes = (component as unknown as { routes: Route[] }).routes;
+
     expect(routes.length).toBe(5);
   });
 
@@ -114,7 +117,7 @@ describe('SidebarComponent', () => {
     const expectedRoutes = ['Dashboard', 'Manage Data', 'Manage Dashboards', 'Track Progress', 'Permissions'];
     const routes = (component as unknown as { routes: Route[] }).routes;
     const actualRouteNames = routes.map((route: Route) => route.name);
-    
+
     expectedRoutes.forEach(expectedRoute => {
       expect(actualRouteNames).toContain(expectedRoute);
     });
@@ -127,9 +130,10 @@ describe('SidebarComponent', () => {
   it('should display the correct icons for each route', () => {
     const items = fixture.debugElement.queryAll(By.css('a.nav-item'));
     const routes = (component as unknown as { routes: Route[] }).routes;
-    
+
     items.forEach((el, index) => {
       const iconEl = el.query(By.css('mat-icon.nav-icon'));
+      
       expect(iconEl).toBeTruthy();
       expect(iconEl.nativeElement.textContent.trim()).toBe(routes[index].icon);
     });

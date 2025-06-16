@@ -72,6 +72,7 @@ describe('ErrorDisplayComponent', () => {
     fixture.detectChanges();
 
     const errorMessageElement = debugElement.query(By.css('.error-message'));
+
     expect(errorMessageElement.nativeElement.textContent).toContain(testMessage);
   });
 
@@ -81,6 +82,7 @@ describe('ErrorDisplayComponent', () => {
    */
   it('should display error icon with correct color', () => {
     const errorIcon = debugElement.query(By.css('.error-icon'));
+
     expect(errorIcon).toBeTruthy();
     expect(errorIcon.nativeElement.getAttribute('color')).toBe('warn');
     expect(errorIcon.nativeElement.textContent).toContain('error_outline');
@@ -92,6 +94,7 @@ describe('ErrorDisplayComponent', () => {
    */
   it('should display error title', () => {
     const errorTitle = debugElement.query(By.css('.error-title'));
+
     expect(errorTitle.nativeElement.textContent).toContain('Something went wrong');
   });
 
@@ -104,6 +107,7 @@ describe('ErrorDisplayComponent', () => {
     fixture.detectChanges();
 
     const backButton = debugElement.query(By.css('button[mat-raised-button]'));
+
     expect(backButton).toBeTruthy();
     expect(backButton.nativeElement.textContent).toContain('Go Back');
   });
@@ -117,6 +121,7 @@ describe('ErrorDisplayComponent', () => {
     fixture.detectChanges();
 
     const errorActions = debugElement.query(By.css('.error-actions'));
+
     expect(errorActions).toBeFalsy();
   });
 
@@ -153,15 +158,19 @@ describe('ErrorDisplayComponent', () => {
    */
   it('should have correct component structure', () => {
     const errorContainer = debugElement.query(By.css('.error-container'));
+
     expect(errorContainer).toBeTruthy();
 
     const errorCard = debugElement.query(By.css('.error-card'));
+
     expect(errorCard).toBeTruthy();
 
     const errorContent = debugElement.query(By.css('.error-content'));
+
     expect(errorContent).toBeTruthy();
 
     const errorDetails = debugElement.query(By.css('.error-details'));
+
     expect(errorDetails).toBeTruthy();
   });
 
@@ -171,15 +180,19 @@ describe('ErrorDisplayComponent', () => {
    */
   it('should render Material components correctly', () => {
     const matCard = debugElement.query(By.css('mat-card'));
+
     expect(matCard).toBeTruthy();
 
     const matCardContent = debugElement.query(By.css('mat-card-content'));
+
     expect(matCardContent).toBeTruthy();
 
     const matIcon = debugElement.query(By.css('mat-icon'));
+
     expect(matIcon).toBeTruthy();
 
     const matButton = debugElement.query(By.css('button[mat-raised-button]'));
+
     expect(matButton).toBeTruthy();
   });
 
@@ -189,6 +202,7 @@ describe('ErrorDisplayComponent', () => {
    */
   it('should display arrow_back icon in back button', () => {
     const backButtonIcon = debugElement.query(By.css('button mat-icon'));
+    
     expect(backButtonIcon).toBeTruthy();
     expect(backButtonIcon.nativeElement.textContent).toContain('arrow_back');
   });
@@ -202,6 +216,7 @@ describe('ErrorDisplayComponent', () => {
     fixture.detectChanges();
 
     const errorMessageElement = debugElement.query(By.css('.error-message'));
+
     expect(errorMessageElement.nativeElement.textContent).toBe('');
   });
 
@@ -215,6 +230,7 @@ describe('ErrorDisplayComponent', () => {
     fixture.detectChanges();
 
     const errorMessageElement = debugElement.query(By.css('.error-message'));
+
     expect(errorMessageElement.nativeElement.textContent).toBe(longMessage);
   });
 

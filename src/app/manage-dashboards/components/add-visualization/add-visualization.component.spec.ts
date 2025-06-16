@@ -193,6 +193,9 @@ describe('AddVisualizationComponent', () => {
     }
   ];
 
+  // Helper interface for accessing the private resetAllVisualizations method in tests
+  interface ComponentWithReset { resetAllVisualizations: jasmine.Spy }
+
   /**
    * Set up the test environment before each test
    * Creates the component and configures the testing module
@@ -502,7 +505,7 @@ describe('AddVisualizationComponent', () => {
 
     component.onCancel();
 
-    expect(component.cancelVisualization.emit).toHaveBeenCalled();
+    expect(component.cancelVisualization.emit).toHaveBeenCalledWith();
   });
 
   /**
@@ -555,6 +558,7 @@ describe('AddVisualizationComponent', () => {
     expect(component.hasData).toBe(false);
 
     const noDataElement = compiled.query(By.css('.no-data-card'));
+
     expect(noDataElement).toBeTruthy();
     expect(noDataElement.nativeElement.textContent).toContain('No Projects Available');
   });
@@ -571,10 +575,12 @@ describe('AddVisualizationComponent', () => {
     expect(component.getWorkItemLabelIndefinite()).toBe('a task');
 
     component.title = 'Deferred Topic Overview';
+
     expect(component.getWorkItemLabel()).toBe('Deferred Topics');
     expect(component.getWorkItemLabelIndefinite()).toBe('a deferred topic');
 
     component.title = 'Initiative Dashboard';
+
     expect(component.getWorkItemLabel()).toBe('Initiatives');
     expect(component.getWorkItemLabelIndefinite()).toBe('an initiative');
   });
@@ -603,6 +609,7 @@ describe('AddVisualizationComponent', () => {
 
     // Initially no button (no attribute selected)
     let addButton = compiled.query(By.css('.add-visualization-button'));
+
     expect(addButton).toBeFalsy();
 
     // Select attribute
@@ -613,6 +620,7 @@ describe('AddVisualizationComponent', () => {
 
     // Now button should be visible
     addButton = compiled.query(By.css('.add-visualization-button'));
+
     expect(addButton).toBeTruthy();
   });
 
@@ -634,6 +642,7 @@ describe('AddVisualizationComponent', () => {
     fixture.detectChanges();
 
     const loadingElement = compiled.query(By.css('.loading-container'));
+
     expect(loadingElement).toBeTruthy();
     expect(loadingElement.nativeElement.textContent).toContain('Generating visualization...');
   });
@@ -650,8 +659,8 @@ describe('AddVisualizationComponent', () => {
 
     component.ngOnDestroy();
 
-    expect(component['destroy$'].next).toHaveBeenCalled();
-    expect(component['destroy$'].complete).toHaveBeenCalled();
+    expect(component['destroy$'].next).toHaveBeenCalledWith();
+    expect(component['destroy$'].complete).toHaveBeenCalledWith();
   });
 
   /**
@@ -669,6 +678,433 @@ describe('AddVisualizationComponent', () => {
 
     // Verify the component initializes correctly
     expect(component.hasData).toBe(true);
+  });
+
+  /**
+   * Test handling of null/undefined values in string attributes
+   * Verifies that null/undefined values are displayed as 'N/A' in string lists
+   */
+  it('should display N/A for null/undefined values in string attributes', (done) => {
+    component.dataType = 'project';
+    // Create projects with null/undefined values, but ensure first item has a valid value
+    const projectsWithNullValues: Project[] = [
+      {
+        ...mockProjects[0],
+        owner: 'Valid Owner'  // First item must have valid value for type detection
+      },
+      {
+        ...mockProjects[1],
+        owner: null as unknown as string
+      },
+      {
+        ...mockProjects[2],
+        owner: undefined as unknown as string
+      }
+    ];
+    component.projects = projectsWithNullValues;
+    component.ngOnInit();
+    fixture.detectChanges();
+
+    // Select owner attribute which has null/undefined values
+    component.visualizationForm.patchValue({
+      selectedProjectAttribute: 'owner'
+    });
+
+    setTimeout(() => {
+      fixture.detectChanges();
+      // Should show list with N/A values for null/undefined
+      expect(component.showList).toBe(true);
+      expect(component.listItems[0]).toBe('Valid Owner');
+      expect(component.listItems[1]).toBe('N/A');
+      expect(component.listItems[2]).toBe('N/A');
+      expect(component.listItems.length).toBe(3);
+      done();
+    }, 100);
+  });
+
+  /**
+   * Test getAttributeType returns unknown when first item has null value
+   * Verifies that no visualization is generated when attribute type cannot be determined
+   */
+  it('should not generate visualization when first item attribute value is null', (done) => {
+    component.dataType = 'project';
+    // Create projects where first item has null value for the attribute
+    const projectsWithFirstNull: Project[] = [
+      {
+        ...mockProjects[0],
+        budget: null as unknown as number  // First item has null budget
+      },
+      {
+        ...mockProjects[1],
+        budget: 100000
+      }
+    ];
+    component.projects = projectsWithFirstNull;
+    component.ngOnInit();
+    fixture.detectChanges();
+
+    // Select budget attribute which has null in first item
+    component.visualizationForm.patchValue({
+      selectedProjectAttribute: 'budget'
+    });
+
+    setTimeout(() => {
+      fixture.detectChanges();
+      // Should not show any visualization since type is unknown
+      expect(component.showPieChart).toBe(false);
+      expect(component.showBarChart).toBe(false);
+      expect(component.showList).toBe(false);
+      expect(component.isLoadingChartData).toBe(false);
+      done();
+    }, 100);
+  });
+
+  /**
+   * Test attribute type with unknown/custom attribute
+   * Verifies handling of attributes that don't match standard types
+   */
+  it('should handle unknown attribute type gracefully', (done) => {
+    component.dataType = 'project';
+    component.projects = [];
+    component.ngOnInit();
+    fixture.detectChanges();
+
+    // Select an attribute when no data is available
+    component.visualizationForm.patchValue({
+      selectedProjectAttribute: 'unknownAttribute'
+    });
+
+    setTimeout(() => {
+      fixture.detectChanges();
+      // Should not show any visualization
+      expect(component.showPieChart).toBe(false);
+      expect(component.showBarChart).toBe(false);
+      expect(component.showList).toBe(false);
+      done();
+    }, 100);
+  });
+
+  /**
+   * Test early return in generateVisualization when no data
+   * Verifies that generateVisualization returns early without data
+   */
+  it('should not generate visualization when hasData is false', () => {
+    component.dataType = 'project';
+    component.projects = [];
+    component.ngOnInit();
+    fixture.detectChanges();
+
+    // Spy on resetAllVisualizations to ensure it's not called
+    spyOn(component as unknown as { resetAllVisualizations: () => void }, 'resetAllVisualizations');
+
+    // Try to generate visualization with no data
+    component['generateVisualization']();
+
+    expect((component as unknown as ComponentWithReset).resetAllVisualizations).not.toHaveBeenCalled();
+    expect(component.isLoadingChartData).toBe(false);
+  });
+
+  /**
+   * Test reference objects with different property types
+   * Verifies handling of reference objects with title, description, or id only
+   */
+  it('should handle reference objects with title property', (done) => {
+    const mockReferenceWithTitle = { idRef: 1, title: 'Reference Title' };
+    const projectsWithTitleRef: Project[] = [
+      {
+        ...mockProjects[0],
+        provider: mockReferenceWithTitle as unknown as Provider
+      }
+    ];
+
+    component.dataType = 'project';
+    component.projects = projectsWithTitleRef;
+    component.ngOnInit();
+    fixture.detectChanges();
+
+    component.visualizationForm.patchValue({
+      selectedProjectAttribute: 'provider'
+    });
+
+    setTimeout(() => {
+      fixture.detectChanges();
+
+      expect(component.showPieChart).toBe(true);
+      expect(component.chartLabels).toContain('Reference Title');
+      done();
+    }, 100);
+  });
+
+  /**
+   * Test reference objects with description property
+   * Verifies handling of reference objects with only description
+   */
+  it('should handle reference objects with description property', (done) => {
+    const mockReferenceWithDescription = { idRef: 1, description: 'Reference Description' };
+    const projectsWithDescRef: Project[] = [
+      {
+        ...mockProjects[0],
+        provider: mockReferenceWithDescription as unknown as Provider
+      }
+    ];
+
+    component.dataType = 'project';
+    component.projects = projectsWithDescRef;
+    component.ngOnInit();
+    fixture.detectChanges();
+
+    component.visualizationForm.patchValue({
+      selectedProjectAttribute: 'provider'
+    });
+
+    setTimeout(() => {
+      fixture.detectChanges();
+
+      expect(component.showPieChart).toBe(true);
+      expect(component.chartLabels).toContain('Reference Description');
+      done();
+    }, 100);
+  });
+
+  /**
+   * Test reference objects with only id property
+   * Verifies handling of reference objects with only id
+   */
+  it('should handle reference objects with only id property', (done) => {
+    const mockReferenceWithId = { id: 123 };
+    const projectsWithIdRef: Project[] = [
+      {
+        ...mockProjects[0],
+        provider: mockReferenceWithId as unknown as Provider
+      }
+    ];
+
+    component.dataType = 'project';
+    component.projects = projectsWithIdRef;
+    component.ngOnInit();
+    fixture.detectChanges();
+
+    component.visualizationForm.patchValue({
+      selectedProjectAttribute: 'provider'
+    });
+
+    setTimeout(() => {
+      fixture.detectChanges();
+
+      expect(component.showPieChart).toBe(true);
+      expect(component.chartLabels).toContain('provider ID: 123');
+      done();
+    }, 100);
+  });
+
+  /**
+   * Test console.warn when no visualization is generated
+   * Verifies warning is logged when trying to add without visualization
+   */
+  it('should log warning when trying to add visualization before generation', () => {
+    spyOn(console, 'warn');
+
+    component.dataType = 'project';
+    component.projects = mockProjects;
+    component.ngOnInit();
+    fixture.detectChanges();
+
+    // Select attribute but don't wait for visualization
+    component.visualizationForm.patchValue({
+      selectedProjectAttribute: 'name'
+    });
+
+    // Immediately try to add (before visualization is generated)
+    component.showPieChart = false;
+    component.showBarChart = false;
+    component.showList = false;
+
+    component.onAddVisualization();
+
+    expect(console.warn).toHaveBeenCalledWith('No visualization generated yet');
+  });
+
+  /**
+   * Test onAddVisualization with bar chart
+   * Verifies correct data emission for bar charts
+   */
+  it('should emit correct data when adding bar chart visualization', (done) => {
+    component.dataType = 'project';
+    component.projects = mockProjects;
+    component.showAddButton = true;
+    component.ngOnInit();
+    fixture.detectChanges();
+
+    spyOn(component.addVisualization, 'emit');
+
+    // Select numeric attribute for bar chart
+    component.visualizationForm.patchValue({
+      selectedProjectAttribute: 'points'
+    });
+
+    setTimeout(() => {
+      fixture.detectChanges();
+      component.onAddVisualization();
+
+      expect(component.addVisualization.emit).toHaveBeenCalledWith({
+        attribute: 'points',
+        chartType: 'bar',
+        chartData: {
+          labels: ['Project Alpha', 'Project Beta', 'Project Gamma'],
+          values: [50, 75, 90],
+          xAxisLabel: 'Project Name',
+          yAxisLabel: 'Points',
+          title: 'Points Comparison'
+        }
+      });
+      done();
+    }, 100);
+  });
+
+  /**
+   * Test onAddVisualization with string list
+   * Verifies correct data emission for string lists
+   */
+  it('should emit correct data when adding list visualization', (done) => {
+    component.dataType = 'workItem';
+    component.workItems = mockWorkItems;
+    component.showAddButton = true;
+    component.ngOnInit();
+    fixture.detectChanges();
+
+    spyOn(component.addVisualization, 'emit');
+
+    // Select string attribute for list
+    component.visualizationForm.patchValue({
+      selectedProjectAttribute: 'identifier'
+    });
+
+    setTimeout(() => {
+      fixture.detectChanges();
+      component.onAddVisualization();
+
+      expect(component.addVisualization.emit).toHaveBeenCalledWith({
+        attribute: 'identifier',
+        chartType: 'list',
+        chartData: {
+          items: ['WI-001', 'WI-002', 'WI-003'],
+          title: 'Identifier'
+        }
+      });
+      done();
+    }, 100);
+  });
+
+  /**
+   * Test formatDateTimeEuropean with invalid date
+   * Verifies that invalid dates return the original string
+   */
+  it('should return original string when date formatting fails', (done) => {
+    component.dataType = 'project';
+    const projectsWithInvalidDate: Project[] = [
+      {
+        ...mockProjects[0],
+        created: 'invalid-date-string'
+      }
+    ];
+    component.projects = projectsWithInvalidDate;
+    component.ngOnInit();
+    fixture.detectChanges();
+
+    component.visualizationForm.patchValue({
+      selectedProjectAttribute: 'created'
+    });
+
+    setTimeout(() => {
+      fixture.detectChanges();
+
+      expect(component.showList).toBe(true);
+      expect(component.listItems[0]).toBe('invalid-date-string');
+      done();
+    }, 100);
+  });
+
+  /**
+   * Test number value handling in visualizeStringAttribute
+   * Verifies that numeric values in string fields are converted to strings
+   */
+  it('should convert numbers to strings when visualizing string attributes', (done) => {
+    component.dataType = 'project';
+    // Manually invoke the private method to test the number to string conversion
+    const testProjects: Project[] = [
+      {
+        ...mockProjects[0],
+        owner: 'John Doe'
+      }
+    ];
+    
+    // Override the value to be a number after initialization
+    component.projects = testProjects;
+    component.ngOnInit();
+    fixture.detectChanges();
+
+    // Directly test the visualizeStringAttribute method with numeric value
+    const itemsWithNumber = [
+      { ...testProjects[0], customField: 12345 }
+    ];
+    
+    // Use the component's private method directly for this edge case
+    component['visualizeStringAttribute'](itemsWithNumber as unknown as Project[], 'customField');
+    
+    expect(component.showList).toBe(true);
+    expect(component.listItems[0]).toBe('12345');
+    done();
+  });
+
+  /**
+   * Test early return in onAddVisualization without data
+   * Verifies that onAddVisualization returns early when no data
+   */
+  it('should return early from onAddVisualization when no data available', () => {
+    spyOn(component.addVisualization, 'emit');
+
+    component.dataType = 'project';
+    component.projects = [];
+    component.ngOnInit();
+    fixture.detectChanges();
+
+    component.onAddVisualization();
+
+    expect(component.addVisualization.emit).not.toHaveBeenCalled();
+  });
+
+  /**
+   * Test getCurrentChartType coverage for all branches
+   * Verifies that all chart type checks are covered
+   */
+  it('should correctly identify current chart type', () => {
+    // Test pie chart
+    component.showPieChart = true;
+    component.showBarChart = false;
+    component.showList = false;
+
+    expect(component['getCurrentChartType']()).toBe('pie');
+
+    // Test bar chart
+    component.showPieChart = false;
+    component.showBarChart = true;
+    component.showList = false;
+
+    expect(component['getCurrentChartType']()).toBe('bar');
+
+    // Test list
+    component.showPieChart = false;
+    component.showBarChart = false;
+    component.showList = true;
+    
+    expect(component['getCurrentChartType']()).toBe('list');
+
+    // Test default
+    component.showPieChart = false;
+    component.showBarChart = false;
+    component.showList = false;
+
+    expect(component['getCurrentChartType']()).toBe('pie');
   });
 
   /**
@@ -699,7 +1135,129 @@ describe('AddVisualizationComponent', () => {
     const noDataElement = noDataElements.find(el =>
       el.nativeElement.textContent.includes('No Data Available')
     );
+
     expect(noDataElement).toBeTruthy();
     expect(noDataElement!.nativeElement.textContent).toContain('No Data Available');
+  });
+
+  /**
+   * Test getAttributeType with null sampleItem
+   * Verifies that 'unknown' is returned when sampleItem is null
+   */
+  it('should return unknown when getAttributeType is called with null sampleItem', () => {
+    const result = component['getAttributeType']('anyAttribute', null);
+
+    expect(result).toBe('unknown');
+  });
+
+  /**
+   * Test visualizeStringAttribute with unhandled value type
+   * Verifies the fallback 'N/A' return for unexpected value types
+   */
+  it('should return N/A for unhandled value types in visualizeStringAttribute', () => {
+    const testItems = [
+      {
+        ...mockProjects[0],
+        customField: { complex: 'object' } // Object that's not null but not a simple type
+      }
+    ];
+
+    component['visualizeStringAttribute'](testItems as unknown as Project[], 'customField');
+
+    expect(component.showList).toBe(true);
+    expect(component.listItems[0]).toBe('N/A');
+  });
+
+  /**
+   * Test visualizeNumberAttribute with workItem dataType
+   * Verifies that Work Item Name is used for x-axis label
+   */
+  it('should use Work Item Name for x-axis when dataType is workItem', (done) => {
+    component.dataType = 'workItem';
+    component.workItems = mockWorkItems;
+    component.ngOnInit();
+    fixture.detectChanges();
+
+    // Select a numeric attribute
+    component.visualizationForm.patchValue({
+      selectedProjectAttribute: 'points'
+    });
+
+    setTimeout(() => {
+      fixture.detectChanges();
+
+      expect(component.showBarChart).toBe(true);
+      expect(component.barChartXAxisLabel).toBe('Work Item Name');
+      done();
+    }, 100);
+  });
+
+  /**
+   * Test getCurrentChartData with null selectedAttribute
+   * Verifies handling of null attribute in formatting
+   */
+  it('should handle null selectedAttribute in getCurrentChartData', () => {
+    component.showPieChart = true;
+    component.chartLabels = ['Label1'];
+    component.chartValues = [1];
+    
+    // Set form value to null
+    component.visualizationForm = component['fb'].group({
+      selectedProjectAttribute: [null]
+    });
+
+    const chartData = component['getCurrentChartData']();
+
+    expect(chartData.title).toBe('Distribution by ');
+  });
+
+  /**
+   * Test hasProjects getter
+   * Verifies the hasProjects property returns correct boolean values
+   */
+  it('should correctly determine if projects exist', () => {
+    // Test with projects
+    component.projects = mockProjects;
+
+    expect(component.hasProjects).toBe(true);
+
+    // Test with empty array
+    component.projects = [];
+
+    expect(component.hasProjects).toBe(false);
+
+    // Test with null - the getter checks truthiness, so null is falsy
+    component.projects = null as unknown as Project[];
+
+    expect(component.hasProjects).toBeFalsy();
+
+    // Test with undefined - the getter checks truthiness, so undefined is falsy
+    component.projects = undefined as unknown as Project[];
+
+    expect(component.hasProjects).toBeFalsy();
+  });
+
+  /**
+   * Test formatDateEuropean with invalid date format
+   * Verifies that original string is returned for invalid formats
+   */
+  it('should return original string for invalid date format', () => {
+    // Test with string that doesn't have 3 parts
+    expect(component['formatDateEuropean']('2024/01/15')).toBe('2024/01/15');
+    expect(component['formatDateEuropean']('invalid-date')).toBe('invalid-date');
+    expect(component['formatDateEuropean']('2024')).toBe('2024');
+  });
+
+  /**
+   * Test formatDateTimeEuropean with invalid datetime
+   * Verifies that original string is returned when date parsing fails
+   */
+  it('should return original string when datetime parsing fails', () => {
+    // Mock Date constructor to throw error
+    spyOn(window as unknown as { Date: typeof Date }, 'Date').and.throwError('Invalid date');
+
+    const result = component['formatDateTimeEuropean']('invalid-datetime');
+    
+    expect(result).toBe('invalid-datetime');
   });
 });

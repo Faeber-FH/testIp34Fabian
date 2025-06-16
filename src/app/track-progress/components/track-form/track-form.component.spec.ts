@@ -35,14 +35,14 @@ describe('TrackFormComponent', () => {
     mockStateService = jasmine.createSpyObj('StateService', ['getStates']);
     mockPhaseService = jasmine.createSpyObj('PhaseService', ['getPhases']);
     mockRouter = jasmine.createSpyObj('Router', ['navigate']);
-    
+
     const mockParamMap: jasmine.SpyObj<ParamMap> = jasmine.createSpyObj('ParamMap', ['get', 'has', 'getAll'], {
       keys: []
     });
     mockParamMap.get.and.returnValue(null);
     mockParamMap.has.and.returnValue(false);
     mockParamMap.getAll.and.returnValue([]);
-    
+
     mockActivatedRoute = {
       snapshot: {
         paramMap: mockParamMap,
@@ -150,7 +150,7 @@ describe('TrackFormComponent', () => {
     component.projectId = 1;
     component.states = mockStates;
     component.phases = mockPhases;
-    
+
     // Initialize form using the same method as the component
     component['initializeForm']();
     component.projectForm.patchValue({
@@ -165,7 +165,14 @@ describe('TrackFormComponent', () => {
     component.onSubmit();
     tick();
 
-    expect(mockProjectService.updateProgress).toHaveBeenCalled();
+    expect(mockProjectService.updateProgress).toHaveBeenCalledWith({
+      idProject: 1,
+      name: 'Project A',
+      progress: 75,
+      state: mockStates[0],
+      phase: mockPhases[0]
+    } as Project);
+    
     expect(mockRouter.navigate).toHaveBeenCalledWith(['/track-progress']);
   }));
 
@@ -175,6 +182,7 @@ describe('TrackFormComponent', () => {
    */
   it('should navigate away on cancel', () => {
     component.onCancel();
+
     expect(mockRouter.navigate).toHaveBeenCalledWith(['/track-progress']);
   });
 
@@ -185,7 +193,8 @@ describe('TrackFormComponent', () => {
   it('should trigger cancel on Escape key press', () => {
     const spy = spyOn(component, 'onCancel');
     component.onEscapePressed();
-    expect(spy).toHaveBeenCalled();
+
+    expect(spy).toHaveBeenCalledWith();
   });
 
   /**
@@ -194,7 +203,7 @@ describe('TrackFormComponent', () => {
    */
   it('should detect view mode from route URL', fakeAsync(() => {
     const mockProject: Project = { idProject: 1, name: 'Test Project', progress: 30 } as Project;
-    
+
     const paramMap = mockActivatedRoute.snapshot!.paramMap as jasmine.SpyObj<ParamMap>;
     paramMap.get.and.returnValue('1');
     // Mock the url property with a toString method that returns a string containing 'view'
@@ -222,10 +231,110 @@ describe('TrackFormComponent', () => {
   it('should not submit when form is invalid or projectId is missing', () => {
     component.projectId = null;
     component['initializeForm']();
-    
+
     component.onSubmit();
-    
+
     expect(mockProjectService.updateProgress).not.toHaveBeenCalled();
     expect(mockRouter.navigate).not.toHaveBeenCalled();
   });
+
+  /**
+   * Tests that the component handles reference data loading failure correctly.
+   * Verifies error state is set when loading states or phases fails.
+   */
+  it('should handle error when loading reference data fails', fakeAsync(() => {
+    const mockProject: Project = {
+      idProject: 1,
+      name: 'Project Test',
+      progress: 50,
+      state: { idState: 1, name: 'In Progress' } as State,
+      phase: { idPhase: 1, name: 'Execution' } as Phase,
+    } as Project;
+
+    const paramMap = mockActivatedRoute.snapshot!.paramMap as jasmine.SpyObj<ParamMap>;
+    paramMap.get.and.returnValue('1');
+    mockProjectService.getProject.and.returnValue(of(mockProject));
+    mockStateService.getStates.and.returnValue(throwError(() => new Error('Failed to load states')));
+    mockPhaseService.getPhases.and.returnValue(of([]));
+
+    const consoleErrorSpy = spyOn(console, 'error');
+
+    component.ngOnInit();
+    tick();
+
+    expect(component.appState).toBe(AppState.Error);
+    expect(component.errorMessage).toBe('Error loading reference data');
+    expect(consoleErrorSpy).toHaveBeenCalledWith('Error loading reference data', jasmine.any(Error));
+  }));
+
+  /**
+   * Tests that the component handles missing state or phase during submission.
+   * Verifies error state when selected state or phase cannot be found.
+   */
+  it('should handle error when selected state or phase not found', fakeAsync(() => {
+    component.projectId = 1;
+    component.states = [{ idState: 1, name: 'State 1' } as State];
+    component.phases = [{ idPhase: 1, name: 'Phase 1' } as Phase];
+
+    // Initialize form with IDs that don't exist in the arrays
+    component['initializeForm']();
+    component.projectForm.patchValue({
+      name: 'Project A',
+      progress: 75,
+      state: 999, // Non-existent state ID
+      phase: 999  // Non-existent phase ID
+    });
+
+    const consoleErrorSpy = spyOn(console, 'error');
+
+    component.onSubmit();
+    tick();
+
+    expect(component.appState).toBe(AppState.Error);
+    expect(component.errorMessage).toBe('Error validating form data');
+    expect(consoleErrorSpy).toHaveBeenCalledWith('Error validating form data', jasmine.any(Error));
+    expect(mockProjectService.updateProgress).not.toHaveBeenCalled();
+  }));
+
+  /**
+   * Tests that the component handles update failure correctly.
+   * Verifies error state is set when project progress update fails.
+   */
+  it('should handle error when updating project progress fails', fakeAsync(() => {
+    const mockStates: State[] = [{ idState: 1, name: 'In Progress' } as State];
+    const mockPhases: Phase[] = [{ idPhase: 1, name: 'Execution' } as Phase];
+
+    component.projectId = 1;
+    component.states = mockStates;
+    component.phases = mockPhases;
+
+    // Initialize form using the same method as the component
+    component['initializeForm']();
+    component.projectForm.patchValue({
+      name: 'Project A',
+      progress: 75,
+      state: 1,
+      phase: 1
+    });
+
+    mockProjectService.updateProgress.and.returnValue(throwError(() => new Error('Update failed')));
+
+    const consoleErrorSpy = spyOn(console, 'error');
+
+    component.onSubmit();
+    tick();
+
+    expect(mockProjectService.updateProgress).toHaveBeenCalledWith({
+      idProject: 1,
+      name: 'Project A',
+      progress: 75,
+      state: mockStates[0],
+      phase: mockPhases[0]
+    } as Project);
+
+    expect(component.appState).toBe(AppState.Error);
+    expect(component.errorMessage).toBe('Error updating project progress');
+    expect(consoleErrorSpy).toHaveBeenCalledWith('Error updating project progress', jasmine.any(Error));
+    expect(mockRouter.navigate).not.toHaveBeenCalled();
+  }));
 });

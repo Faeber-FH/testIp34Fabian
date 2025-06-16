@@ -119,6 +119,7 @@ describe('DashboardStateService', () => {
     service.addVisualizationToTile(newVisualization);
 
     const visualizations = service.visualizations();
+
     expect(visualizations[1]).toEqual(newVisualization);
     expect(visualizations[0]).toEqual(initialVisualizations[0]);
   });
@@ -180,6 +181,7 @@ describe('DashboardStateService', () => {
     service.removeVisualizationFromTile(0);
 
     const visualizations = service.visualizations();
+
     expect(visualizations[0]).toEqual({
       tileIndex: 0,
       attribute: '',
@@ -187,6 +189,7 @@ describe('DashboardStateService', () => {
       chartData: {},
       dataType: 'project'
     });
+
     expect(visualizations[1]).toEqual(initialVisualizations[1]);
   });
 
@@ -224,8 +227,9 @@ describe('DashboardStateService', () => {
     service.initializeVisualizations(4, 'workItem');
 
     const visualizations = service.visualizations();
+
     expect(visualizations.length).toBe(4);
-    
+
     visualizations.forEach((viz, index) => {
       expect(viz).toEqual({
         tileIndex: index,
@@ -254,6 +258,7 @@ describe('DashboardStateService', () => {
     };
 
     service.setCurrentDashboard(mockDashboard);
+
     expect(service.currentDashboard()).not.toBeNull();
 
     service.clearDashboard();
@@ -282,6 +287,7 @@ describe('DashboardStateService', () => {
     service.updateDashboardName('New Name');
 
     const updatedDashboard = service.currentDashboard();
+
     expect(updatedDashboard?.name).toBe('New Name');
     expect(updatedDashboard?.selectedItemId).toBe(mockDashboard.selectedItemId);
     expect(updatedDashboard?.selectionType).toBe(mockDashboard.selectionType);
@@ -293,6 +299,7 @@ describe('DashboardStateService', () => {
    */
   it('should not update dashboard name when no dashboard is set', () => {
     service.updateDashboardName('New Name');
+
     expect(service.currentDashboard()).toBeNull();
   });
 
@@ -380,6 +387,7 @@ describe('DashboardStateService', () => {
    */
   it('should return null when no dashboard in localStorage', () => {
     const loadedDashboard = service.loadLastDashboard();
+    
     expect(loadedDashboard).toBeNull();
   });
 
@@ -407,14 +415,14 @@ describe('DashboardStateService', () => {
   it('should check if saved dashboard exists', () => {
     expect(service.hasLastDashboard()).toBe(false);
 
-    mockLocalStorage['lastSavedDashboard'] = JSON.stringify({ 
-      name: 'Test', 
-      selectionType: 'project', 
-      selectedItemId: 1, 
-      selectedItemName: 'Test Project', 
-      visualizationCount: 0, 
-      visualizations: [], 
-      createdDate: new Date() 
+    mockLocalStorage['lastSavedDashboard'] = JSON.stringify({
+      name: 'Test',
+      selectionType: 'project',
+      selectedItemId: 1,
+      selectedItemName: 'Test Project',
+      visualizationCount: 0,
+      visualizations: [],
+      createdDate: new Date()
     });
 
     expect(service.hasLastDashboard()).toBe(true);

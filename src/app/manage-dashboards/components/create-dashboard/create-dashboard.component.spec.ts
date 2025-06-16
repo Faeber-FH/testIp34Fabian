@@ -195,12 +195,15 @@ describe('CreateDashboardComponent', () => {
     expect(component.dashboardForm.get('dashboardName')).toBeDefined();
     
     const nameControl = component.dashboardForm.get('dashboardName');
+
     expect(nameControl?.hasError('required')).toBeTruthy();
     
     nameControl?.setValue('T');
+
     expect(nameControl?.hasError('minlength')).toBeTruthy();
     
     nameControl?.setValue('Test Dashboard');
+
     expect(nameControl?.valid).toBeTruthy();
   });
 
@@ -213,24 +216,28 @@ describe('CreateDashboardComponent', () => {
     component.selectionType = 'program';
     component.selectedItemName = 'Test Program';
     component.ngOnInit();
+
     expect(component.dashboardTitle).toBe('Dashboard for Program: Test Program');
 
     // Test action field selection
     component.selectionType = 'actionField';
     component.selectedItemName = 'Test Action Field';
     component.ngOnInit();
+
     expect(component.dashboardTitle).toBe('Dashboard for Action Field: Test Action Field');
 
     // Test focus topic selection
     component.selectionType = 'focusTopic';
     component.selectedItemName = 'Test Focus Topic';
     component.ngOnInit();
+
     expect(component.dashboardTitle).toBe('Dashboard for Focus Topic: Test Focus Topic');
 
     // Test default selection
     component.selectionType = 'unknown';
     component.selectedItemName = 'Test Item';
     component.ngOnInit();
+
     expect(component.dashboardTitle).toBe('Dashboard for Selection: Test Item');
   });
 
@@ -293,7 +300,7 @@ describe('CreateDashboardComponent', () => {
     component.onSelectTile(0);
     
     expect(component.selectedTileIndex).toBeNull();
-    expect(component.selectVisualizationTile.emit).not.toHaveBeenCalled();
+    expect(component.selectVisualizationTile.emit).not.toHaveBeenCalledWith();
   });
 
   /**
@@ -324,10 +331,12 @@ describe('CreateDashboardComponent', () => {
 
     // Fill one tile
     component.visualizations[0].attribute = 'status';
+
     expect(component.allTilesFilled).toBeFalsy();
 
     // Fill all tiles
     component.visualizations[1].attribute = 'priority';
+
     expect(component.allTilesFilled).toBeTruthy();
   });
 
@@ -361,12 +370,14 @@ describe('CreateDashboardComponent', () => {
     // Valid form but empty tiles
     component.dashboardForm.get('dashboardName')?.setValue('Valid Dashboard Name');
     fixture.detectChanges();
+
     expect(component.canSave).toBeFalsy();
 
     // Valid form and all tiles filled
     component.visualizations[0].attribute = 'status';
     component.visualizations[1].attribute = 'priority';
     fixture.detectChanges();
+
     expect(component.canSave).toBeTruthy();
   });
 
@@ -379,7 +390,7 @@ describe('CreateDashboardComponent', () => {
     
     component.onCancel();
     
-    expect(component.cancelDashboard.emit).toHaveBeenCalled();
+    expect(component.cancelDashboard.emit).toHaveBeenCalledWith();
   });
 
   /**
@@ -417,7 +428,7 @@ describe('CreateDashboardComponent', () => {
     
     component.onSave();
     
-    expect(component.saveDashboard.emit).not.toHaveBeenCalled();
+    expect(component.saveDashboard.emit).not.toHaveBeenCalledWith();
   });
 
   /**
@@ -426,16 +437,20 @@ describe('CreateDashboardComponent', () => {
    */
   it('should return correct grid class based on visualization count', () => {
     component.visualizationCount = 1;
+
     expect(component.getGridClass()).toBe('grid-1');
 
     component.visualizationCount = 2;
+
     expect(component.getGridClass()).toBe('grid-2');
 
     component.visualizationCount = 4;
+
     expect(component.getGridClass()).toBe('grid-4');
 
     // Default case
     component.visualizationCount = 3;
+
     expect(component.getGridClass()).toBe('grid-4');
   });
 
@@ -477,8 +492,8 @@ describe('CreateDashboardComponent', () => {
 
     component.ngOnDestroy();
 
-    expect(component['destroy$'].next).toHaveBeenCalled();
-    expect(component['destroy$'].complete).toHaveBeenCalled();
+    expect(component['destroy$'].next).toHaveBeenCalledWith();
+    expect(component['destroy$'].complete).toHaveBeenCalledWith();
   });
 
   /**
@@ -506,12 +521,15 @@ describe('CreateDashboardComponent', () => {
     fixture.detectChanges();
     
     const tiles = fixture.debugElement.queryAll(By.css('.visualization-tile'));
+
     expect(tiles.length).toBe(2);
 
     const emptyTile = tiles[0].query(By.css('.empty-tile'));
+
     expect(emptyTile).toBeTruthy();
     
     const chooseButton = emptyTile?.query(By.css('.choose-button'));
+
     expect(chooseButton?.nativeElement.textContent.trim()).toBe('Choose Visualization');
   });
 
@@ -535,12 +553,15 @@ describe('CreateDashboardComponent', () => {
 
     const tiles = fixture.debugElement.queryAll(By.css('.visualization-tile'));
     const filledTile = tiles[0].query(By.css('.filled-tile'));
+
     expect(filledTile).toBeTruthy();
 
     const removeButton = filledTile.query(By.css('.remove-button'));
+
     expect(removeButton).toBeTruthy();
 
     const chartTitle = filledTile.query(By.css('.chart-title'));
+
     expect(chartTitle.nativeElement.textContent).toBe('Status Distribution');
   });
 
@@ -587,6 +608,7 @@ describe('CreateDashboardComponent', () => {
     fixture.detectChanges();
     
     const errorText2 = matFormField?.nativeElement.textContent;
+
     expect(errorText2).toContain('Dashboard title must be at least 3 characters long');
   });
 
@@ -601,6 +623,7 @@ describe('CreateDashboardComponent', () => {
     fixture.detectChanges();
     
     let gridElement = fixture.debugElement.query(By.css('.visualization-grid'));
+
     expect(gridElement.nativeElement.classList.contains('grid-1')).toBeTruthy();
     
     // Test with 2 visualizations
@@ -609,6 +632,7 @@ describe('CreateDashboardComponent', () => {
     fixture.detectChanges();
     
     gridElement = fixture.debugElement.query(By.css('.visualization-grid'));
+
     expect(gridElement.nativeElement.classList.contains('grid-2')).toBeTruthy();
     
     // Test with 4 visualizations
@@ -617,6 +641,7 @@ describe('CreateDashboardComponent', () => {
     fixture.detectChanges();
     
     gridElement = fixture.debugElement.query(By.css('.visualization-grid'));
+
     expect(gridElement.nativeElement.classList.contains('grid-4')).toBeTruthy();
   });
 
@@ -646,6 +671,7 @@ describe('CreateDashboardComponent', () => {
     
     // Initially tiles are empty
     let infoMessage = fixture.debugElement.query(By.css('.info-message'));
+
     expect(infoMessage).toBeTruthy();
     expect(infoMessage?.nativeElement.textContent).toContain('Please fill all visualization tiles before saving');
     
@@ -655,6 +681,7 @@ describe('CreateDashboardComponent', () => {
     fixture.detectChanges();
     
     infoMessage = fixture.debugElement.query(By.css('.info-message'));
+
     expect(infoMessage).toBeFalsy();
   });
 
@@ -712,10 +739,12 @@ describe('CreateDashboardComponent', () => {
     
     // Verify pie chart
     const pieChart = fixture.debugElement.query(By.css('app-pie-chart'));
+
     expect(pieChart).toBeTruthy();
     
     // Verify bar chart
     const barChart = fixture.debugElement.query(By.css('app-bar-chart'));
+
     expect(barChart).toBeTruthy();
   });
 
@@ -738,6 +767,7 @@ describe('CreateDashboardComponent', () => {
     fixture.detectChanges();
     
     const stringList = fixture.debugElement.query(By.css('app-string-list'));
+    
     expect(stringList).toBeTruthy();
   });
 
@@ -796,12 +826,14 @@ describe('CreateDashboardComponent', () => {
     // Valid form but empty tiles - still disabled
     component.dashboardForm.get('dashboardName')?.setValue('Valid Dashboard');
     fixture.detectChanges();
+
     expect(saveButton?.nativeElement.disabled).toBeTruthy();
     
     // Valid form and filled tiles - enabled
     component.visualizations[0].attribute = 'status';
     component.visualizations[1].attribute = 'priority';
     fixture.detectChanges();
+    
     expect(saveButton?.nativeElement.disabled).toBeFalsy();
   });
 

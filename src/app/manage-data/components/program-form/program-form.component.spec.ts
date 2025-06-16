@@ -76,6 +76,7 @@ describe('ProgramFormComponent', () => {
    */
   it('should initialize form in create mode', () => {
     component.ngOnInit();
+
     expect(component.appState).toBe(AppState.Ready);
     expect(component.isEditMode).toBeFalse();
     expect(component.programForm).toBeDefined();
@@ -125,7 +126,7 @@ describe('ProgramFormComponent', () => {
     component.onSubmit();
     tick();
 
-    expect(mockProgramService.addProgram).toHaveBeenCalled();
+    expect(mockProgramService.addProgram).toHaveBeenCalledWith(newProgram);
     expect(mockRouter.navigate).toHaveBeenCalledWith(['/manage-data']);
   }));
 
@@ -146,7 +147,7 @@ describe('ProgramFormComponent', () => {
     component.onSubmit();
     tick();
 
-    expect(mockProgramService.updateProgram).toHaveBeenCalled();
+    expect(mockProgramService.updateProgram).toHaveBeenCalledWith(updatedProgram);
     expect(mockRouter.navigate).toHaveBeenCalledWith(['/manage-data']);
   }));
 
@@ -157,6 +158,7 @@ describe('ProgramFormComponent', () => {
   it('should navigate correctly on cancel in edit mode', () => {
     component.isEditMode = true;
     component.onCancel();
+
     expect(mockRouter.navigate).toHaveBeenCalledWith(['/manage-data']);
   });
 
@@ -167,6 +169,7 @@ describe('ProgramFormComponent', () => {
   it('should navigate correctly on cancel in create mode', () => {
     component.isEditMode = false;
     component.onCancel();
+
     expect(mockRouter.navigate).toHaveBeenCalledWith(['/manage-data/add']);
   });
 
@@ -203,7 +206,87 @@ describe('ProgramFormComponent', () => {
 
     component.ngOnDestroy();
 
-    expect(spy).toHaveBeenCalled();
-    expect(completeSpy).toHaveBeenCalled();
+    expect(spy).toHaveBeenCalledWith();
+    expect(completeSpy).toHaveBeenCalledWith();
+  });
+
+  /**
+   * Test form submission with invalid form
+   * Verifies that submit does nothing when form is invalid
+   */
+  it('should not submit when form is invalid', fakeAsync(() => {
+    component.ngOnInit();
+    // Make form invalid by clearing required fields
+    component.programForm.setValue({ idProgram: null, name: '' });
+    component.programForm.updateValueAndValidity();
+
+    const initialAppState = component.appState;
+    
+    component.onSubmit();
+    tick();
+
+    // Verify no service calls were made
+    expect(mockProgramService.addProgram).not.toHaveBeenCalled();
+    expect(mockProgramService.updateProgram).not.toHaveBeenCalled();
+    expect(mockRouter.navigate).not.toHaveBeenCalled();
+    expect(component.appState).toBe(initialAppState); // State should not change
+  }));
+
+  /**
+   * Test error handling during program update
+   * Verifies that errors are properly handled when updating fails
+   */
+  it('should handle error when updating program', fakeAsync(() => {
+    component.isEditMode = true;
+    component.programId = 1;
+    component.programForm = component['fb'].group({
+      idProgram: [1],
+      name: ['Updated Program']
+    });
+    const errorMessage = 'Update failed';
+    mockProgramService.updateProgram.and.returnValue(throwError(() => new Error(errorMessage)));
+
+    const consoleErrorSpy = spyOn(console, 'error');
+
+    component.onSubmit();
+    tick();
+
+    expect(mockProgramService.updateProgram).toHaveBeenCalledWith(jasmine.anything());
+    expect(component.appState).toBe(AppState.Error);
+    expect(component.errorMessage).toBe('Error updating program');
+    expect(consoleErrorSpy).toHaveBeenCalledWith('Error updating program', jasmine.any(Error));
+  }));
+
+  /**
+   * Test error handling during program creation
+   * Verifies that errors are properly handled when creation fails
+   */
+  it('should handle error when creating program', fakeAsync(() => {
+    component.ngOnInit();
+    component.programForm.setValue({ idProgram: null, name: 'Test Program' });
+    const errorMessage = 'Creation failed';
+    mockProgramService.addProgram.and.returnValue(throwError(() => new Error(errorMessage)));
+
+    const consoleErrorSpy = spyOn(console, 'error');
+
+    component.onSubmit();
+    tick();
+
+    expect(mockProgramService.addProgram).toHaveBeenCalledWith(jasmine.anything());
+    expect(component.appState).toBe(AppState.Error);
+    expect(component.errorMessage).toBe('Error creating program');
+    expect(consoleErrorSpy).toHaveBeenCalledWith('Error creating program', jasmine.any(Error));
+  }));
+
+  /**
+   * Test escape key press handler
+   * Verifies that pressing escape key triggers cancel action
+   */
+  it('should handle escape key press', () => {
+    const cancelSpy = spyOn(component, 'onCancel');
+
+    component.onEscapePressed();
+
+    expect(cancelSpy).toHaveBeenCalledWith();
   });
 });

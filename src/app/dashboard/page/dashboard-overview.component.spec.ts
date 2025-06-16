@@ -139,7 +139,7 @@ describe('DashboardOverviewComponent', () => {
     component.ngOnInit();
 
     expect(component.appState).toBe(AppState.Ready);
-    expect(mockDashboardStateService.loadLastDashboard).toHaveBeenCalled();
+    expect(mockDashboardStateService.loadLastDashboard).toHaveBeenCalledWith();
     expect(component.dashboard).toEqual(mockDashboard);
   });
 
@@ -215,10 +215,12 @@ describe('DashboardOverviewComponent', () => {
   it('should return grid-4 as default class', () => {
     // Test with null dashboard
     component.dashboard = null;
+
     expect(component.getGridClass()).toBe('grid-4');
 
     // Test with unhandled count
     component.dashboard = { ...mockDashboard, visualizationCount: 3 };
+
     expect(component.getGridClass()).toBe('grid-4');
   });
 
@@ -242,9 +244,11 @@ describe('DashboardOverviewComponent', () => {
     fixture.detectChanges();
 
     const dashboardContent = fixture.debugElement.query(By.css('.dashboard-content'));
+
     expect(dashboardContent).toBeTruthy();
 
     const dashboardTitle = fixture.debugElement.query(By.css('.dashboard-title'));
+
     expect(dashboardTitle.nativeElement.textContent).toContain('Test Dashboard');
   });
 
@@ -258,9 +262,11 @@ describe('DashboardOverviewComponent', () => {
     fixture.detectChanges();
 
     const noDashboard = fixture.debugElement.query(By.css('.no-dashboard'));
+
     expect(noDashboard).toBeTruthy();
 
     const message = fixture.debugElement.query(By.css('.no-dashboard h2'));
+
     expect(message.nativeElement.textContent).toContain('No Dashboard Available');
   });
 
@@ -274,12 +280,15 @@ describe('DashboardOverviewComponent', () => {
     fixture.detectChanges();
 
     const visualizationTiles = fixture.debugElement.queryAll(By.css('.visualization-tile'));
+
     expect(visualizationTiles.length).toBe(4); // All visualizations rendered
 
     const filledTiles = fixture.debugElement.queryAll(By.css('.filled-tile'));
+
     expect(filledTiles.length).toBe(3); // Only 3 have attributes
 
     const emptyTiles = fixture.debugElement.queryAll(By.css('.empty-tile'));
+
     expect(emptyTiles.length).toBe(1); // 1 empty tile
   });
 
@@ -293,10 +302,12 @@ describe('DashboardOverviewComponent', () => {
     fixture.detectChanges();
 
     const button = fixture.debugElement.query(By.css('.action-buttons button'));
+
     expect(button).toBeTruthy();
     expect(button.nativeElement.textContent).toContain('Create New Dashboard');
 
     button.nativeElement.click();
+
     expect(mockRouter.navigate).toHaveBeenCalledWith(['/manage-dashboards']);
   });
 
@@ -313,6 +324,7 @@ describe('DashboardOverviewComponent', () => {
     fixture.detectChanges();
 
     const errorDisplay = fixture.debugElement.query(By.css('app-error-display'));
+
     expect(errorDisplay).toBeTruthy();
     expect(component.appState).toBe(AppState.Error);
   });
@@ -327,6 +339,7 @@ describe('DashboardOverviewComponent', () => {
     fixture.detectChanges();
 
     const dateElement = fixture.debugElement.query(By.css('.info-item'));
+
     expect(dateElement).toBeTruthy();
     expect(dateElement.nativeElement.textContent).toContain('Created:');
   });
@@ -342,10 +355,12 @@ describe('DashboardOverviewComponent', () => {
 
     // Check for pie chart
     const pieChartTitle = fixture.debugElement.queryAll(By.css('.chart-title'))[0];
+
     expect(pieChartTitle.nativeElement.textContent).toBe('Test Pie Chart');
 
     // Check for bar chart
     const barChartTitle = fixture.debugElement.queryAll(By.css('.chart-title'))[1];
+
     expect(barChartTitle.nativeElement.textContent).toBe('Test Bar Chart');
   });
 
@@ -362,7 +377,8 @@ describe('DashboardOverviewComponent', () => {
 
     // Verify that detectChanges is called after setTimeout
     setTimeout(() => {
-      expect(cdrSpy).toHaveBeenCalled();
+
+      expect(cdrSpy).toHaveBeenCalledWith();
       done();
     }, 110); // Slightly more than the 100ms timeout in component
   });
@@ -373,6 +389,7 @@ describe('DashboardOverviewComponent', () => {
    */
   it('should have ChangeDetectorRef injected', () => {
     const cdr = (component as unknown as { cdr: ChangeDetectorRef }).cdr;
+
     expect(cdr).toBeDefined();
     expect(cdr.detectChanges).toBeDefined();
   });
@@ -389,6 +406,7 @@ describe('DashboardOverviewComponent', () => {
 
     // After ngOnInit
     component.ngOnInit();
+
     expect(component.appState).toBe(AppState.Ready);
   });
 
@@ -430,14 +448,17 @@ describe('DashboardOverviewComponent', () => {
   it('should handle edge case visualization counts', () => {
     // Test with 0 visualizations
     component.dashboard = { ...mockDashboard, visualizationCount: 0 };
+
     expect(component.getGridClass()).toBe('grid-4');
 
     // Test with negative count
     component.dashboard = { ...mockDashboard, visualizationCount: -1 };
+
     expect(component.getGridClass()).toBe('grid-4');
 
     // Test with large count
     component.dashboard = { ...mockDashboard, visualizationCount: 10 };
+
     expect(component.getGridClass()).toBe('grid-4');
   });
 
