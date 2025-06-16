@@ -114,6 +114,12 @@ To run the unit tests:
 npm run test:single-run
 ```
 
+To run the unit tests with code coverage:
+
+```bash
+npm run test:code-coverage
+```
+
 Note: Playwright browsers are automatically installed via the postinstall script when running `npm install`.
 
 To run the end-to-end tests, use the following command:
