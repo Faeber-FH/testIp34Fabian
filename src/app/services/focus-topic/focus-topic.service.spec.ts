@@ -68,6 +68,7 @@ describe('FocusTopicService', () => {
     });
 
     const req = httpMock.expectOne(baseUrl);
+
     expect(req.request.method).toBe('GET');
     req.flush(dummyFocusTopics);
   });
@@ -88,6 +89,7 @@ describe('FocusTopicService', () => {
     });
 
     const req = httpMock.expectOne(baseUrl + '/1');
+
     expect(req.request.method).toBe('GET');
     req.flush(dummyFocusTopic);
   });
@@ -108,6 +110,7 @@ describe('FocusTopicService', () => {
     });
 
     const req = httpMock.expectOne(baseUrl);
+
     expect(req.request.method).toBe('POST');
     expect(req.request.body).toEqual(newFocusTopic);
     req.flush(newFocusTopic);
@@ -125,6 +128,7 @@ describe('FocusTopicService', () => {
     });
 
     const req = httpMock.expectOne(baseUrl + '/' + idToDelete);
+
     expect(req.request.method).toBe('DELETE');
     expect(req.request.body).toBeNull();
     req.flush(null);
@@ -146,6 +150,7 @@ describe('FocusTopicService', () => {
     });
 
     const req = httpMock.expectOne(baseUrl + '/' + updatedFocusTopic.idFocusTopic);
+    
     expect(req.request.method).toBe('PUT');
     expect(req.request.body).toEqual(updatedFocusTopic);
     req.flush(updatedFocusTopic);

@@ -76,6 +76,7 @@ describe('ActionFieldFormComponent', () => {
    */
   it('should initialize form in create mode', () => {
     component.ngOnInit();
+
     expect(component.appState).toBe(AppState.Ready);
     expect(component.isEditMode).toBeFalse();
     expect(component.actionFieldForm).toBeDefined();
@@ -125,7 +126,12 @@ describe('ActionFieldFormComponent', () => {
     component.onSubmit();
     tick();
 
-    expect(mockActionFieldService.addActionField).toHaveBeenCalled();
+    expect(mockActionFieldService.addActionField).toHaveBeenCalledWith(jasmine.any(Object));
+    const actualCall = mockActionFieldService.addActionField.calls.mostRecent().args[0];
+    
+    expect(actualCall.name).toBe('Test');
+    expect(actualCall.goal).toBe('Goal');
+    expect(actualCall.idActionField).toBeUndefined();
     expect(mockRouter.navigate).toHaveBeenCalledWith(['/manage-data']);
   }));
 
@@ -147,7 +153,7 @@ describe('ActionFieldFormComponent', () => {
     component.onSubmit();
     tick();
 
-    expect(mockActionFieldService.updateActionField).toHaveBeenCalled();
+    expect(mockActionFieldService.updateActionField).toHaveBeenCalledWith(jasmine.anything());
     expect(mockRouter.navigate).toHaveBeenCalledWith(['/manage-data']);
   }));
 
@@ -158,6 +164,7 @@ describe('ActionFieldFormComponent', () => {
   it('should navigate correctly on cancel in edit mode', () => {
     component.isEditMode = true;
     component.onCancel();
+
     expect(mockRouter.navigate).toHaveBeenCalledWith(['/manage-data']);
   });
 
@@ -168,6 +175,7 @@ describe('ActionFieldFormComponent', () => {
   it('should navigate correctly on cancel in create mode', () => {
     component.isEditMode = false;
     component.onCancel();
+
     expect(mockRouter.navigate).toHaveBeenCalledWith(['/manage-data/add']);
   });
 
@@ -205,7 +213,66 @@ describe('ActionFieldFormComponent', () => {
 
     component.ngOnDestroy();
 
-    expect(spy).toHaveBeenCalled();
-    expect(completeSpy).toHaveBeenCalled();
+    expect(spy).toHaveBeenCalledWith();
+    expect(completeSpy).toHaveBeenCalledWith();
+  });
+
+  /**
+   * Test error handling during action field update
+   * Verifies that errors are properly handled when updating fails
+   */
+  it('should handle error when updating action field', fakeAsync(() => {
+    component.isEditMode = true;
+    component.actionFieldId = 1;
+    component.actionFieldForm = component['fb'].group({
+      idActionField: [1],
+      name: ['Updated'],
+      goal: ['Updated Goal']
+    });
+    const errorMessage = 'Update failed';
+    mockActionFieldService.updateActionField.and.returnValue(throwError(() => new Error(errorMessage)));
+
+    const consoleErrorSpy = spyOn(console, 'error');
+
+    component.onSubmit();
+    tick();
+
+    expect(mockActionFieldService.updateActionField).toHaveBeenCalledWith(jasmine.anything());
+    expect(component.appState).toBe(AppState.Error);
+    expect(component.errorMessage).toBe('Error updating action field');
+    expect(consoleErrorSpy).toHaveBeenCalledWith('Error updating action field', jasmine.any(Error));
+  }));
+
+  /**
+   * Test error handling during action field creation
+   * Verifies that errors are properly handled when creation fails
+   */
+  it('should handle error when creating action field', fakeAsync(() => {
+    component.ngOnInit();
+    component.actionFieldForm.setValue({ idActionField: null, name: 'Test', goal: 'Goal' });
+    const errorMessage = 'Creation failed';
+    mockActionFieldService.addActionField.and.returnValue(throwError(() => new Error(errorMessage)));
+
+    const consoleErrorSpy = spyOn(console, 'error');
+
+    component.onSubmit();
+    tick();
+
+    expect(mockActionFieldService.addActionField).toHaveBeenCalledWith(component.actionFieldForm.value);
+    expect(component.appState).toBe(AppState.Error);
+    expect(component.errorMessage).toBe('Error creating action field');
+    expect(consoleErrorSpy).toHaveBeenCalledWith('Error creating action field', jasmine.any(Error));
+  }));
+
+  /**
+   * Test escape key press handler
+   * Verifies that pressing escape key triggers cancel action
+   */
+  it('should handle escape key press', () => {
+    const cancelSpy = spyOn(component, 'onCancel');
+
+    component.onEscapePressed();
+
+    expect(cancelSpy).toHaveBeenCalledWith();
   });
 });

@@ -22,5 +22,4 @@ import {TopbarComponent} from '../../components/topbar/topbar.component';
   templateUrl: './layout.component.html',
   styleUrl: './layout.component.scss'
 })
-export class LayoutComponent {
-}
+export class LayoutComponent {}

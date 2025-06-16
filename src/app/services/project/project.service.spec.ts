@@ -106,6 +106,7 @@ describe('ProjectService', () => {
     });
 
     const req = httpMock.expectOne(baseUrl);
+
     expect(req.request.method).toBe('GET');
     req.flush(dummyProjects);
   });
@@ -139,6 +140,7 @@ describe('ProjectService', () => {
     });
 
     const req = httpMock.expectOne(baseUrl + '/1');
+
     expect(req.request.method).toBe('GET');
     req.flush(dummyProject);
   });
@@ -172,6 +174,7 @@ describe('ProjectService', () => {
     });
 
     const req = httpMock.expectOne(baseUrl);
+
     expect(req.request.method).toBe('POST');
     expect(req.request.body).toEqual(newProject);
     req.flush(newProject);
@@ -189,6 +192,7 @@ describe('ProjectService', () => {
     });
 
     const req = httpMock.expectOne(baseUrl + '/' + idToDelete);
+
     expect(req.request.method).toBe('DELETE');
     expect(req.request.body).toBeNull();
     req.flush(null);
@@ -223,6 +227,7 @@ describe('ProjectService', () => {
     });
 
     const req = httpMock.expectOne(baseUrl + '/' + updatedProject.idProject);
+
     expect(req.request.method).toBe('PUT');
     expect(req.request.body).toEqual(updatedProject);
     req.flush(updatedProject);
@@ -257,6 +262,7 @@ describe('ProjectService', () => {
     });
 
     const req = httpMock.expectOne(baseUrl + '/progress/' + projectWithUpdatedProgress.idProject);
+    
     expect(req.request.method).toBe('PUT');
     expect(req.request.body).toEqual(projectWithUpdatedProgress);
     req.flush(projectWithUpdatedProgress);

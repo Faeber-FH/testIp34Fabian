@@ -48,6 +48,7 @@ describe('TopbarComponent', () => {
    */
   it('should render the toolbar with primary color', () => {
     const toolbar = fixture.debugElement.query(By.css('mat-toolbar'));
+
     expect(toolbar).toBeTruthy();
     expect(toolbar.attributes['color']).toBe('primary');
     expect(toolbar.classes['topbar']).toBeTruthy();
@@ -60,7 +61,7 @@ describe('TopbarComponent', () => {
   it('should display welcome message', () => {
     const title = fixture.debugElement.query(By.css('.title'));
     const subtitle = fixture.debugElement.query(By.css('.subtitle'));
-    
+
     expect(title).toBeTruthy();
     expect(title.nativeElement.textContent).toBe('Hello User!');
     expect(subtitle).toBeTruthy();
@@ -73,6 +74,7 @@ describe('TopbarComponent', () => {
    */
   it('should display the profile section with user label', () => {
     const profileSection = fixture.debugElement.query(By.css('.profile-section'));
+
     expect(profileSection).toBeTruthy();
     expect(profileSection.nativeElement.textContent).toContain('User');
   });
@@ -83,6 +85,7 @@ describe('TopbarComponent', () => {
    */
   it('should display profile button with menu trigger', () => {
     const button = fixture.debugElement.query(By.css('button[mat-icon-button]'));
+
     expect(button).toBeTruthy();
     expect(button.attributes['mat-icon-button']).toBeDefined();
     expect(button.attributes['ng-reflect-menu']).toBeDefined();
@@ -94,6 +97,7 @@ describe('TopbarComponent', () => {
    */
   it('should display person icon in profile button', () => {
     const icon = fixture.debugElement.query(By.css('i.material-icons'));
+
     expect(icon).toBeTruthy();
     expect(icon.nativeElement.textContent.trim()).toBe('person');
   });
@@ -104,6 +108,7 @@ describe('TopbarComponent', () => {
    */
   it('should have a profile menu component', () => {
     const menu = fixture.debugElement.query(By.css('mat-menu'));
+
     expect(menu).toBeTruthy();
   });
 
@@ -116,15 +121,17 @@ describe('TopbarComponent', () => {
     const profileButton = fixture.debugElement.query(By.css('button[mat-icon-button]'));
     profileButton.nativeElement.click();
     fixture.detectChanges();
-    
+
     // Menu items are rendered in an overlay, so we need to query the document
     const menuItems = document.querySelectorAll('button[mat-menu-item]');
+
     expect(menuItems.length).toBeGreaterThan(0);
-    
+
     // Check that there's a logout button
     const logoutItem = Array.from(menuItems).find(
       item => item.textContent?.trim() === 'Logout'
     );
+    
     expect(logoutItem).toBeTruthy();
   });
 });

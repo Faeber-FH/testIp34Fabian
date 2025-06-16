@@ -22,14 +22,14 @@ mat-nav-list {
 
 // Styles for individual navigation items
 .mdc-list-item {
-  border-radius: 0 !important;                // !important used to override default Material styles
-  height: 64px !important;                    // !important used to override default Material styles
+  border-radius: 0 !important;                // important used to override default Material styles
+  height: 64px !important;                    // important used to override default Material styles
 }
 
 // Styles for the currently active navigation link
 .active-link {
-  font-weight: bold !important;           // !important used to ensure style priority
-  background-color: #CDDEFA !important;   // !important used to ensure style priority
+  font-weight: bold !important;           // important used to ensure style priority
+  background-color: #CDDEFA !important;   // important used to ensure style priority
 }
 
 .nav-item {

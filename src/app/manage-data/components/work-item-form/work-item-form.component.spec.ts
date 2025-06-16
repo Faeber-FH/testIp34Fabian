@@ -189,7 +189,18 @@ describe('WorkItemFormComponent', () => {
     component.onSubmit();
     tick();
 
-    expect(mockWorkItemService.addWorkItem).toHaveBeenCalled();
+    expect(mockWorkItemService.addWorkItem).toHaveBeenCalledWith(jasmine.objectContaining({
+      identifier: 'WI123',
+      name: 'New Item',
+      description: 'Desc',
+      owner: 'Owner',
+      progress: 10,
+      points: 2,
+      state: component.states[0],
+      focusTopic: component.focusTopics[0],
+      category: component.categories[0]
+    }) as jasmine.Expected<WorkItem>);
+
     expect(mockRouter.navigate).toHaveBeenCalledWith(['/manage-data']);
   }));
 
@@ -221,7 +232,19 @@ describe('WorkItemFormComponent', () => {
     component.onSubmit();
     tick();
 
-    expect(mockWorkItemService.updateWorkItem).toHaveBeenCalled();
+    expect(mockWorkItemService.updateWorkItem).toHaveBeenCalledWith(jasmine.objectContaining({
+      identifier: 'WI999',
+      name: 'Updated',
+      description: 'Updated desc',
+      owner: 'Owner Y',
+      progress: 90,
+      points: 20,
+      state: component.states[0],
+      focusTopic: component.focusTopics[0],
+      category: component.categories[0],
+      idWorkItem: 1
+    }) as jasmine.Expected<WorkItem>);
+
     expect(mockRouter.navigate).toHaveBeenCalledWith(['/manage-data']);
   }));
 
@@ -232,6 +255,7 @@ describe('WorkItemFormComponent', () => {
   it('should navigate on cancel in edit mode', () => {
     component.isEditMode = true;
     component.onCancel();
+
     expect(mockRouter.navigate).toHaveBeenCalledWith(['/manage-data']);
   });
 
@@ -242,6 +266,7 @@ describe('WorkItemFormComponent', () => {
   it('should navigate on cancel in create mode', () => {
     component.isEditMode = false;
     component.onCancel();
+
     expect(mockRouter.navigate).toHaveBeenCalledWith(['/manage-data/add']);
   });
 
@@ -288,7 +313,189 @@ describe('WorkItemFormComponent', () => {
 
     component.ngOnDestroy();
 
-    expect(spy).toHaveBeenCalled();
-    expect(completeSpy).toHaveBeenCalled();
+    expect(spy).toHaveBeenCalledWith();
+    expect(completeSpy).toHaveBeenCalledWith();
+  });
+
+  /**
+   * Test error handling during reference data loading
+   * Verifies that errors are properly handled when loading reference data fails
+   */
+  it('should handle error when loading reference data fails', fakeAsync(() => {
+    mockFocusTopicService.getFocusTopics.and.returnValue(throwError(() => new Error('Failed to load focus topics')));
+    mockStateService.getStates.and.returnValue(of([]));
+    mockCategoryService.getCategories.and.returnValue(of([]));
+
+    const consoleErrorSpy = spyOn(console, 'error');
+
+    component.ngOnInit();
+    tick();
+
+    expect(component.appState).toBe(AppState.Error);
+    expect(component.errorMessage).toBe('Error loading reference data');
+    expect(consoleErrorSpy).toHaveBeenCalledWith('Error loading reference data', jasmine.any(Error));
+  }));
+
+  /**
+   * Test form submission with invalid form
+   * Verifies that submit does nothing when form is invalid
+   */
+  it('should not submit when form is invalid', fakeAsync(() => {
+    mockFocusTopicService.getFocusTopics.and.returnValue(of([]));
+    mockStateService.getStates.and.returnValue(of([]));
+    mockCategoryService.getCategories.and.returnValue(of([]));
+
+    component.ngOnInit();
+    tick();
+
+    // Make form invalid by clearing required fields
+    component.workItemForm.patchValue({
+      name: '',
+      identifier: '',
+      owner: '',
+      state: null,
+      focusTopic: null,
+      category: null
+    });
+    component.workItemForm.updateValueAndValidity();
+
+    const initialAppState = component.appState;
+
+    component.onSubmit();
+    tick();
+
+    // Verify no service calls were made
+    expect(mockWorkItemService.addWorkItem).not.toHaveBeenCalled();
+    expect(mockWorkItemService.updateWorkItem).not.toHaveBeenCalled();
+    expect(mockRouter.navigate).not.toHaveBeenCalled();
+    expect(component.appState).toBe(initialAppState);
+  }));
+
+  /**
+   * Test form submission with null work item data
+   * Verifies early return when prepared work item data is null
+   */
+  it('should not submit when prepared work item is null', fakeAsync(() => {
+    component.isEditMode = false;
+    component.focusTopics = [];
+    component.states = [];
+    component.categories = [];
+
+    // Create form with references that won't be found
+    component.workItemForm = component['fb'].group({
+      idWorkItem: [null],
+      name: ['Test'],
+      identifier: ['TEST'],
+      description: ['Test'],
+      owner: ['Owner'],
+      progress: [0],
+      points: [0],
+      state: [999], // Non-existent ID
+      focusTopic: [999], // Non-existent ID
+      category: [999] // Non-existent ID
+    });
+
+    const consoleErrorSpy = spyOn(console, 'error');
+
+    component.onSubmit();
+    tick();
+
+    expect(component.appState).toBe(AppState.Error);
+    expect(component.errorMessage).toBe('Error loading work item preparation');
+    expect(consoleErrorSpy).toHaveBeenCalledWith('Error loading work item preparation', jasmine.any(Error));
+    expect(mockWorkItemService.addWorkItem).not.toHaveBeenCalled();
+  }));
+
+  /**
+   * Test error handling during work item creation
+   * Verifies that errors are properly handled when creation fails
+   */
+  it('should handle error when creating work item', fakeAsync(() => {
+    component.isEditMode = false;
+    component.focusTopics = [{ idFocusTopic: 1, name: 'Test Topic', actionField: { idActionField: 1, name: 'TestActionField', goal: 'Do something' }} as FocusTopic];
+    component.states = [{ idState: 1, name: 'To Do' } as State];
+    component.categories = [{ idCategory: 1, name: 'Task' } as Category];
+
+    mockFocusTopicService.getFocusTopics.and.returnValue(of(component.focusTopics));
+    mockStateService.getStates.and.returnValue(of(component.states));
+    mockCategoryService.getCategories.and.returnValue(of(component.categories));
+
+    component.ngOnInit();
+    tick();
+
+    component.workItemForm.setValue({
+      idWorkItem: null,
+      name: 'New Item',
+      identifier: 'WI123',
+      description: 'Desc',
+      owner: 'Owner',
+      progress: 10,
+      points: 2,
+      state: 1,
+      focusTopic: 1,
+      category: 1
+    });
+
+    const errorMessage = 'Creation failed';
+    mockWorkItemService.addWorkItem.and.returnValue(throwError(() => new Error(errorMessage)));
+
+    const consoleErrorSpy = spyOn(console, 'error');
+
+    component.onSubmit();
+    tick();
+
+    expect(mockWorkItemService.addWorkItem).toHaveBeenCalledWith(jasmine.anything());
+    expect(component.appState).toBe(AppState.Error);
+    expect(component.errorMessage).toBe('Error loading creating work item');
+    expect(consoleErrorSpy).toHaveBeenCalledWith('Error loading creating work item', jasmine.any(Error));
+  }));
+
+  /**
+   * Test error handling during work item update
+   * Verifies that errors are properly handled when updating fails
+   */
+  it('should handle error when updating work item', fakeAsync(() => {
+    component.isEditMode = true;
+    component.workItemId = 1;
+    component.focusTopics = [{ idFocusTopic: 1, name: 'Test Topic', actionField: { idActionField: 1, name: 'TestActionField', goal: 'Do something' }} as FocusTopic];
+    component.states = [{ idState: 1, name: 'To Do' } as State];
+    component.categories = [{ idCategory: 1, name: 'Task' } as Category];
+    component.workItemForm = component['fb'].group({
+      idWorkItem: [1],
+      name: ['Updated'],
+      identifier: ['WI999'],
+      description: ['Updated desc'],
+      owner: ['Owner Y'],
+      progress: [90],
+      points: [20],
+      state: [1],
+      focusTopic: [1],
+      category: [1]
+    });
+
+    const errorMessage = 'Update failed';
+    mockWorkItemService.updateWorkItem.and.returnValue(throwError(() => new Error(errorMessage)));
+
+    const consoleErrorSpy = spyOn(console, 'error');
+
+    component.onSubmit();
+    tick();
+
+    expect(mockWorkItemService.updateWorkItem).toHaveBeenCalledWith(jasmine.anything());
+    expect(component.appState).toBe(AppState.Error);
+    expect(component.errorMessage).toBe('Error loading updating work item');
+    expect(consoleErrorSpy).toHaveBeenCalledWith('Error loading updating work item', jasmine.any(Error));
+  }));
+
+  /**
+   * Test escape key press handler
+   * Verifies that pressing escape key triggers cancel action
+   */
+  it('should handle escape key press', () => {
+    const cancelSpy = spyOn(component, 'onCancel');
+
+    component.onEscapePressed();
+
+    expect(cancelSpy).toHaveBeenCalledWith();
   });
 });

@@ -57,6 +57,7 @@ describe('StringListComponent', () => {
     fixture.detectChanges();
 
     const listItems = compiled.querySelectorAll('.string-list-item');
+
     expect(listItems.length).toBe(3);
 
     listItems.forEach((item, index) => {
@@ -75,6 +76,7 @@ describe('StringListComponent', () => {
     fixture.detectChanges();
 
     const titleElement = compiled.querySelector('.list-title');
+
     expect(titleElement).toBeTruthy();
     expect(titleElement?.textContent).toContain(title);
   });
@@ -88,6 +90,7 @@ describe('StringListComponent', () => {
     fixture.detectChanges();
 
     const titleElement = compiled.querySelector('.list-title');
+
     expect(titleElement).toBeFalsy();
   });
 
@@ -131,6 +134,7 @@ describe('StringListComponent', () => {
     fixture.detectChanges();
 
     const itemIndices = compiled.querySelectorAll('.item-index');
+
     expect(itemIndices[0].textContent).toContain('1.');
     expect(itemIndices[1].textContent).toContain('2.');
     expect(itemIndices[2].textContent).toContain('3.');
@@ -160,12 +164,14 @@ describe('StringListComponent', () => {
     fixture.detectChanges();
 
     let listItems = compiled.querySelectorAll('.string-list-item');
+
     expect(listItems.length).toBe(1);
 
     component.items = ['Item 1', 'Item 2', 'Item 3', 'Item 4'];
     fixture.detectChanges();
 
     listItems = compiled.querySelectorAll('.string-list-item');
+
     expect(listItems.length).toBe(4);
   });
 
@@ -184,6 +190,7 @@ describe('StringListComponent', () => {
     fixture.detectChanges();
 
     const listItems = compiled.querySelectorAll('.string-list-item');
+
     expect(listItems.length).toBe(4);
     
     listItems.forEach((item, index) => {
@@ -201,6 +208,7 @@ describe('StringListComponent', () => {
     fixture.detectChanges();
 
     const listItem = compiled.querySelector('.string-list-item');
+    
     expect(listItem?.textContent).toContain(longText);
   });
 

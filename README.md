@@ -40,6 +40,8 @@ Frontend application for IT Strategy Controlling. This project provides the user
    npm install
    ```
 
+   Note: Playwright browsers will be automatically installed after npm install completes.
+
 3. Start the development server:
 
    ```bash
@@ -48,7 +50,7 @@ Frontend application for IT Strategy Controlling. This project provides the user
 
 4. Open your browser and navigate to:
 
-   ```
+   ```text
    http://localhost:4200/
    ```
 
@@ -70,23 +72,26 @@ This will compile your project and store the build artifacts in the dist directo
 
 ## Project Structure
 
-```
+```text
 cypress
-├── e2e/               #Contains the end to end tests
+├── e2e/                   #Contains the end to end tests
 │
-public/                #Contains the favicon
+public/                    #Contains the favicon
 │
 src/
 ├── app/
-│   ├── error-handling/# Components for errror handling
-│   ├── manage-data/   # Components for the manage-data screens
-│   ├── models/        # TypeScript interfaces/models
-│   ├── navigation/    # Nav bar components and layout
-│   ├── services/      # Data and business logic services
-│   └── track-progress/# Components for the track-progress screens
-├── assets/            # Static assets
-├── environments/      # Environment configurations
-└── utils/             # Util functions
+│   ├── commons/           # Components used by multiple other components
+│   ├── dashboard/         # Components for displaying the saved dashboard
+│   ├── error-handling/    # Components for errror handling
+│   ├── manage-dashboards/ # Components for the screens for creating a dashboard
+│   ├── manage-data/       # Components for the manage-data screens
+│   ├── models/            # TypeScript interfaces/models
+│   ├── navigation/        # Nav bar components and layout
+│   ├── services/          # Data and business logic services
+│   ├── track-progress/    # Components for the track-progress screens
+│   └── utils/             # Util functions
+├── assets/                # Static assets
+└── environments/          # Environment configurations
 ```
 
 -----
@@ -106,11 +111,16 @@ src/
 To run the unit tests:
 
 ```bash
-npm ci
-npx playwright install
-npx playwright install-deps
 npm run test:single-run
 ```
+
+To run the unit tests with code coverage:
+
+```bash
+npm run test:code-coverage
+```
+
+Note: Playwright browsers are automatically installed via the postinstall script when running `npm install`.
 
 To run the end-to-end tests, use the following command:
 

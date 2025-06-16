@@ -67,6 +67,7 @@ describe('StateService', () => {
     });
 
     const req = httpMock.expectOne(baseUrl);
+
     expect(req.request.method).toBe('GET');
     req.flush(dummyStates);
   });

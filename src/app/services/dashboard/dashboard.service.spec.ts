@@ -93,6 +93,7 @@ describe('DashboardService', () => {
    */
   it('should initialize with empty dashboards', () => {
     const dashboards = service.getDashboardsArray();
+
     expect(dashboards).toEqual([]);
     expect(service.getCurrentDashboard()).toBeNull();
   });
@@ -105,6 +106,7 @@ describe('DashboardService', () => {
     service.saveDashboard(mockDashboard1);
 
     const dashboards = service.getDashboardsArray();
+
     expect(dashboards.length).toBe(1);
     expect(dashboards[0]).toEqual(mockDashboard1);
     expect(service.getCurrentDashboard()).toEqual(mockDashboard1);
@@ -132,6 +134,7 @@ describe('DashboardService', () => {
     service.saveDashboard(mockDashboard2);
 
     const dashboards = service.getDashboardsArray();
+
     expect(dashboards.length).toBe(2);
     expect(dashboards[0]).toEqual(mockDashboard1);
     expect(dashboards[1]).toEqual(mockDashboard2);
@@ -154,6 +157,7 @@ describe('DashboardService', () => {
     service.updateDashboard(0, updatedDashboard);
 
     const dashboards = service.getDashboardsArray();
+
     expect(dashboards[0].name).toBe('Updated Dashboard 1');
     expect(dashboards[1]).toEqual(mockDashboard2);
   });
@@ -169,6 +173,7 @@ describe('DashboardService', () => {
     service.updateDashboard(5, mockDashboard2);
 
     const dashboards = service.getDashboardsArray();
+
     expect(dashboards.length).toBe(1);
     expect(dashboards[0]).toEqual(mockDashboard1);
   });
@@ -184,6 +189,7 @@ describe('DashboardService', () => {
     service.deleteDashboard(0);
 
     const dashboards = service.getDashboardsArray();
+
     expect(dashboards.length).toBe(1);
     expect(dashboards[0]).toEqual(mockDashboard2);
   });
@@ -200,6 +206,7 @@ describe('DashboardService', () => {
     service.deleteDashboard(5);
 
     const dashboards = service.getDashboardsArray();
+
     expect(dashboards.length).toBe(2);
   });
 
@@ -225,9 +232,11 @@ describe('DashboardService', () => {
     expect(service.getCurrentDashboard()).toBeNull();
 
     service.setCurrentDashboard(mockDashboard1);
+
     expect(service.getCurrentDashboard()).toEqual(mockDashboard1);
 
     service.setCurrentDashboard(null);
+
     expect(service.getCurrentDashboard()).toBeNull();
   });
 
@@ -241,6 +250,7 @@ describe('DashboardService', () => {
     service.loadDashboardsFromLocalStorage();
 
     const dashboards = service.getDashboardsArray();
+
     expect(dashboards.length).toBe(2);
     // Compare properties without expecting exact Date object match
     expect(dashboards[0].name).toBe(mockDashboard1.name);
@@ -263,8 +273,9 @@ describe('DashboardService', () => {
     service.loadDashboardsFromLocalStorage();
 
     const dashboards = service.getDashboardsArray();
+
     expect(dashboards).toEqual([]);
-    expect(console.error).toHaveBeenCalled();
+    expect(console.error).toHaveBeenCalledWith('Error loading dashboards from localStorage:', jasmine.any(Error));
   });
 
   /**
@@ -275,6 +286,7 @@ describe('DashboardService', () => {
     service.loadDashboardsFromLocalStorage();
 
     const dashboards = service.getDashboardsArray();
+
     expect(dashboards).toEqual([]);
   });
 
@@ -309,15 +321,18 @@ describe('DashboardService', () => {
     service.saveDashboard(dashboard3);
 
     const programDashboards = service.findDashboardsBySelection('program', 1);
+
     expect(programDashboards.length).toBe(2);
     expect(programDashboards[0]).toEqual(mockDashboard1);
     expect(programDashboards[1]).toEqual(dashboard3);
 
     const focusTopicDashboards = service.findDashboardsBySelection('focusTopic', 2);
+
     expect(focusTopicDashboards.length).toBe(1);
     expect(focusTopicDashboards[0]).toEqual(mockDashboard2);
 
     const noDashboards = service.findDashboardsBySelection('actionField', 5);
+
     expect(noDashboards.length).toBe(0);
   });
 
@@ -327,25 +342,29 @@ describe('DashboardService', () => {
    */
   it('should update dashboards signal reactively', () => {
     const dashboardsSignal = service.getDashboards();
-    
+
     // Initial state
     expect(dashboardsSignal()).toEqual([]);
 
     // Add dashboard
     service.saveDashboard(mockDashboard1);
+
     expect(dashboardsSignal()).toEqual([mockDashboard1]);
 
     // Add another dashboard
     service.saveDashboard(mockDashboard2);
+
     expect(dashboardsSignal()).toEqual([mockDashboard1, mockDashboard2]);
 
     // Update dashboard
     const updatedDashboard = { ...mockDashboard1, name: 'Updated' };
     service.updateDashboard(0, updatedDashboard);
+
     expect(dashboardsSignal()[0].name).toBe('Updated');
 
     // Delete dashboard
     service.deleteDashboard(0);
+
     expect(dashboardsSignal()).toEqual([mockDashboard2]);
   });
 
@@ -361,7 +380,7 @@ describe('DashboardService', () => {
 
     // Dashboard should still be added to memory
     expect(service.getDashboardsArray()).toEqual([mockDashboard1]);
-    expect(console.error).toHaveBeenCalled();
+    expect(console.error).toHaveBeenCalledWith('Error saving dashboards to localStorage:', jasmine.any(Error));
   });
 
   /**
@@ -421,6 +440,7 @@ describe('DashboardService', () => {
     service.saveDashboard(complexDashboard);
 
     const saved = service.getDashboard(0);
+
     expect(saved).toEqual(complexDashboard);
     expect(saved?.visualizations.length).toBe(2);
     expect(saved?.visualizations[0].chartType).toBe('bar');
@@ -433,17 +453,18 @@ describe('DashboardService', () => {
    */
   it('should handle date serialization correctly', () => {
     service.saveDashboard(mockDashboard1);
-    
+
     // Simulate page reload by loading from localStorage
     const savedJson = mockLocalStorage['itsc_dashboards'];
     const parsed = JSON.parse(savedJson);
-    
+
     // Dates should be serialized as strings
     expect(typeof parsed[0].createdDate).toBe('string');
-    
+
     // When loaded back, they should still work correctly
     service.loadDashboardsFromLocalStorage();
     const loaded = service.getDashboard(0);
+    
     expect(loaded?.createdDate).toBeDefined();
   });
 });

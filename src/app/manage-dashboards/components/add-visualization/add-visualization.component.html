@@ -1,13 +1,11 @@
 <div class="visualization-container">
   <div class="visualization-screen">
-    <!-- Header with Cancel Button -->
-    <div class="header-section">
-      <button mat-button (click)="onCancel()" class="back-button">
-        <mat-icon>arrow_back</mat-icon>
-        Back
-      </button>
-    </div>
-    
+    <!-- Back Button -->
+    <button mat-raised-button color="primary" (click)="onCancel()" class="back-button">
+      <mat-icon>arrow_back</mat-icon>
+      Back
+    </button>
+
     <div class="content-wrapper">
       <!-- Title -->
       <h1 class="page-title">{{ title }}</h1>
@@ -34,11 +32,11 @@
                 </mat-option>
               </mat-select>
             </mat-form-field>
-            
+
             <!-- Add Visualization Button -->
-            <button *ngIf="showAddButton && visualizationForm.get('selectedProjectAttribute')?.value" 
-                    mat-raised-button 
-                    color="primary" 
+            <button *ngIf="showAddButton && visualizationForm.get('selectedProjectAttribute')?.value"
+                    mat-raised-button
+                    color="primary"
                     (click)="onAddVisualization()"
                     class="add-visualization-button">
               <mat-icon>add</mat-icon>

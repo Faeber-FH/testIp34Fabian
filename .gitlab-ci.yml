@@ -39,9 +39,8 @@ test-frontend-job:
   image: node:18-bullseye
   script:
     - npm ci
-    - npx playwright install
-    - npx playwright install-deps
-    - npm run test:single-run
+    - npm run postinstall
+    - npm run test:code-coverage
   artifacts:
     reports:
       junit: test-results/unit-tests.xml
