@@ -2,6 +2,20 @@
 const eslint = require("@eslint/js");
 const tseslint = require("typescript-eslint");
 const angular = require("angular-eslint");
+const jasmine = require("eslint-plugin-jasmine");
+const globals = require("globals");
+
+const numericRuleLevels = { 2: 'error', 1: 'warn' };
+
+/** @type {import('eslint').Linter.RulesRecord} */
+const jasmineRules = Object.fromEntries(
+  Object.entries(jasmine.configs.recommended.rules).map(([ruleId, value]) => {
+    if (typeof value === 'number') {
+      return [ruleId, numericRuleLevels[value] ?? 'off'];
+    }
+    return [ruleId, value];
+  })
+);
 
 module.exports = tseslint.config(
   {
@@ -39,5 +53,17 @@ module.exports = tseslint.config(
       ...angular.configs.templateAccessibility,
     ],
     rules: {},
+  },
+  {
+    files: ["**/*.spec.ts"],
+    plugins: {
+      jasmine,
+    },
+    languageOptions: {
+      globals: {
+        ...globals.jasmine,
+      },
+    },
+    rules: jasmineRules,
   }
 );

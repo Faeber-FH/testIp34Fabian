@@ -20,14 +20,34 @@ describe('SearchFilterComponent', () => {
    * Creates the component instance and configures the testing module
    */
   beforeEach(async () => {
+    // Mock ResizeObserver to prevent cleanup errors
+    Object.defineProperty(window, 'ResizeObserver', {
+      writable: true,
+      value: class ResizeObserver {
+        /* eslint-disable @typescript-eslint/no-empty-function */
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+        /* eslint-enable @typescript-eslint/no-empty-function */
+      },
+    });
+
     await TestBed.configureTestingModule({
       imports: [SearchFilterComponent, BrowserAnimationsModule]
     })
     .compileComponents();
-    
+
     fixture = TestBed.createComponent(SearchFilterComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
+  });
+
+  /**
+   * Clean up after each test
+   * Properly destroy the fixture to avoid memory leaks
+   */
+  afterEach(() => {
+    fixture.destroy();
   });
 
   /**
