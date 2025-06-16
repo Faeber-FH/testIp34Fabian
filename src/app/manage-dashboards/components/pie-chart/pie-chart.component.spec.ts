@@ -541,7 +541,7 @@ describe('PieChartComponent', () => {
 
     setTimeout(() => {
       expect(document.querySelector).toHaveBeenCalledWith('.pie-chart-container');
-      expect(mockResizeObserver.observe).toHaveBeenCalled();
+      expect(mockResizeObserver.observe).toHaveBeenCalledWith(jasmine.any(Object));
       // Check that the observed element is the mock container
       const observedElement = mockResizeObserver.observe.calls.mostRecent().args[0];
       
