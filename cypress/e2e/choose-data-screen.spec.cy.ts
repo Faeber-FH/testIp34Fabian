@@ -1,3 +1,4 @@
+/// <reference types="cypress" />
 describe('Choose Data Screen', () => {
   const cards = [
     { icon: 'rocket_launch', title: 'Action Field', route: '/manage-data/action-field/add' },

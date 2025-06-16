@@ -1,3 +1,4 @@
+/// <reference types="cypress" />
 describe('Action Field Form', () => {
   const baseUrl = '/manage-data/action-field/add';
 

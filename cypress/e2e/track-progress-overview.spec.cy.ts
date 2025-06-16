@@ -1,3 +1,4 @@
+/// <reference types="cypress" />
 describe('Track Progress - Project Overview', () => {
   beforeEach(() => {
     cy.visit('/track-progress');
