@@ -40,6 +40,8 @@ Frontend application for IT Strategy Controlling. This project provides the user
    npm install
    ```
 
+   Note: Playwright browsers will be automatically installed after npm install completes.
+
 3. Start the development server:
 
    ```bash
@@ -108,11 +110,10 @@ src/
 To run the unit tests:
 
 ```bash
-npm ci
-npx playwright install
-npx playwright install-deps
 npm run test:single-run
 ```
+
+Note: Playwright browsers are automatically installed via the postinstall script when running `npm install`.
 
 To run the end-to-end tests, use the following command:
 
