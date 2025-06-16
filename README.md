@@ -85,10 +85,10 @@ src/
 │   ├── models/            # TypeScript interfaces/models
 │   ├── navigation/        # Nav bar components and layout
 │   ├── services/          # Data and business logic services
-│   └── track-progress/    # Components for the track-progress screens
+│   ├── track-progress/    # Components for the track-progress screens
+│   └── utils/             # Util functions
 ├── assets/                # Static assets
-├── environments/          # Environment configurations
-└── utils/                 # Util functions
+└── environments/          # Environment configurations
 ```
 
 -----

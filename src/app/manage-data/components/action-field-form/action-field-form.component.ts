@@ -13,7 +13,7 @@ import {NgIf} from '@angular/common';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { ErrorDisplayComponent } from '../../../error-handling/error-display/error-display.component';
-import { noWhitespaceValidator } from '../../../../utils/no-whitespace-validator';
+import { noWhitespaceValidator } from '../../../utils/no-whitespace-validator';
 
 /**
  * Action Field Form Component

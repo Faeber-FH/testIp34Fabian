@@ -15,7 +15,7 @@ import { FocusTopic } from '../../../models/focus-topic.model';
 import { Subject, takeUntil } from 'rxjs';
 import { CommonModule, NgIf } from '@angular/common';
 import { ErrorDisplayComponent } from '../../../error-handling/error-display/error-display.component';
-import { noWhitespaceValidator } from '../../../../utils/no-whitespace-validator';
+import { noWhitespaceValidator } from '../../../utils/no-whitespace-validator';
 
 /**
  * Focus Topic Form Component

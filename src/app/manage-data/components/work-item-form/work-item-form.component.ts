@@ -19,7 +19,7 @@ import { CategoryService } from '../../../services/category/category.service';
 import { CommonModule, NgIf } from '@angular/common';
 import { catchError, EMPTY, forkJoin, Subject, takeUntil } from 'rxjs';
 import { ErrorDisplayComponent } from '../../../error-handling/error-display/error-display.component';
-import { noWhitespaceValidator } from '../../../../utils/no-whitespace-validator';
+import { noWhitespaceValidator } from '../../../utils/no-whitespace-validator';
 
 /**
  * Component for managing work items.
