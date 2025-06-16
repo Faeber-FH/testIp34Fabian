@@ -80,6 +80,7 @@ public/                    #Contains the favicon
 │
 src/
 ├── app/
+│   ├── commons/           # Components used by multiple other components
 │   ├── dashboard/         # Components for displaying the saved dashboard
 │   ├── error-handling/    # Components for errror handling
 │   ├── manage-dashboards/ # Components for the screens for creating a dashboard
