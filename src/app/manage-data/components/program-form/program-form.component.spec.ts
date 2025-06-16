@@ -126,7 +126,7 @@ describe('ProgramFormComponent', () => {
     component.onSubmit();
     tick();
 
-    expect(mockProgramService.addProgram).toHaveBeenCalledWith(newProgram);
+    expect(mockProgramService.addProgram).toHaveBeenCalledWith({ name: 'Test Program' } as Program);
     expect(mockRouter.navigate).toHaveBeenCalledWith(['/manage-data']);
   }));
 

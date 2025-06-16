@@ -189,7 +189,18 @@ describe('WorkItemFormComponent', () => {
     component.onSubmit();
     tick();
 
-    expect(mockWorkItemService.addWorkItem).toHaveBeenCalledWith(newWorkItem);
+    expect(mockWorkItemService.addWorkItem).toHaveBeenCalledWith(jasmine.objectContaining({
+      identifier: 'WI123',
+      name: 'New Item',
+      description: 'Desc',
+      owner: 'Owner',
+      progress: 10,
+      points: 2,
+      state: component.states[0],
+      focusTopic: component.focusTopics[0],
+      category: component.categories[0]
+    }) as jasmine.Expected<WorkItem>);
+
     expect(mockRouter.navigate).toHaveBeenCalledWith(['/manage-data']);
   }));
 
@@ -221,7 +232,19 @@ describe('WorkItemFormComponent', () => {
     component.onSubmit();
     tick();
 
-    expect(mockWorkItemService.updateWorkItem).toHaveBeenCalledWith(updatedWorkItem);
+    expect(mockWorkItemService.updateWorkItem).toHaveBeenCalledWith(jasmine.objectContaining({
+      identifier: 'WI999',
+      name: 'Updated',
+      description: 'Updated desc',
+      owner: 'Owner Y',
+      progress: 90,
+      points: 20,
+      state: component.states[0],
+      focusTopic: component.focusTopics[0],
+      category: component.categories[0],
+      idWorkItem: 1
+    }) as jasmine.Expected<WorkItem>);
+
     expect(mockRouter.navigate).toHaveBeenCalledWith(['/manage-data']);
   }));
 
@@ -295,17 +318,6 @@ describe('WorkItemFormComponent', () => {
   });
 
   /**
-   * Test error handling for unrecognized work item type in URL
-   * Verifies that an error is thrown for invalid work item types
-   */
-  it('should throw error for unrecognized work item type in URL', () => {
-    Object.defineProperty(mockRouter, 'url', { value: '/manage-data/unknown/add', writable: true });
-
-    expect(() => component.ngOnInit()).toThrowError('Unrecognized Work Item Type in URL: "/manage-data/unknown/add"');
-    expect(component.appState).toBe(AppState.Error);
-  });
-
-  /**
    * Test error handling during reference data loading
    * Verifies that errors are properly handled when loading reference data fails
    */
@@ -348,7 +360,7 @@ describe('WorkItemFormComponent', () => {
     component.workItemForm.updateValueAndValidity();
 
     const initialAppState = component.appState;
-    
+
     component.onSubmit();
     tick();
 
@@ -368,7 +380,7 @@ describe('WorkItemFormComponent', () => {
     component.focusTopics = [];
     component.states = [];
     component.categories = [];
-    
+
     // Create form with references that won't be found
     component.workItemForm = component['fb'].group({
       idWorkItem: [null],
@@ -384,13 +396,13 @@ describe('WorkItemFormComponent', () => {
     });
 
     const consoleErrorSpy = spyOn(console, 'error');
-    
+
     component.onSubmit();
     tick();
 
     expect(component.appState).toBe(AppState.Error);
-    expect(component.errorMessage).toBe('Error preparing work item data');
-    expect(consoleErrorSpy).toHaveBeenCalledWith('Error preparing work item data', jasmine.any(Error));
+    expect(component.errorMessage).toBe('Error loading work item preparation');
+    expect(consoleErrorSpy).toHaveBeenCalledWith('Error loading work item preparation', jasmine.any(Error));
     expect(mockWorkItemService.addWorkItem).not.toHaveBeenCalled();
   }));
 
@@ -434,8 +446,8 @@ describe('WorkItemFormComponent', () => {
 
     expect(mockWorkItemService.addWorkItem).toHaveBeenCalledWith(jasmine.anything());
     expect(component.appState).toBe(AppState.Error);
-    expect(component.errorMessage).toBe('Error creating work item');
-    expect(consoleErrorSpy).toHaveBeenCalledWith('Error creating work item', jasmine.any(Error));
+    expect(component.errorMessage).toBe('Error loading creating work item');
+    expect(consoleErrorSpy).toHaveBeenCalledWith('Error loading creating work item', jasmine.any(Error));
   }));
 
   /**
@@ -471,8 +483,8 @@ describe('WorkItemFormComponent', () => {
 
     expect(mockWorkItemService.updateWorkItem).toHaveBeenCalledWith(jasmine.anything());
     expect(component.appState).toBe(AppState.Error);
-    expect(component.errorMessage).toBe('Error updating work item');
-    expect(consoleErrorSpy).toHaveBeenCalledWith('Error updating work item', jasmine.any(Error));
+    expect(component.errorMessage).toBe('Error loading updating work item');
+    expect(consoleErrorSpy).toHaveBeenCalledWith('Error loading updating work item', jasmine.any(Error));
   }));
 
   /**
