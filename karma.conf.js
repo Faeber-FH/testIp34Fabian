@@ -8,8 +8,9 @@ module.exports = function (config) {
       require('karma-jasmine-html-reporter'),
       require('karma-coverage'),
       require('@angular-devkit/build-angular/plugins/karma'),
+      require('karma-junit-reporter'),
     ],
-    reporters: ['progress', 'kjhtml'],
+    reporters: ['progress', 'kjhtml', 'coverage', 'junit'],
     browsers: ['ChromiumHeadless'],
     singleRun: false,
     restartOnFileChange: true,
@@ -18,5 +19,18 @@ module.exports = function (config) {
     browserDisconnectTimeout: 10000,
     browserDisconnectTolerance: 3,
     browserNoActivityTimeout: 60000,
+    coverageReporter: {
+      dir: require('path').join(__dirname, 'coverage'),
+      subdir: '.',
+      reporters: [
+        { type: 'cobertura', subdir: '.', file: 'cobertura-coverage.xml' },
+        { type: 'html' }
+      ]
+    },
+    junitReporter: {
+      outputDir: 'test-results',
+      outputFile: 'unit-tests.xml',
+      useBrowserName: false
+    },
   });
 };

@@ -44,9 +44,14 @@ test-frontend-job:
     - npm run test:single-run
   artifacts:
     reports:
-      junit: test-results/junit.xml
+      junit: test-results/unit-tests.xml
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage/cobertura-coverage.xml
     paths:
       - coverage/
+      - test-results/
+    coverage: '/Total Line Coverage: (\d+\.\d{2})%/'
   needs: [build-frontend-job]
   only: [merge_requests, main, dev]
 
