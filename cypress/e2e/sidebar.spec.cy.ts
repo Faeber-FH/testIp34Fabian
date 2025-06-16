@@ -1,8 +1,9 @@
+/// <reference types="cypress" />
 describe('Sidebar Navigation', () => {
   const routes = [
     { path: '/dashboard', name: 'Dashboard', icon: 'home' },
     { path: '/manage-data', name: 'Manage Data', icon: 'storage' },
-    { path: '/manage-visualizations', name: 'Manage Visualizations', icon: 'insert_chart_outlined' },
+    { path: '/manage-dashboards', name: 'Manage Dashboards', icon: 'insert_chart_outlined' },
     { path: '/track-progress', name: 'Track Progress', icon: 'rocket_launch' },
     { path: '/permissions', name: 'Permissions', icon: 'key' }
   ];
@@ -20,7 +21,7 @@ describe('Sidebar Navigation', () => {
   });
 
   it('should display all navigation links with correct icons and names', () => {
-    routes.forEach(({ path, name, icon }) => {
+    routes.forEach(({ name, icon }) => {
       cy.get('mat-nav-list a.nav-item')
         .contains('span.nav-text', name)
         .parents('a.nav-item')
@@ -31,7 +32,7 @@ describe('Sidebar Navigation', () => {
   });
 
   it('should navigate correctly when a sidebar link is clicked', () =>
-    routes.forEach(({path, name, icon}) => {
+    routes.forEach(({path, name}) => {
       cy.visit('/');
 
       cy.get('mat-nav-list a.nav-item')

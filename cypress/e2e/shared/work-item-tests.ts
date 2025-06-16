@@ -1,3 +1,4 @@
+/// <reference types="cypress" />
 export function generateWorkItemTests(type: string, title: string, itemId: number) {
   const baseUrl = `/manage-data/${type}`;
 

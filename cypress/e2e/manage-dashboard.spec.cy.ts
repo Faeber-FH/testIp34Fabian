@@ -1,3 +1,4 @@
+/// <reference types="cypress" />
 describe('Manage Dashboard', () => {
   beforeEach(() => {
     cy.visit('/manage-dashboards');
