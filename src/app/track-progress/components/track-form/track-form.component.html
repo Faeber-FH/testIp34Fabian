@@ -1,0 +1,77 @@
+@if (appState === AppState.Ready && projectForm) {
+  <div class="list-container">
+    <div class="toolbar">
+      <h2>{{ formTitle }}</h2>
+    </div>
+
+    <div class="form-container">
+      <form [formGroup]="projectForm" (ngSubmit)="onSubmit()" class="project-form">
+
+        <div class="form-section">
+          <div class="form-section-title">Progress Information</div>
+          <mat-grid-list cols="3" rowHeight="85px" gutterSize="16px">
+            <!-- Project Name -->
+            <mat-grid-tile>
+              <div class="custom-tile-content">
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>Project Name</mat-label>
+                  <input matInput formControlName="name" placeholder="Enter project name">
+                </mat-form-field>
+              </div>
+            </mat-grid-tile>
+
+            <!-- Progress -->
+            <mat-grid-tile>
+              <div class="custom-tile-content">
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>Progress</mat-label>
+                  <input matInput formControlName="progress" type="number" min=0 max=100>
+                  <span matTextSuffix>%</span>
+                </mat-form-field>
+              </div>
+            </mat-grid-tile>
+
+            <!-- State -->
+            <mat-grid-tile>
+              <div class="custom-tile-content">
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>State</mat-label>
+                  <mat-select formControlName="state">
+                    @for (state of states; track state) {
+                      <mat-option [value]="state.idState">{{ state.name }}</mat-option>
+                    }
+                  </mat-select>
+                </mat-form-field>
+              </div>
+            </mat-grid-tile>
+
+            <!-- Phase -->
+            <mat-grid-tile>
+              <div class="custom-tile-content">
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>Phase</mat-label>
+                  <mat-select formControlName="phase">
+                    @for (phase of phases; track phase) {
+                      <mat-option [value]="phase.idPhase">{{ phase.name }}</mat-option>
+                    }
+                  </mat-select>
+                </mat-form-field>
+              </div>
+            </mat-grid-tile>
+          </mat-grid-list>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="actions">
+          <button mat-raised-button color="primary" type="submit" [disabled]="projectForm.invalid"
+                  *ngIf="!isViewMode">
+            {{ isEditMode ? 'Save Changes' : 'Save' }}
+          </button>
+          <button mat-raised-button type="button" (click)="onCancel()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+} @else if (appState === AppState.Error) {
+  <app-error-display [errorMessage]="errorMessage" (backClicked)="onCancel()"></app-error-display>
+}

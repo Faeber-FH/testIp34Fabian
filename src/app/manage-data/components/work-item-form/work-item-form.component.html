@@ -1,0 +1,122 @@
+@if (appState === AppState.Ready && workItemForm) {
+  <div class="work-item-form-container">
+      <div class="toolbar">
+          <h2>{{ formTitle }}</h2>
+      </div>
+
+      <div class="form-container">
+          <form [formGroup]="workItemForm" (ngSubmit)="onSubmit()">
+
+              <div class="form-section">
+                  <div class="form-section-title">Work Item Information</div>
+                  <mat-grid-list cols="2" rowHeight="85px" gutterSize="16px">
+                      <!-- Identifier -->
+                      <mat-grid-tile>
+                          <div class="custom-tile-content">
+                              <mat-form-field appearance="outline" class="full-width">
+                                  <mat-label>Identifier</mat-label>
+                                  <input matInput formControlName="identifier" placeholder="Enter identifier">
+                              </mat-form-field>
+                          </div>
+                      </mat-grid-tile>
+
+                      <!-- Name -->
+                      <mat-grid-tile>
+                          <div class="custom-tile-content">
+                              <mat-form-field appearance="outline" class="full-width">
+                                  <mat-label>Name</mat-label>
+                                  <input matInput formControlName="name" placeholder="Enter name">
+                              </mat-form-field>
+                          </div>
+                      </mat-grid-tile>
+
+                      <!-- Owner -->
+                      <mat-grid-tile>
+                          <div class="custom-tile-content">
+                              <mat-form-field appearance="outline" class="full-width">
+                                  <mat-label>Owner</mat-label>
+                                  <input matInput formControlName="owner" placeholder="Owner name">
+                              </mat-form-field>
+                          </div>
+                      </mat-grid-tile>
+                  </mat-grid-list>
+
+                  <!-- Description -->
+                  <mat-form-field appearance="outline" class="full-width">
+                      <mat-label>Description</mat-label>
+                      <textarea matInput formControlName="description" rows="4" placeholder="Enter description"></textarea>
+                  </mat-form-field>
+              </div>
+
+              <div class="form-section">
+                  <div class="form-section-title">Progress & Points</div>
+                  <mat-grid-list cols="2" rowHeight="85px" gutterSize="16px">
+                      <!-- Progress -->
+                      <mat-grid-tile>
+                          <div class="custom-tile-content">
+                              <mat-form-field appearance="outline" class="full-width">
+                                  <mat-label>Progress</mat-label>
+                                  <input matInput formControlName="progress" type="number" min=0 max=100>
+                                  <span matTextSuffix>%</span>
+                              </mat-form-field>
+                          </div>
+                      </mat-grid-tile>
+
+                      <!-- Points -->
+                      <mat-grid-tile>
+                          <div class="custom-tile-content">
+                              <mat-form-field appearance="outline" class="full-width">
+                                  <mat-label>Points</mat-label>
+                                  <input matInput formControlName="points" type="number" min=0 max=30>
+                              </mat-form-field>
+                          </div>
+                      </mat-grid-tile>
+                  </mat-grid-list>
+              </div>
+
+              <div class="form-section">
+                  <div class="form-section-title">Classification</div>
+                  <mat-grid-list cols="2" rowHeight="85px" gutterSize="16px">
+                      <!-- State -->
+                      <mat-grid-tile>
+                          <div class="custom-tile-content">
+                              <mat-form-field appearance="outline" class="full-width">
+                                  <mat-label>State</mat-label>
+                                  <mat-select formControlName="state">
+                                      @for (state of states; track state) {
+                                      <mat-option [value]="state.idState">{{ state.name }}</mat-option>
+                                      }
+                                  </mat-select>
+                              </mat-form-field>
+                          </div>
+                      </mat-grid-tile>
+
+                      <!-- Focus Topic -->
+                      <mat-grid-tile>
+                          <div class="custom-tile-content">
+                              <mat-form-field appearance="outline" class="full-width">
+                                  <mat-label>Focus Topic</mat-label>
+                                  <mat-select formControlName="focusTopic">
+                                      @for (focusTopic of focusTopics; track focusTopic) {
+                                      <mat-option [value]="focusTopic.idFocusTopic">{{ focusTopic.name }}</mat-option>
+                                      }
+                                  </mat-select>
+                              </mat-form-field>
+                          </div>
+                      </mat-grid-tile>
+
+                  </mat-grid-list>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="actions">
+              <button mat-raised-button color="primary" type="submit" [disabled]="workItemForm.invalid"
+                *ngIf="!isViewMode">{{ isEditMode ? 'Save Changes' : 'Save' }}</button>
+              <button mat-raised-button type="button" (click)="onCancel()">Cancel</button>
+              </div>
+          </form>
+      </div>
+  </div>
+} @else if (appState === AppState.Error) {
+  <app-error-display [errorMessage]="errorMessage" (backClicked)="onCancel()"></app-error-display>
+}

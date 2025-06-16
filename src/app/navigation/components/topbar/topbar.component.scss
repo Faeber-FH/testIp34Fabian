@@ -1,0 +1,28 @@
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px;
+  height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  background-color: white;
+
+  border-bottom: 1px solid black;
+
+  .title {
+    font-weight: bold;
+  }
+
+  .subtitle {
+    font-size: 0.9em;
+    color: #666;
+  }
+
+  .profile-section {
+    display: flex;
+    align-items: center;
+  }
+}

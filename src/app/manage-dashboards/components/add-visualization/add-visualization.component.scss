@@ -1,0 +1,281 @@
+.visualization-container {
+  min-height: calc(100vh - 6rem); // 4rem topbar + 2rem app-content padding
+  background-color: #f5f5f5;
+
+  .visualization-screen {
+    min-height: inherit;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+}
+
+.back-button {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+
+  mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.content-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  max-width: 800px;
+  width: 100%;
+  margin: 0 auto;
+  background-color: #f5f5f5;
+}
+
+.page-title {
+  font-size: 32px;
+  font-weight: 500;
+  color: #333;
+  text-align: center;
+  margin: 0 0 12px 0;
+}
+
+.page-subtitle {
+  font-size: 16px;
+  color: #666;
+  text-align: center;
+  margin: 0 0 40px 0;
+}
+
+.form-container {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  padding: 40px;
+  width: 100%;
+  max-width: 600px;
+  margin-bottom: 32px;
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.visualization-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.form-section {
+  .section-title {
+    font-size: 18px;
+    font-weight: 500;
+    color: #444;
+    margin: 0 0 16px 0;
+  }
+}
+
+.dropdown-field {
+  width: 100%;
+
+  ::ng-deep .mat-mdc-form-field {
+    width: 100%;
+  }
+
+  ::ng-deep .mat-mdc-form-field-flex {
+    height: 56px;
+  }
+
+  ::ng-deep .mat-mdc-select-trigger {
+    font-size: 16px;
+  }
+}
+
+// Shared icon styles
+%large-icon {
+  font-size: 64px;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 24px;
+  display: block;
+}
+
+// Info and warning cards
+.no-data-card,
+.info-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  padding: 60px 40px;
+  text-align: center;
+  width: 100%;
+  max-width: 600px;
+  animation: fadeIn 0.3s ease-in;
+  margin: 0 auto;
+
+  mat-icon {
+    @extend %large-icon;
+  }
+
+  h3 {
+    font-size: 24px;
+    font-weight: 500;
+    color: #333;
+    margin: 0 0 16px 0;
+  }
+
+  p {
+    font-size: 16px;
+    color: #666;
+    margin: 0 0 12px 0;
+    line-height: 1.6;
+
+    strong {
+      color: #333;
+      font-weight: normal;
+      background: #f5f5f5;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    &.hint-text {
+      font-size: 14px;
+      color: #999;
+      margin-top: 16px;
+    }
+  }
+}
+
+.no-data-card mat-icon {
+  color: #ff9800;
+}
+
+.info-card mat-icon {
+  color: #2196f3;
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
+  gap: 16px;
+
+  p {
+    font-size: 16px;
+    color: #666;
+    margin: 0;
+  }
+}
+
+.visualization-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeIn 0.3s ease-in;
+
+  .visualization-preview-title {
+    font-size: 24px;
+    font-weight: 500;
+    color: #333;
+    text-align: center;
+    margin: 0 0 32px 0;
+  }
+}
+
+.chart-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  padding: 40px;
+  width: 100%;
+  margin-bottom: 24px;
+
+  .chart-title {
+    font-size: 20px;
+    font-weight: 500;
+    color: #333;
+    margin: 0 0 24px 0;
+    text-align: center;
+  }
+
+  app-pie-chart,
+  app-bar-chart {
+    display: block;
+    width: 100%;
+  }
+}
+
+.add-visualization-button {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+
+  mat-icon {
+    @extend %large-icon;
+    color: #e0e0e0;
+    margin: 0 auto 16px;
+  }
+
+  p {
+    font-size: 16px;
+    color: #999;
+    margin: 0;
+  }
+}
+
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .content-wrapper {
+    padding: 20px;
+  }
+
+  .page-title {
+    font-size: 28px;
+  }
+
+  .form-container,
+  .no-data-card,
+  .info-card {
+    padding: 24px;
+  }
+
+  .chart-card {
+    padding: 24px;
+
+    .chart-title {
+      font-size: 18px;
+    }
+  }
+}

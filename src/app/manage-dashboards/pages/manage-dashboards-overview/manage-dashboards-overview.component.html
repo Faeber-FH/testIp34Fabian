@@ -1,0 +1,156 @@
+<div class="overview-container">
+  <!-- Selection Screen -->
+  <div *ngIf="currentScreen === 'selection'" class="selection-screen">
+    <div class="content-wrapper">
+      <h1 class="page-title">Create Dashboard</h1>
+      <p class="page-subtitle">Select the data source for your dashboard</p>
+
+      <!-- Error Message -->
+      <div *ngIf="appState === AppState.Error" class="error-message">
+        <p>Failed to load data. Please try again.</p>
+        <button mat-raised-button (click)="loadDataForSelectionType(visualizationForm.get('selectionType')?.value || 'focusTopic')">Try Again</button>
+      </div>
+
+      <!-- Form Container -->
+      <div *ngIf="appState !== AppState.Error" class="form-container">
+        <form [formGroup]="visualizationForm" class="visualization-configuration-form">
+          <!-- Selection Type -->
+          <div class="form-section">
+            <h3 class="section-title">1. Choose Data Source</h3>
+            <mat-form-field appearance="fill" class="dropdown-field">
+              <mat-label>Select Type</mat-label>
+              <mat-select formControlName="selectionType" required>
+                <mat-option *ngFor="let type of selectionTypes" [value]="type.value">
+                  {{ type.label }}
+                </mat-option>
+              </mat-select>
+              <mat-error *ngIf="visualizationForm.get('selectionType')?.hasError('required')">
+                Type selection is required.
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <!-- Selected Item -->
+          <div class="form-section" *ngIf="visualizationForm.get('selectionType')?.value">
+            <div *ngIf="isLoadingData" class="dropdown-loading">
+              <mat-spinner diameter="30"></mat-spinner>
+              <span>Loading...</span>
+            </div>
+            <h3 *ngIf="!isLoadingData" class="section-title">2. Select
+              {{ visualizationForm.get('selectionType')?.value === 'program' ? 'Program' :
+                visualizationForm.get('selectionType')?.value === 'actionField' ? 'Action Field' :
+                'Focus Topic' }}
+            </h3>
+            <mat-form-field *ngIf="!isLoadingData" appearance="fill" class="dropdown-field">
+              <mat-label>
+                Choose a{{ visualizationForm.get('selectionType')?.value === 'actionField' ? 'n' : '' }}
+                {{ visualizationForm.get('selectionType')?.value === 'program' ? 'Program' :
+                  visualizationForm.get('selectionType')?.value === 'actionField' ? 'Action Field' :
+                  'Focus Topic' }}
+              </mat-label>
+              <mat-select formControlName="selectedItem" required>
+                <ng-container *ngIf="visualizationForm.get('selectionType')?.value === 'program'">
+                  <mat-option *ngFor="let item of programs" [value]="item.idProgram">
+                    {{ item.name }}
+                  </mat-option>
+                </ng-container>
+                <ng-container *ngIf="visualizationForm.get('selectionType')?.value === 'actionField'">
+                  <mat-option *ngFor="let item of actionFields" [value]="item.idActionField">
+                    {{ item.name }}
+                  </mat-option>
+                </ng-container>
+                <ng-container *ngIf="visualizationForm.get('selectionType')?.value === 'focusTopic'">
+                  <mat-option *ngFor="let item of focusTopics" [value]="item.idFocusTopic">
+                    {{ item.name }}
+                  </mat-option>
+                </ng-container>
+              </mat-select>
+              <mat-error *ngIf="visualizationForm.get('selectedItem')?.hasError('required')">
+                Selection is required.
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <!-- Data Type (only for Focus Topic) -->
+          <div class="form-section" *ngIf="visualizationForm.get('selectionType')?.value === 'focusTopic' && !isLoadingData">
+            <h3 class="section-title">3. Select Data Type</h3>
+            <mat-form-field appearance="fill" class="dropdown-field">
+              <mat-label>Choose what to visualize</mat-label>
+              <mat-select formControlName="dataType" required>
+                <mat-option *ngFor="let type of dataTypes" [value]="type.value">
+                  {{ type.label }}
+                </mat-option>
+              </mat-select>
+              <mat-error *ngIf="visualizationForm.get('dataType')?.hasError('required')">
+                Data Type is required.
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <!-- Number of Visualizations -->
+          <div class="form-section" *ngIf="visualizationForm.get('selectionType')?.value && !isLoadingData">
+            <h3 class="section-title">{{ getDropdownCount() + 1 }}. Number of Visualizations</h3>
+            <mat-form-field appearance="fill" class="dropdown-field">
+              <mat-label>Choose number of visualizations</mat-label>
+              <mat-select formControlName="visualizationCount" required>
+                <mat-option *ngFor="let count of visualizationCounts" [value]="count.value">
+                  {{ count.label }}
+                </mat-option>
+              </mat-select>
+              <mat-error *ngIf="visualizationForm.get('visualizationCount')?.hasError('required')">
+                Number of visualizations is required.
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="action-section">
+            <button mat-raised-button color="primary"
+                    (click)="onAddVisualization()"
+                    [disabled]="!visualizationForm.valid"
+                    class="create-button">
+              <mat-icon>insert_chart</mat-icon>
+              Create Dashboard
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard Screen: Create Dashboard Component -->
+  <div *ngIf="currentScreen === 'dashboard'">
+    <app-create-dashboard
+      #dashboardComponent
+      [selectionType]="visualizationForm.get('selectionType')?.value"
+      [selectedItemId]="getSelectedItemId()"
+      [selectedItemName]="getSelectedItemName()"
+      [dataType]="selectedDataType || undefined"
+      [visualizationCount]="visualizationForm.get('visualizationCount')?.value || 4"
+      [projects]="filteredProjects"
+      [workItems]="filteredWorkItems"
+      (cancelDashboard)="onCancelDashboard()"
+      (saveDashboard)="onSaveDashboard($event)"
+      (selectVisualizationTile)="onSelectVisualizationTile($event)">
+    </app-create-dashboard>
+  </div>
+
+  <!-- Visualization Screen: Add Visualization Component -->
+  <div *ngIf="currentScreen === 'visualization'">
+    <div *ngIf="isLoadingProjects || isLoadingWorkItems" class="loading-indicator">
+      <p>Loading {{ selectedSelectionType === 'focusTopic' && selectedDataType !== 'project' ? 'work items' : 'projects' }}...</p>
+    </div>
+
+    <app-add-visualization
+      *ngIf="!isLoadingProjects && !isLoadingWorkItems"
+      [projects]="selectedSelectionType !== 'focusTopic' || selectedDataType === 'project' ? filteredProjects : []"
+      [workItems]="selectedSelectionType === 'focusTopic' && selectedDataType !== 'project' ? filteredWorkItems : []"
+      [dataType]="selectedSelectionType === 'focusTopic' && selectedDataType !== 'project' ? 'workItem' : 'project'"
+      [title]="getVisualizationTitle()"
+      [workItemCategory]="getDataTypeLabel()"
+      [showAddButton]="isAddingVisualization"
+      [selectionType]="selectedSelectionType ? selectedSelectionType : undefined"
+      (cancelVisualization)="onCancelVisualization()"
+      (addVisualization)="onAddVisualizationToTile($event)">
+    </app-add-visualization>
+  </div>
+</div>

@@ -1,0 +1,36 @@
+@if (appState === AppState.Ready && actionFieldForm) {
+  <div class="action-field-form-container">
+    <div class="toolbar">
+      <h2>{{ formTitle }}</h2>
+    </div>
+
+    <div class="form-container">
+      <form [formGroup]="actionFieldForm" (ngSubmit)="onSubmit()">
+
+        <div class="form-section">
+          <div class="form-section-title">Action Field Information</div>
+          <!-- Name -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Name</mat-label>
+            <input matInput formControlName="name" placeholder="Enter action field name"/>
+          </mat-form-field>
+
+          <!-- Goal -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Goal</mat-label>
+            <textarea matInput formControlName="goal" rows="4" placeholder="Enter goal"></textarea>
+          </mat-form-field>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="actions">
+          <button mat-raised-button color="primary" type="submit" [disabled]="actionFieldForm.invalid"
+            *ngIf="!isViewMode">{{ isEditMode ? 'Save Changes' : 'Save' }}</button>
+          <button mat-raised-button type="button" (click)="onCancel()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+} @else if (appState === AppState.Error) {
+  <app-error-display [errorMessage]="errorMessage" (backClicked)="onCancel()"></app-error-display>
+}

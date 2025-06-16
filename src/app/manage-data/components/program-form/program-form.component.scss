@@ -1,0 +1,44 @@
+.program-form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+  max-width: 1400px;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid black;
+  padding-bottom: 8px;
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.full-width {
+  width: 100%;
+}
+
+.form-container {
+  padding: 16px;
+  border-radius: 8px;
+}
+
+.form-section {
+  margin-bottom: 24px;
+}
+
+.form-section-title {
+  font-weight: 500;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #eeeeee;
+  padding-bottom: 8px;
+}
+
+.actions {
+  display: flex;
+  gap: 1rem;
+}

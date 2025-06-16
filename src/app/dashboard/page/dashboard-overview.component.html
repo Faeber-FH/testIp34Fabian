@@ -1,0 +1,91 @@
+@if (appState === AppState.Ready) {
+  <div class="dashboard-overview-container">
+    <div class="dashboard-content" *ngIf="dashboard; else noDashboard">
+      <!-- Dashboard Header -->
+      <div class="dashboard-header">
+        <h1 class="dashboard-title">{{ dashboard.name }}</h1>
+        <div class="dashboard-info">
+          <span class="info-item">
+            <mat-icon>calendar_today</mat-icon>
+            Created: {{ dashboard.createdDate | date:'medium' }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Visualization Grid -->
+      <div class="visualization-grid" [ngClass]="getGridClass()">
+        <mat-card *ngFor="let visualization of dashboard.visualizations"
+                  class="visualization-tile"
+                  [class.filled]="visualization.attribute !== ''">
+          
+          <!-- Only show filled tiles -->
+          <div *ngIf="visualization.attribute" class="filled-tile">
+            <div class="visualization-content">
+              <!-- Pie Chart -->
+              <ng-container *ngIf="visualization.chartType === 'pie'">
+                <h3 class="chart-title">{{ visualization.chartData.title }}</h3>
+                <app-pie-chart
+                  [data]="visualization.chartData.values || []"
+                  [labels]="visualization.chartData.labels || []"
+                  class="dashboard-chart">
+                </app-pie-chart>
+              </ng-container>
+
+              <!-- Bar Chart -->
+              <ng-container *ngIf="visualization.chartType === 'bar'">
+                <h3 class="chart-title">{{ visualization.chartData.title }}</h3>
+                <app-bar-chart
+                  [data]="visualization.chartData.values || []"
+                  [labels]="visualization.chartData.labels || []"
+                  [xAxisLabel]="visualization.chartData.xAxisLabel || ''"
+                  [yAxisLabel]="visualization.chartData.yAxisLabel || ''"
+                  class="dashboard-chart">
+                </app-bar-chart>
+              </ng-container>
+
+              <!-- String List -->
+              <ng-container *ngIf="visualization.chartType === 'list'">
+                <app-string-list
+                  [items]="visualization.chartData.items || []"
+                  [listTitle]="visualization.chartData.title || ''"
+                  class="dashboard-list">
+                </app-string-list>
+              </ng-container>
+            </div>
+          </div>
+
+          <!-- Empty tiles (should not appear in saved dashboards) -->
+          <div *ngIf="!visualization.attribute" class="empty-tile">
+            <mat-icon class="tile-icon">dashboard</mat-icon>
+            <p>No visualization</p>
+          </div>
+        </mat-card>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-buttons">
+        <button mat-raised-button color="primary" (click)="createNewDashboard()">
+          <mat-icon>add</mat-icon>
+          Create New Dashboard
+        </button>
+      </div>
+    </div>
+
+    <!-- No Dashboard Template -->
+    <ng-template #noDashboard>
+      <div class="no-dashboard">
+        <mat-icon class="empty-icon">dashboard</mat-icon>
+        <h2>No Dashboard Available</h2>
+        <p>You haven't created any dashboards yet.</p>
+        <button mat-raised-button color="primary" (click)="createNewDashboard()">
+          <mat-icon>add</mat-icon>
+          Create Your First Dashboard
+        </button>
+      </div>
+    </ng-template>
+  </div>
+
+  <!-- Error Display -->
+} @else if (appState === AppState.Error) {
+  <app-error-display [errorMessage]="errorMessage" (backClicked)="createNewDashboard()"></app-error-display>
+}

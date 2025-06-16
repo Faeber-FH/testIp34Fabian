@@ -1,0 +1,31 @@
+@if (appState === AppState.Ready && programForm) {
+  <div class="program-form-container">
+    <div class="toolbar">
+      <h2>{{ formTitle }}</h2>
+    </div>
+
+    <div class="form-container">
+      <form [formGroup]="programForm" (ngSubmit)="onSubmit()">
+
+        <div class="form-section">
+          <div class="form-section-title">Program Information</div>
+
+            <!-- Name -->
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Name</mat-label>
+              <input matInput formControlName="name" placeholder="Enter program name"/>
+            </mat-form-field>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="actions">
+            <button mat-raised-button color="primary" type="submit" [disabled]="programForm.invalid"
+              *ngIf="!isViewMode">{{ isEditMode ? 'Save Changes' : 'Save' }}</button>
+            <button mat-raised-button type="button" (click)="onCancel()">Cancel</button>
+          </div>
+      </form>
+    </div>
+  </div>
+} @else if (appState === AppState.Error) {
+  <app-error-display [errorMessage]="errorMessage" (backClicked)="onCancel()"></app-error-display>
+}

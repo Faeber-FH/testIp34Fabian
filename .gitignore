@@ -1,5 +1,3 @@
-# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
-
 # Compiled output
 /dist
 /tmp
@@ -19,13 +17,15 @@ yarn-error.log
 *.launch
 .settings/
 *.sublime-workspace
+.cursor/
+.cursorrules
+CLAUDE.md
 
 # Visual Studio Code
-../../itstrategycontrolling-frontend/.vscode/*
-!../../itstrategycontrolling-frontend/.vscode/settings.json
-!../../itstrategycontrolling-frontend/.vscode/tasks.json
-!../../itstrategycontrolling-frontend/.vscode/launch.json
-!../../itstrategycontrolling-frontend/.vscode/extensions.json
+.vscode/*
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
 .history/*
 
 # Miscellaneous
@@ -40,3 +40,16 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Environment Variables
+.env
+
+# Nx Cache
+.nx/
+
+# Test artifacts
+/test-results
+
+# Cypress
+cypress/screenshots
+cypress/videos
