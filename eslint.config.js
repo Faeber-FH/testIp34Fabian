@@ -26,6 +26,12 @@ module.exports = tseslint.config(
       ...tseslint.configs.stylistic,
       ...angular.configs.tsRecommended,
     ],
+    languageOptions: {
+      parserOptions: {
+        project: true,
+        tsconfigRootDir: __dirname,
+      },
+    },
     processor: angular.processInlineTemplates,
     rules: {
       "@angular-eslint/directive-selector": [
@@ -56,10 +62,16 @@ module.exports = tseslint.config(
   },
   {
     files: ["**/*.spec.ts"],
+    extends: [
+        ...tseslint.configs.recommended,
+    ],
     plugins: {
       jasmine,
     },
     languageOptions: {
+      parserOptions: {
+        project: "tsconfig.spec.json",
+      },
       globals: {
         ...globals.jasmine,
       },
