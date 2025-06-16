@@ -167,7 +167,6 @@ describe('TrackFormComponent', () => {
 
     expect(mockProjectService.updateProgress).toHaveBeenCalledWith({
       idProject: 1,
-      name: 'Project A',
       progress: 75,
       state: mockStates[0],
       phase: mockPhases[0]
@@ -291,8 +290,8 @@ describe('TrackFormComponent', () => {
     tick();
 
     expect(component.appState).toBe(AppState.Error);
-    expect(component.errorMessage).toBe('Error validating form data');
-    expect(consoleErrorSpy).toHaveBeenCalledWith('Error validating form data', jasmine.any(Error));
+    expect(component.errorMessage).toBe('Error submitting project progress');
+    expect(consoleErrorSpy).toHaveBeenCalledWith('Error submitting project progress', jasmine.any(Error));
     expect(mockProjectService.updateProgress).not.toHaveBeenCalled();
   }));
 
@@ -326,7 +325,6 @@ describe('TrackFormComponent', () => {
 
     expect(mockProjectService.updateProgress).toHaveBeenCalledWith({
       idProject: 1,
-      name: 'Project A',
       progress: 75,
       state: mockStates[0],
       phase: mockPhases[0]

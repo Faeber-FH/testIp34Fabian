@@ -275,7 +275,7 @@ describe('DashboardService', () => {
     const dashboards = service.getDashboardsArray();
 
     expect(dashboards).toEqual([]);
-    expect(console.error).toHaveBeenCalledWith(jasmine.anything());
+    expect(console.error).toHaveBeenCalledWith('Error loading dashboards from localStorage:', jasmine.any(Error));
   });
 
   /**
@@ -380,7 +380,7 @@ describe('DashboardService', () => {
 
     // Dashboard should still be added to memory
     expect(service.getDashboardsArray()).toEqual([mockDashboard1]);
-    expect(console.error).toHaveBeenCalledWith(jasmine.anything());
+    expect(console.error).toHaveBeenCalledWith('Error saving dashboards to localStorage:', jasmine.any(Error));
   });
 
   /**

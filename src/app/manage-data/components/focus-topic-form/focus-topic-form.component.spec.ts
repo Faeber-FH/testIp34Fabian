@@ -140,13 +140,14 @@ describe('FocusTopicFormComponent', () => {
     component.actionFields = [actionField];
 
     component.focusTopicForm.setValue({ idFocusTopic: null, name: 'Test', actionField: 1 });
+    const expectedPayload = { name: 'Test', actionField };
     const newFocusTopic: FocusTopic = { idFocusTopic: 1, name: 'Test', actionField };
     mockFocusTopicService.addFocusTopic.and.returnValue(of(newFocusTopic));
 
     component.onSubmit();
     tick();
 
-    expect(mockFocusTopicService.addFocusTopic).toHaveBeenCalledWith(newFocusTopic);
+    expect(mockFocusTopicService.addFocusTopic).toHaveBeenCalledWith(jasmine.objectContaining(expectedPayload));
     expect(mockRouter.navigate).toHaveBeenCalledWith(['/manage-data']);
   }));
 

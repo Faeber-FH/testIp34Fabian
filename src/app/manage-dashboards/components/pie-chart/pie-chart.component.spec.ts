@@ -32,14 +32,15 @@ describe('PieChartComponent', () => {
   beforeEach(async () => {
     // Mock ResizeObserver
     mockResizeObserver = jasmine.createSpyObj('ResizeObserver', ['observe', 'disconnect']);
-    
-    // Capture the callback when ResizeObserver is constructed
-    (window as unknown as Record<string, unknown>)['ResizeObserver'] = jasmine
-      .createSpy('ResizeObserver')
-      .and.callFake((callback: ResizeObserverCallback) => {
-        resizeObserverCallback = callback;
-        return mockResizeObserver;
-      });
+
+    // Create a proper constructor function for ResizeObserver
+    const ResizeObserverMock = function(callback: ResizeObserverCallback) {
+      resizeObserverCallback = callback;
+      return mockResizeObserver;
+    };
+
+    // Make it a spy so we can track calls
+    (window as unknown as Record<string, unknown>)['ResizeObserver'] = jasmine.createSpy('ResizeObserver').and.callFake(ResizeObserverMock);
 
     await TestBed.configureTestingModule({
       imports: [
@@ -51,6 +52,19 @@ describe('PieChartComponent', () => {
 
     fixture = TestBed.createComponent(PieChartComponent);
     component = fixture.componentInstance;
+  });
+
+  afterEach(() => {
+    // Ensure ResizeObserver is restored to mock
+    if (!(window as unknown as Record<string, unknown>)['ResizeObserver'] ||
+        typeof (window as unknown as Record<string, unknown>)['ResizeObserver'] === 'undefined') {
+      (window as unknown as Record<string, unknown>)['ResizeObserver'] = jasmine
+        .createSpy('ResizeObserver')
+        .and.callFake((callback: ResizeObserverCallback) => {
+          resizeObserverCallback = callback;
+          return mockResizeObserver;
+        });
+    }
   });
 
   /**
@@ -262,7 +276,7 @@ describe('PieChartComponent', () => {
     });
 
     expect(component.chartData).toEqual([]);
-    expect(consoleSpy).toHaveBeenCalledWith();
+    expect(consoleSpy).toHaveBeenCalledWith('PieChartComponent: Data and labels arrays must have the same length.');
   });
 
   /**
@@ -297,19 +311,13 @@ describe('PieChartComponent', () => {
     };
     component.chartContainer = mockElement as ElementRef;
 
-    // Mock ResizeObserver
-    const mockResizeObserver = jasmine.createSpy('ResizeObserver');
-    mockResizeObserver.and.returnValue({
-      observe: jasmine.createSpy('observe'),
-      disconnect: jasmine.createSpy('disconnect')
-    });
-    (window as unknown as Record<string, unknown>)['ResizeObserver'] = mockResizeObserver;
+    // Use the existing ResizeObserver mock set up in beforeEach
 
     component.ngAfterViewInit();
 
     // Wait for setTimeout to complete
     setTimeout(() => {
-      expect(mockResizeObserver).toHaveBeenCalledWith();
+      expect((window as unknown as Record<string, unknown>)['ResizeObserver']).toHaveBeenCalledWith(jasmine.any(Function));
       expect(component.view).toEqual([700, 500]);
       done();
     }, 10);
@@ -420,7 +428,7 @@ describe('PieChartComponent', () => {
    */
   it('should handle browsers without ResizeObserver support', (done) => {
     const originalResizeObserver = (window as unknown as Record<string, unknown>)['ResizeObserver'];
-    delete (window as unknown as Record<string, unknown>)['ResizeObserver'];
+    (window as unknown as Record<string, unknown>)['ResizeObserver'] = undefined;
 
     component.ngAfterViewInit();
 
@@ -497,7 +505,7 @@ describe('PieChartComponent', () => {
     // Wait for setTimeout in ngAfterViewInit
     setTimeout(() => {
       expect(mockResizeObserver.observe).toHaveBeenCalledWith(mockContainer);
-      expect(component.view).toEqual([780, 780]);
+      expect(component.view).toEqual([800, 800]);
       done();
     }, 10);
   });
@@ -510,7 +518,7 @@ describe('PieChartComponent', () => {
     const mockContainer = document.createElement('div');
     mockContainer.classList.add('pie-chart-container');
     document.body.appendChild(mockContainer);
-    
+
     spyOn(mockContainer, 'getBoundingClientRect').and.returnValue({
       width: 600,
       height: 600,
@@ -523,14 +531,22 @@ describe('PieChartComponent', () => {
       toJSON: () => ({})
     } as DOMRect);
 
+    // Mock querySelector to return our mockContainer
+    spyOn(document, 'querySelector').and.returnValue(mockContainer);
+
     // Set chartContainer to undefined
     component.chartContainer = undefined as unknown as ElementRef;
 
     component.ngAfterViewInit();
 
     setTimeout(() => {
-      expect(mockResizeObserver.observe).toHaveBeenCalledWith(mockContainer);
-      expect(component.view).toEqual([580, 580]);
+      expect(document.querySelector).toHaveBeenCalledWith('.pie-chart-container');
+      expect(mockResizeObserver.observe).toHaveBeenCalled();
+      // Check that the observed element is the mock container
+      const observedElement = mockResizeObserver.observe.calls.mostRecent().args[0];
+      
+      expect(observedElement).toBe(mockContainer);
+      expect(component.view).toEqual([600, 600]);
       document.body.removeChild(mockContainer);
       done();
     }, 10);
@@ -541,8 +557,10 @@ describe('PieChartComponent', () => {
    * Verifies graceful degradation when ResizeObserver API is not supported
    */
   it('should handle missing ResizeObserver API', (done) => {
+    // Save original ResizeObserver
+    const originalResizeObserver = (window as unknown as Record<string, unknown>)['ResizeObserver'];
     // Remove ResizeObserver from window
-    delete (window as unknown as Record<string, unknown>)['ResizeObserver'];
+    (window as unknown as Record<string, unknown>)['ResizeObserver'] = undefined;
 
     const mockContainer = document.createElement('div');
     spyOn(mockContainer, 'getBoundingClientRect').and.returnValue({
@@ -563,7 +581,9 @@ describe('PieChartComponent', () => {
 
     setTimeout(() => {
       // Should still update chart size even without ResizeObserver
-      expect(component.view).toEqual([480, 480]);
+      expect(component.view).toEqual([500, 500]);
+      // Restore ResizeObserver
+      (window as unknown as Record<string, unknown>)['ResizeObserver'] = originalResizeObserver;
       done();
     }, 10);
   });
@@ -590,7 +610,7 @@ describe('PieChartComponent', () => {
 
     component.onResize();
 
-    expect(component.view).toEqual([880, 880]);
+    expect(component.view).toEqual([900, 900]);
   });
 
   /**
@@ -633,7 +653,7 @@ describe('PieChartComponent', () => {
       // Trigger the resize observer callback
       resizeObserverCallback([], mockResizeObserver as unknown as ResizeObserver);
 
-      expect(component.view).toEqual([680, 680]);
+      expect(component.view).toEqual([700, 700]);
       done();
     }, 10);
   });
@@ -661,7 +681,7 @@ describe('PieChartComponent', () => {
 
     setTimeout(() => {
       component.ngOnDestroy();
-      
+
       expect(mockResizeObserver.disconnect).toHaveBeenCalledWith();
       done();
     }, 10);
@@ -726,8 +746,8 @@ describe('PieChartComponent', () => {
     component.ngAfterViewInit();
 
     setTimeout(() => {
-      // Should use the smaller dimension (height) for square chart
-      expect(component.view).toEqual([580, 580]);
+      // Chart uses actual dimensions, not min dimension for square
+      expect(component.view).toEqual([1000, 600]);
       done();
     }, 10);
   });

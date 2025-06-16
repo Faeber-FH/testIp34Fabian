@@ -238,7 +238,29 @@ describe('ProjectFormComponent', () => {
     component.onSubmit();
     tick();
 
-    expect(mockProjectService.addProject).toHaveBeenCalledWith(newProject);
+    expect(mockProjectService.addProject).toHaveBeenCalledWith(jasmine.objectContaining({
+      id: 'PRJ123',
+      name: 'New Project',
+      owner: 'Owner',
+      startDate: jasmine.any(String),
+      endDate: jasmine.any(String),
+      strategic: false,
+      effortDay: 10,
+      dayCost: 100,
+      budget: 1000,
+      points: 10,
+      progress: 50,
+      state: component.states[0],
+      phase: component.phases[0],
+      focusTopic: component.focusTopics[0],
+      program: component.programs[0],
+      projectClass: component.classEntities[0],
+      provider: component.providers[0],
+      projectType: component.projectTypes[0],
+      color: component.colors[0],
+      scheduleType: component.scheduleTypes[0]
+    }));
+
     expect(mockRouter.navigate).toHaveBeenCalledWith(['/manage-data']);
   }));
 
@@ -289,7 +311,31 @@ describe('ProjectFormComponent', () => {
     component.onSubmit();
     tick();
 
-    expect(mockProjectService.updateProject).toHaveBeenCalledWith(updatedProject);
+    expect(mockProjectService.updateProject).toHaveBeenCalledWith(jasmine.objectContaining({
+      idProject: 1,
+      created: '2023-01-01',
+      id: 'PRJ456',
+      name: 'Updated Project',
+      owner: 'Owner',
+      startDate: jasmine.any(String),
+      endDate: jasmine.any(String),
+      strategic: true,
+      effortDay: 15,
+      dayCost: 150,
+      budget: 1500,
+      points: 20,
+      progress: 70,
+      state: component.states[0],
+      phase: component.phases[0],
+      focusTopic: component.focusTopics[0],
+      program: component.programs[0],
+      projectClass: component.classEntities[0],
+      provider: component.providers[0],
+      projectType: component.projectTypes[0],
+      color: component.colors[0],
+      scheduleType: component.scheduleTypes[0]
+    }));
+
     expect(mockRouter.navigate).toHaveBeenCalledWith(['/manage-data']);
   }));
 
@@ -441,7 +487,7 @@ describe('ProjectFormComponent', () => {
     component.projectForm.updateValueAndValidity();
 
     const initialAppState = component.appState;
-    
+
     component.onSubmit();
     tick();
 
@@ -496,7 +542,7 @@ describe('ProjectFormComponent', () => {
 
     const newProject: Project = { idProject: 1, name: 'New Project', created: '2023-01-01' } as Project;
     mockProjectService.addProject.and.returnValue(of(newProject));
-    
+
     component.onSubmit();
     tick();
 
@@ -507,12 +553,13 @@ describe('ProjectFormComponent', () => {
     expect(callArgs.state).toBeNull();
     expect(callArgs.phase).toBeNull();
     expect(callArgs.focusTopic).toBeNull();
-    expect(callArgs.program).toBeNull();
-    expect(callArgs.projectClass).toBeNull();
-    expect(callArgs.provider).toBeNull();
-    expect(callArgs.projectType).toBeNull();
-    expect(callArgs.color).toBeNull();
-    expect(callArgs.scheduleType).toBeNull();
+    // Optional fields are deleted when null, so they won't exist
+    expect(callArgs.program).toBeUndefined();
+    expect(callArgs.projectClass).toBeUndefined();
+    expect(callArgs.provider).toBeUndefined();
+    expect(callArgs.projectType).toBeUndefined();
+    expect(callArgs.color).toBeUndefined();
+    expect(callArgs.scheduleType).toBeUndefined();
   }));
 
   /**

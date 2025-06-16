@@ -126,7 +126,12 @@ describe('ActionFieldFormComponent', () => {
     component.onSubmit();
     tick();
 
-    expect(mockActionFieldService.addActionField).toHaveBeenCalledWith(newActionField);
+    expect(mockActionFieldService.addActionField).toHaveBeenCalledWith(jasmine.any(Object));
+    const actualCall = mockActionFieldService.addActionField.calls.mostRecent().args[0];
+    
+    expect(actualCall.name).toBe('Test');
+    expect(actualCall.goal).toBe('Goal');
+    expect(actualCall.idActionField).toBeUndefined();
     expect(mockRouter.navigate).toHaveBeenCalledWith(['/manage-data']);
   }));
 

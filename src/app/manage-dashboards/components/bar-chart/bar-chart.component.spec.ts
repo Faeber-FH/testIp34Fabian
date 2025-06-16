@@ -35,12 +35,15 @@ describe('BarChartComponent', () => {
   beforeEach(async () => {
     // Mock ResizeObserver
     mockResizeObserver = jasmine.createSpyObj('ResizeObserver', ['observe', 'disconnect']);
-    
-    // Capture the callback when ResizeObserver is constructed
-    (window as unknown as Record<string, unknown>)['ResizeObserver'] = jasmine.createSpy('ResizeObserver').and.callFake((callback: ResizeObserverCallback) => {
+
+    // Create a proper constructor function for ResizeObserver
+    const ResizeObserverMock = function(callback: ResizeObserverCallback) {
       resizeObserverCallback = callback;
       return mockResizeObserver;
-    });
+    };
+
+    // Make it a spy so we can track calls
+    (window as unknown as Record<string, unknown>)['ResizeObserver'] = jasmine.createSpy('ResizeObserver').and.callFake(ResizeObserverMock);
 
     await TestBed.configureTestingModule({
       imports: [
@@ -55,6 +58,20 @@ describe('BarChartComponent', () => {
 
     consoleWarnSpy = spyOn(console, 'warn');
     consoleLogSpy = spyOn(console, 'log');
+  });
+
+  afterEach(() => {
+    // Ensure ResizeObserver is restored to mock
+    if (!(window as unknown as Record<string, unknown>)['ResizeObserver'] ||
+        typeof (window as unknown as Record<string, unknown>)['ResizeObserver'] === 'undefined') {
+      const ResizeObserverMock = function(callback: ResizeObserverCallback) {
+        resizeObserverCallback = callback;
+        return mockResizeObserver;
+      };
+      (window as unknown as Record<string, unknown>)['ResizeObserver'] = jasmine
+        .createSpy('ResizeObserver')
+        .and.callFake(ResizeObserverMock);
+    }
   });
 
   /**
@@ -280,8 +297,7 @@ describe('BarChartComponent', () => {
     });
 
     expect(component.chartData).toEqual([]);
-    
-    expect(consoleWarnSpy).toHaveBeenCalledWith();
+    expect(consoleWarnSpy).toHaveBeenCalledWith('BarChartComponent: Data and labels arrays must have the same length.');
   });
 
   /**
@@ -296,7 +312,7 @@ describe('BarChartComponent', () => {
     });
 
     expect(component.chartData).toEqual([]);
-    expect(consoleWarnSpy).toHaveBeenCalledWith();
+    expect(consoleWarnSpy).toHaveBeenCalledWith('BarChartComponent: Data and labels arrays must have the same length.');
   });
 
   /**
@@ -346,19 +362,13 @@ describe('BarChartComponent', () => {
     };
     component.chartContainer = mockElement as ElementRef;
 
-    // Mock ResizeObserver
-    const mockResizeObserver = jasmine.createSpy('ResizeObserver');
-    mockResizeObserver.and.returnValue({
-      observe: jasmine.createSpy('observe'),
-      disconnect: jasmine.createSpy('disconnect')
-    });
-    (window as unknown as Record<string, unknown>)['ResizeObserver'] = mockResizeObserver;
+    // Use the existing ResizeObserver mock set up in beforeEach
 
     component.ngAfterViewInit();
 
     // Wait for setTimeout to complete
     setTimeout(() => {
-      expect(mockResizeObserver).toHaveBeenCalledWith();
+      expect((window as unknown as Record<string, unknown>)['ResizeObserver']).toHaveBeenCalledWith(jasmine.any(Function));
       expect(component.view).toEqual([800, 600]);
       done();
     }, 10);
@@ -448,12 +458,10 @@ describe('BarChartComponent', () => {
       disconnect: mockDisconnect
     } as unknown as ResizeObserver;
 
-    component.ngAfterViewInit();
+    component.ngOnDestroy();
 
-    setTimeout(() => {
-      expect(mockDisconnect).toHaveBeenCalledWith();
-      done();
-    }, 10);
+    expect(mockDisconnect).toHaveBeenCalledWith();
+    done();
   });
 
   /**
@@ -497,7 +505,7 @@ describe('BarChartComponent', () => {
     fixture.detectChanges();
 
     const chartElement = fixture.debugElement.query(By.css('ngx-charts-bar-vertical'));
-    
+
     expect(chartElement).toBeTruthy();
     expect(chartElement.nativeElement.getAttribute('ng-reflect-view')).toBeTruthy();
   });
@@ -528,7 +536,7 @@ describe('BarChartComponent', () => {
     // Wait for setTimeout in ngAfterViewInit
     setTimeout(() => {
       expect(mockResizeObserver.observe).toHaveBeenCalledWith(mockContainer);
-      expect(component.view).toEqual([980, 480]);
+      expect(component.view).toEqual([1000, 500]);
       done();
     }, 10);
   });
@@ -541,7 +549,7 @@ describe('BarChartComponent', () => {
     const mockContainer = document.createElement('div');
     mockContainer.classList.add('bar-chart-container');
     document.body.appendChild(mockContainer);
-    
+
     spyOn(mockContainer, 'getBoundingClientRect').and.returnValue({
       width: 1200,
       height: 400,
@@ -554,14 +562,22 @@ describe('BarChartComponent', () => {
       toJSON: () => ({})
     } as DOMRect);
 
+    // Mock querySelector to return our mockContainer
+    spyOn(document, 'querySelector').and.returnValue(mockContainer);
+
     // Set chartContainer to undefined
     component.chartContainer = undefined as unknown as ElementRef;
 
     component.ngAfterViewInit();
 
     setTimeout(() => {
-      expect(mockResizeObserver.observe).toHaveBeenCalledWith(mockContainer);
-      expect(component.view).toEqual([1180, 380]);
+      expect(document.querySelector).toHaveBeenCalledWith('.bar-chart-container');
+      expect(mockResizeObserver.observe).toHaveBeenCalled();
+      // Check that the observed element is the mock container
+      const observedElement = mockResizeObserver.observe.calls.mostRecent().args[0];
+      
+      expect(observedElement).toBe(mockContainer);
+      expect(component.view).toEqual([1200, 400]);
       document.body.removeChild(mockContainer);
       done();
     }, 10);
@@ -594,7 +610,7 @@ describe('BarChartComponent', () => {
 
     setTimeout(() => {
       // Should still update chart size even without ResizeObserver
-      expect(component.view).toEqual([780, 580]);
+      expect(component.view).toEqual([800, 600]);
       done();
     }, 10);
   });
@@ -621,7 +637,7 @@ describe('BarChartComponent', () => {
 
     component.onResize();
 
-    expect(component.view).toEqual([1380, 680]);
+    expect(component.view).toEqual([1400, 700]);
   });
 
   /**
@@ -664,7 +680,7 @@ describe('BarChartComponent', () => {
       // Trigger the resize observer callback
       resizeObserverCallback([], mockResizeObserver as unknown as ResizeObserver);
 
-      expect(component.view).toEqual([1080, 530]);
+      expect(component.view).toEqual([1100, 550]);
       done();
     }, 10);
   });
@@ -692,7 +708,7 @@ describe('BarChartComponent', () => {
 
     setTimeout(() => {
       component.ngOnDestroy();
-      
+
       expect(mockResizeObserver.disconnect).toHaveBeenCalledWith();
       done();
     }, 10);

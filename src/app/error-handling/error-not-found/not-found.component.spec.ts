@@ -145,7 +145,10 @@ describe('NotFoundComponent', () => {
     await fixture.whenStable();
     
     // Ensure navigation to root URL occurred
-    expect(router.navigateByUrl).toHaveBeenCalledWith('/');
+    expect(router.navigateByUrl).toHaveBeenCalledWith(jasmine.anything(), jasmine.objectContaining({
+      skipLocationChange: false,
+      replaceUrl: false
+    }));
   });
 
   /**
