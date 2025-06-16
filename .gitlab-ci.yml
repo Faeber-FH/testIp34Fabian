@@ -114,3 +114,4 @@ deploy-frontend-job:
       "
   needs: [build-frontend-docker-job]
   only: [main, dev]
+

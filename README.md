@@ -71,6 +71,11 @@ This will compile your project and store the build artifacts in the dist directo
 ## Project Structure
 
 ```
+cypress
+├── e2e/               #Contains the end to end tests
+│
+public/                #Contains the favicon
+│
 src/
 ├── app/
 │   ├── error-handling/# Components for errror handling
@@ -82,7 +87,6 @@ src/
 ├── assets/            # Static assets
 ├── environments/      # Environment configurations
 └── utils/             # Util functions
-
 ```
 
 -----
@@ -108,7 +112,14 @@ npx playwright install-deps
 npm run test:single-run
 ```
 
------
+To run the end-to-end tests, use the following command:
+
+```bash
+npx cypress install
+npx cypress run
+```
+
+These two commands will set up cypress and execute the tests. Of course, the frontend and backend must first be running. It is important that the backend is started with the **local** profile. More on that can be found in the backend README.
 
 ## Git Conventions
 

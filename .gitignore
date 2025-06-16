@@ -49,3 +49,7 @@ Thumbs.db
 
 # Test artifacts
 /test-results
+
+# Cypress
+cypress/screenshots
+cypress/videos
