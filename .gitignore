@@ -46,3 +46,6 @@ Thumbs.db
 
 # Nx Cache
 .nx/
+
+# Test artifacts
+/test-results
