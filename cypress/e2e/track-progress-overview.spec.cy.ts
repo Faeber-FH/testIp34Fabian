@@ -34,7 +34,7 @@ describe('Track Progress - Project Overview', () => {
     cy.url().should('include', '/track-progress/update/');
   });
 
-  it('should navigate to view form via visibility button', () => {
+  it('should navigate to view form via view button', () => {
     cy.get('table tbody tr').first().within(() => {
       cy.get('button mat-icon').contains('visibility').click({ force: true });
     });
