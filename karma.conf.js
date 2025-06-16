@@ -24,7 +24,8 @@ module.exports = function (config) {
       subdir: '.',
       reporters: [
         { type: 'cobertura', subdir: '.', file: 'cobertura-coverage.xml' },
-        { type: 'html' }
+        { type: 'html' },
+        { type: 'text-summary' }
       ]
     },
     junitReporter: {

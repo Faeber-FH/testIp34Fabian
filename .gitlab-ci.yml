@@ -51,7 +51,7 @@ test-frontend-job:
     paths:
       - coverage/
       - test-results/
-  coverage: '/Total Line Coverage: (\d+\.\d{2})%/'
+  coverage: '/Statements\s*:\s*([\d.]+)%/'
   needs: [build-frontend-job]
   only: [merge_requests, main, dev]
 
