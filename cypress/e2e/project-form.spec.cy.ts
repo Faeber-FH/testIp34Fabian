@@ -1,3 +1,4 @@
+/// <reference types="cypress" />
 describe('Project Form', () => {
   beforeEach(() => {
     cy.visit('/manage-data/project/add');

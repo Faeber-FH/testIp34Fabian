@@ -4,7 +4,6 @@ stages:
   - build
   - lint
   - test
-  # - e2e
   - docker
   - deploy
 
@@ -44,35 +43,16 @@ test-frontend-job:
     - npm run test:single-run
   artifacts:
     reports:
-      junit: test-results/junit.xml
+      junit: test-results/unit-tests.xml
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage/cobertura-coverage.xml
     paths:
       - coverage/
+      - test-results/
+  coverage: '/Statements\s*:\s*([\d.]+)%/'
   needs: [build-frontend-job]
   only: [merge_requests, main, dev]
-
-# End-to-end testing on deployed instance
-# e2e-tests:
-  # stage: e2e
-  # image: cypress/browsers:22.16.0
-  # variables:
-    # CYPRESS_baseUrl: "http://${DEPLOY_HOST}"
-    # DEBUG: "cypress:*"
-    # CYPRESS_video: true
-    # CYPRESS_screenshotOnRunFailure: true
-  # before_script:
-    # - apt-get update && apt-get install -y curl bash
-  # script:
-    # - npm install typescript
-    # - npx cypress install
-    # - npx cypress run --browser chrome
-  # needs: [build-frontend-job]
-  # only: [merge_requests, main, dev]
-  # artifacts:
-    # when: always
-    # paths:
-      # - /builds/ip34-25bb/ip34-25bb_itstrategycontrolling/itstrategycontrolling-frontend/cypress/videos/**/*.*
-      # - /builds/ip34-25bb/ip34-25bb_itstrategycontrolling/itstrategycontrolling-frontend/cypress/screenshots/**/*.png
-    # expire_in: 2 hour
 
 # Build Docker image
 build-frontend-docker-job:

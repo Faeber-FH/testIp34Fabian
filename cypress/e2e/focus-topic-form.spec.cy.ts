@@ -1,3 +1,4 @@
+/// <reference types="cypress" />
 describe('Focus Topic Form', () => {
   const baseUrl = '/manage-data/focus-topic/add';
 
