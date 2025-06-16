@@ -15,6 +15,7 @@ import { ProjectService } from '../../../services/project/project.service';
 import { Project } from '../../../models/project.model';
 import { AppState } from '../../../models/app-state.model';
 import { ErrorDisplayComponent } from '../../../error-handling/error-display/error-display.component';
+import { SearchFilterComponent } from '../../../commons/search-filter/search-filter.component';
 
 /**
  * TrackProgressOverviewComponent displays a list of projects to track their progress.
@@ -32,7 +33,8 @@ import { ErrorDisplayComponent } from '../../../error-handling/error-display/err
     MatButtonModule,
     ErrorDisplayComponent,
     MatIconModule,
-    MatSelectModule
+    MatSelectModule,
+    SearchFilterComponent
   ],
   templateUrl: './track-progress-overview.component.html',
   styleUrls: ['./track-progress-overview.component.scss']
@@ -96,11 +98,10 @@ export class TrackProgressOverviewComponent implements OnInit, OnDestroy {
   }
 
   /**
-   * Applies a filter to the project list based on the input event.
-   * @param event The input event from the search field.
+   * Applies a filter to the project list based on the filter value.
+   * @param filterValue The filter value from the search filter component.
    */
-  applyFilter(event: Event): void {
-    const filterValue = (event.target as HTMLInputElement).value;
+  applyFilter(filterValue: string): void {
     this.projects.filter = filterValue.trim().toLowerCase();
   }
 

@@ -21,6 +21,7 @@ import { MatInputModule } from '@angular/material/input';
 import { CommonModule, KeyValuePipe } from '@angular/common';
 import { MatSelectModule } from '@angular/material/select';
 import { ErrorDisplayComponent } from '../../../error-handling/error-display/error-display.component';
+import { SearchFilterComponent } from '../../../commons/search-filter/search-filter.component';
 
 /**
  * Component for displaying and managing all data entities.
@@ -39,7 +40,8 @@ import { ErrorDisplayComponent } from '../../../error-handling/error-display/err
     CommonModule,
     MatSelectModule,
     KeyValuePipe,
-    ErrorDisplayComponent
+    ErrorDisplayComponent,
+    SearchFilterComponent
   ],
   templateUrl: './manage-data-overview.component.html',
   styleUrls: ['./manage-data-overview.component.scss']
@@ -161,12 +163,12 @@ export class ManageDataOverviewComponent implements OnInit {
   /**
    * Handles search filter changes.
    * Updates the table filter based on the search input.
-   * @param event The input event containing the search value.
+   * @param filterValue The search filter value from the search filter component.
    */
-  onSearchFilterChange(event: Event) {
-    const filterValue = (event.target as HTMLInputElement).value.trim().toLowerCase();
-    this.searchFilter = filterValue;
-    this.setCombinedFilter(filterValue, this.typeFilter);
+  onSearchFilterChange(filterValue: string) {
+    const normalizedValue = filterValue.trim().toLowerCase();
+    this.searchFilter = normalizedValue;
+    this.setCombinedFilter(normalizedValue, this.typeFilter);
   }
 
   /**

@@ -131,8 +131,8 @@ describe('TrackProgressOverviewComponent', () => {
     component.ngOnInit();
     tick();
 
-    const mockEvent = { target: { value: 'Alpha' } } as unknown as Event;
-    component.applyFilter(mockEvent);
+    const filterValue = 'Alpha';
+    component.applyFilter(filterValue);
 
     expect(component.projects.filteredData.length).toBe(1);
     expect(component.projects.filteredData[0].name).toBe('Project Alpha');
@@ -181,8 +181,8 @@ describe('TrackProgressOverviewComponent', () => {
     component.ngOnInit();
     tick();
 
-    const mockEvent = { target: { value: 'Topic A' } } as unknown as Event;
-    component.applyFilter(mockEvent);
+    const filterValue = 'Topic A';
+    component.applyFilter(filterValue);
 
     expect(component.projects.filteredData.length).toBe(1);
     expect(component.projects.filteredData[0].focusTopic?.name).toBe('Topic A');
@@ -197,8 +197,8 @@ describe('TrackProgressOverviewComponent', () => {
     component.ngOnInit();
     tick();
 
-    const mockEvent = { target: { value: '5' } } as unknown as Event;
-    component.applyFilter(mockEvent);
+    const filterValue = '5';
+    component.applyFilter(filterValue);
 
     expect(component.projects.filteredData.length).toBe(1);
     expect(component.projects.filteredData[0].points).toBe(5);

@@ -192,8 +192,8 @@ describe('ManageDataOverviewComponent', () => {
    * Verifies that search filtering works correctly
    */
   it('should filter data by search input', () => {
-    const event = { target: { value: 'test search' } } as unknown as Event;
-    component.onSearchFilterChange(event);
+    const filterValue = 'test search';
+    component.onSearchFilterChange(filterValue);
 
     expect(component.searchFilter).toBe('test search');
     expect(component.allData.filter).toContain('test search');

@@ -7,13 +7,12 @@
     </div>
 
     <!-- Search Functionality -->
-    <div class="search-wrapper">
-      <mat-form-field appearance="outline">
-        <mat-label>Filter by Search</mat-label>
-        <input matInput id="project-search" (keyup)="applyFilter($event)"
-          placeholder="Search by name, parent, or points">
-      </mat-form-field>
-    </div>
+    <app-search-filter
+      label="Filter by Search"
+      placeholder="Search by name, parent, or points"
+      inputId="project-search"
+      (filterChange)="applyFilter($event)">
+    </app-search-filter>
 
     <!-- Projects Table -->
     <table mat-table [dataSource]="projects" class="mat-elevation-z1">

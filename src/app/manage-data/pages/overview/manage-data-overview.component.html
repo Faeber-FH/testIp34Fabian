@@ -23,13 +23,12 @@
     </div>
 
     <!-- Search filter input -->
-    <div class="search-wrapper">
-      <mat-form-field appearance="outline">
-        <mat-label>Filter by Search</mat-label>
-        <input matInput id="data-search" (keyup)="onSearchFilterChange($event)"
-          placeholder="Search by name, type or parent">
-      </mat-form-field>
-    </div>
+    <app-search-filter
+      label="Filter by Search"
+      placeholder="Search by name, type or parent"
+      inputId="data-search"
+      (filterChange)="onSearchFilterChange($event)">
+    </app-search-filter>
   </div>
 
   <!-- Data table displaying all entities -->
