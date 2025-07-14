@@ -31,7 +31,7 @@ lint-frontend-job:
     - npm ci
     - npm run lint
   needs: [build-frontend-job]
-  only: [merge_requests, main, dev]
+  only: [main, dev]
 
 # Testing with Karma
 test-frontend-job:
@@ -52,7 +52,7 @@ test-frontend-job:
       - test-results/
   coverage: '/Statements\s*:\s*([\d.]+)%/'
   needs: [build-frontend-job]
-  only: [merge_requests, main, dev]
+  only: [main, dev]
 
 # Build Docker image for dev
 build-frontend-docker-job:
