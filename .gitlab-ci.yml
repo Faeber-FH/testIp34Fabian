@@ -12,28 +12,16 @@ cache:
     - node_modules/
 
 # Build Angular app
-# build-frontend-job:
-# stage: build
-# image: node:18
-# script:
-#   - npm ci
-#   - npm run build
-# artifacts:
-#   paths:
-#     - dist/browser
-# only: [merge_requests, main, dev]
-
-# Build Angular app for test instance
-build-frontend-test-job:
+build-frontend-job:
   stage: build
   image: node:18
   script:
     - npm ci
-    - npm run build:test
+    - npm run build
   artifacts:
     paths:
       - dist/browser
-  only: [merge_requests, main]
+  only: [main, dev]
 
 # Linting
 lint-frontend-job:
@@ -126,6 +114,50 @@ deploy-frontend-job:
   needs: [build-frontend-docker-job]
   only: [dev]
 
+# Build Angular app for test instance
+build-frontend-test-job:
+  stage: build
+  image: node:18
+  script:
+    - npm ci
+    - npm run build:test
+  artifacts:
+    paths:
+      - dist/browser
+  only: [merge_requests, main]
+
+# Linting
+lint-frontend-test-job:
+  stage: lint
+  image: node:18
+  script:
+    - npm ci
+    - npm run lint
+  needs: [build-frontend-test-job]
+  only: [merge_requests, main]
+
+# Testing with Karma
+test-frontend-test-job:
+  stage: test
+  image: node:18-bullseye
+  script:
+    - npm ci
+    - npm run postinstall
+    - npm run test:code-coverage
+  artifacts:
+    reports:
+      junit: test-results/unit-tests.xml
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage/cobertura-coverage.xml
+    paths:
+      - coverage/
+      - test-results/
+  coverage: '/Statements\s*:\s*([\d.]+)%/'
+  needs: [build-frontend-test-job]
+  only: [merge_requests, main]
+
+
 # Build Docker image for test instance
 build-frontend-docker-test-job:
   stage: docker
@@ -151,7 +183,7 @@ build-frontend-docker-test-job:
       docker build --build-arg CONF=nginx.test.conf -t ${DOCKER_IMAGE_TAG} -f Dockerfile . &&
       docker push ${DOCKER_IMAGE_TAG}
       "
-  needs: [build-frontend-job, lint-frontend-job, test-frontend-job]
+  needs: [build-frontend-test-job, lint-frontend-test-job, test-frontend-test-job]
   only: [merge_requests, main]
 
 # Deploy Docker container for test instance
@@ -183,5 +215,5 @@ deploy-frontend-test-job:
       docker compose up -d --no-deps --force-recreate frontend &&
       docker image prune --filter 'dangling=true' -f
       "
-  needs: [build-frontend-docker-job]
+  needs: [build-frontend-docker-test-job]
   only: [merge_requests, main]
