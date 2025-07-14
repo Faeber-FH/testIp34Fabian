@@ -4,6 +4,7 @@
   "scripts": {
     "start": "nx serve",
     "build": "nx build --configuration=production --output-path=dist",
+    "build:test": "nx build --configuration=test --output-path=dist",
     "build:dev": "nx build --configuration=development",
     "lint": "nx lint",
     "test": "nx test",

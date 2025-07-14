@@ -12,16 +12,28 @@ cache:
     - node_modules/
 
 # Build Angular app
-build-frontend-job:
+# build-frontend-job:
+# stage: build
+# image: node:18
+# script:
+#   - npm ci
+#   - npm run build
+# artifacts:
+#   paths:
+#     - dist/browser
+# only: [merge_requests, main, dev]
+
+# Build Angular app for test instance
+build-frontend-test-job:
   stage: build
   image: node:18
   script:
     - npm ci
-    - npm run build
+    - npm run build:test
   artifacts:
     paths:
       - dist/browser
-  only: [merge_requests, main, dev]
+  only: [merge_requests, main]
 
 # Linting
 lint-frontend-job:
@@ -119,7 +131,7 @@ build-frontend-docker-test-job:
   stage: docker
   image: docker:24.0.6
   variables:
-    DOCKER_IMAGE_TAG: "${CI_REGISTRY_IMAGE}/frontend:latest"
+    DOCKER_IMAGE_TAG: "${CI_REGISTRY_IMAGE}/frontend-test:latest"
     REMOTE_BUILD_DIR: ".ci-build"
   before_script:
     - apk add --no-cache openssh-client
@@ -136,7 +148,7 @@ build-frontend-docker-test-job:
       cd ${REMOTE_BUILD_DIR} &&
       echo '${CI_REGISTRY_PASSWORD}' |
       docker login --username '${CI_REGISTRY_USER}' --password-stdin '${CI_REGISTRY}' &&
-      docker build -t ${DOCKER_IMAGE_TAG} -f Dockerfile . &&
+      docker build --build-arg CONF=nginx.test.conf -t ${DOCKER_IMAGE_TAG} -f Dockerfile . &&
       docker push ${DOCKER_IMAGE_TAG}
       "
   needs: [build-frontend-job, lint-frontend-job, test-frontend-job]
