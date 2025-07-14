@@ -175,7 +175,7 @@ build-frontend-docker-test-job:
   script:
     - ssh "${DEPLOY_USER}@${DEPLOY_HOST_TEST}" "mkdir -p ${REMOTE_BUILD_DIR}/build"
     - scp -r dist/browser/* "${DEPLOY_USER}@${DEPLOY_HOST_TEST}:${REMOTE_BUILD_DIR}/build/"
-    - scp Dockerfile nginx.conf "${DEPLOY_USER}@${DEPLOY_HOST_TEST}:${REMOTE_BUILD_DIR}/"
+    - scp Dockerfile nginx.test.conf "${DEPLOY_USER}@${DEPLOY_HOST_TEST}:${REMOTE_BUILD_DIR}/"
     - ssh "${DEPLOY_USER}@${DEPLOY_HOST_TEST}" "
       cd ${REMOTE_BUILD_DIR} &&
       echo '${CI_REGISTRY_PASSWORD}' |
