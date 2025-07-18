@@ -21,7 +21,7 @@ build-frontend-job:
   artifacts:
     paths:
       - dist/browser
-  only: [main, dev]
+  only: [merge_requests, dev]
 
 # Linting
 lint-frontend-job:
@@ -31,7 +31,7 @@ lint-frontend-job:
     - npm ci
     - npm run lint
   needs: [build-frontend-job]
-  only: [main, dev]
+  only: [merge_requests, dev]
 
 # Testing with Karma
 test-frontend-job:
@@ -52,7 +52,7 @@ test-frontend-job:
       - test-results/
   coverage: '/Statements\s*:\s*([\d.]+)%/'
   needs: [build-frontend-job]
-  only: [main, dev]
+  only: [merge_requests, dev]
 
 # Build Docker image for dev
 build-frontend-docker-job:
@@ -80,7 +80,7 @@ build-frontend-docker-job:
       docker push ${DOCKER_IMAGE_TAG}
       "
   needs: [build-frontend-job, lint-frontend-job, test-frontend-job]
-  only: [dev]
+  only: [merge_requests, dev]
 
 # Deploy Docker container for dev
 deploy-frontend-job:
@@ -112,7 +112,7 @@ deploy-frontend-job:
       docker image prune --filter 'dangling=true' -f
       "
   needs: [build-frontend-docker-job]
-  only: [dev]
+  only: [merge_requests, dev]
 
 # Build Angular app for main instance
 build-frontend-main-job:
