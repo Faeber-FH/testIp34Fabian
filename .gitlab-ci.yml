@@ -114,7 +114,7 @@ deploy-frontend-job:
   needs: [build-frontend-docker-job]
   only: [dev]
 
-# Build Angular app for test instance
+# Build Angular app for main instance
 build-frontend-main-job:
   stage: build
   image: node:18
@@ -124,7 +124,7 @@ build-frontend-main-job:
   artifacts:
     paths:
       - dist/browser
-  only: [merge_requests, main]
+  only: [main]
 
 # Linting
 lint-frontend-main-job:
@@ -134,7 +134,7 @@ lint-frontend-main-job:
     - npm ci
     - npm run lint
   needs: [build-frontend-main-job]
-  only: [merge_requests, main]
+  only: [main]
 
 # Testing with Karma
 test-frontend-main-job:
@@ -155,10 +155,10 @@ test-frontend-main-job:
       - test-results/
   coverage: '/Statements\s*:\s*([\d.]+)%/'
   needs: [build-frontend-main-job]
-  only: [merge_requests, main]
+  only: [main]
 
 
-# Build Docker image for test instance
+# Build Docker image for main instance
 build-frontend-docker-main-job:
   stage: docker
   image: docker:24.0.6
@@ -184,9 +184,9 @@ build-frontend-docker-main-job:
       docker push ${DOCKER_IMAGE_TAG}
       "
   needs: [build-frontend-main-job, lint-frontend-main-job, test-frontend-main-job]
-  only: [merge_requests, main]
+  only: [main]
 
-# Deploy Docker container for test instance
+# Deploy Docker container for main instance
 deploy-frontend-main-job:
   stage: deploy
   image: docker:24.0.6
@@ -216,4 +216,4 @@ deploy-frontend-main-job:
       docker image prune --filter 'dangling=true' -f
       "
   needs: [build-frontend-docker-main-job]
-  only: [merge_requests, main]
+  only: [main]
