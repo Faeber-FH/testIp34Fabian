@@ -120,7 +120,7 @@ build-frontend-main-job:
   image: node:18
   script:
     - npm ci
-    - npm run build:test
+    - npm run build:main
   artifacts:
     paths:
       - dist/browser
@@ -175,12 +175,12 @@ build-frontend-docker-main-job:
   script:
     - ssh "${DEPLOY_USER}@${DEPLOY_HOST_MAIN}" "mkdir -p ${REMOTE_BUILD_DIR}/build"
     - scp -r dist/browser/* "${DEPLOY_USER}@${DEPLOY_HOST_MAIN}:${REMOTE_BUILD_DIR}/build/"
-    - scp Dockerfile nginx.test.conf "${DEPLOY_USER}@${DEPLOY_HOST_MAIN}:${REMOTE_BUILD_DIR}/"
+    - scp Dockerfile nginx.main.conf "${DEPLOY_USER}@${DEPLOY_HOST_MAIN}:${REMOTE_BUILD_DIR}/"
     - ssh "${DEPLOY_USER}@${DEPLOY_HOST_MAIN}" "
       cd ${REMOTE_BUILD_DIR} &&
       echo '${CI_REGISTRY_PASSWORD}' |
       docker login --username '${CI_REGISTRY_USER}' --password-stdin '${CI_REGISTRY}' &&
-      docker build --build-arg CONF=nginx.test.conf -t ${DOCKER_IMAGE_TAG} -f Dockerfile . &&
+      docker build --build-arg CONF=nginx.main.conf -t ${DOCKER_IMAGE_TAG} -f Dockerfile . &&
       docker push ${DOCKER_IMAGE_TAG}
       "
   needs: [build-frontend-main-job, lint-frontend-main-job, test-frontend-main-job]
