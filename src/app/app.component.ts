@@ -7,6 +7,9 @@ import {MatButtonModule} from '@angular/material/button';
 import {MatGridListModule} from '@angular/material/grid-list';
 import {MatSelectModule} from '@angular/material/select';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
+import { Title } from '@angular/platform-browser';
+import { environment } from 'src/environments/environment';
+
 
 /**
  * The root component of the application.
@@ -27,4 +30,9 @@ import { NgxChartsModule } from '@swimlane/ngx-charts';
   ],
   templateUrl: './app.component.html',
 })
-export class AppComponent {}
+export class AppComponent {
+  constructor(private titleService: Title) {
+    const envPrefix = environment.isDev ? '[DEV] ' : '';
+    this.titleService.setTitle(`${envPrefix} ItStrategyControlling`);
+  }
+}
