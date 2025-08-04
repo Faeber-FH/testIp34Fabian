@@ -108,7 +108,6 @@ deploy-frontend-job:
     - ssh "${DEPLOY_USER}@${DEPLOY_HOST}" "
       cd /srv/docker-compose &&
       docker compose pull frontend &&
-      docker rm -f itstrategy-frontend || true &&
       docker compose up -d --no-deps --force-recreate frontend &&
       docker image prune --filter 'dangling=true' -f
       "
@@ -213,7 +212,6 @@ deploy-frontend-main-job:
     - ssh "${DEPLOY_USER}@${DEPLOY_HOST_MAIN}" "
       cd /srv/docker-compose &&
       docker compose pull frontend &&
-      docker rm -f itstrategy-frontend-main || true &&
       docker compose up -d --no-deps --force-recreate frontend &&
       docker image prune --filter 'dangling=true' -f
       "
