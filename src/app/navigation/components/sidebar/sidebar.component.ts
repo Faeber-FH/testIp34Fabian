@@ -4,6 +4,7 @@ import {MatListItem, MatNavList} from '@angular/material/list';
 import {RouterLink, RouterLinkActive} from '@angular/router';
 import {NgIf} from '@angular/common';
 import {MatIcon} from '@angular/material/icon';
+import { environment } from 'src/environments/environment';
 
 /**
  * Represents a navigation route in the sidebar.
@@ -50,6 +51,8 @@ export class SidebarComponent {
     { routePath: '/track-progress', name: 'Track Progress', icon: 'rocket_launch' },
     { routePath: '/permissions', name: 'Permissions', icon: 'key' },
   ];
+
+  protected readonly envPrefix = environment.isDev ? '[DEV] ' : '';
 
 }
 

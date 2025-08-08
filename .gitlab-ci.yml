@@ -80,7 +80,7 @@ build-frontend-docker-job:
       docker push ${DOCKER_IMAGE_TAG}
       "
   needs: [build-frontend-job, lint-frontend-job, test-frontend-job]
-  only: [merge_requests, dev]
+  only: [dev]
 
 # Deploy Docker container for dev
 deploy-frontend-job:
@@ -112,7 +112,7 @@ deploy-frontend-job:
       docker image prune --filter 'dangling=true' -f
       "
   needs: [build-frontend-docker-job]
-  only: [merge_requests, dev]
+  only: [dev]
 
 # Build Angular app for main instance
 build-frontend-main-job:
